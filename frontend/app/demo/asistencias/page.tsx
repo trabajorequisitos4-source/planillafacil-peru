@@ -94,6 +94,10 @@ async function Contenido({ searchParams }: Props) {
           Volver a planillas
         </Link>
         <h1 className="mt-5 text-3xl font-bold">Incidencias de asistencia</h1>
+        <Link href="/demo/revision-incidencias"
+          className="mt-4 inline-block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+          Revisar y autorizar incidencias
+        </Link>
         <p className="mt-2 text-slate-600">
           Registra observaciones de prueba por trabajador y fecha. No aplica
           descuentos, vacaciones ni pagos automáticamente.
