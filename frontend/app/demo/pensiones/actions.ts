@@ -19,9 +19,6 @@ export type EstadoSimulacion = {
   };
 };
 
-const inicial: EstadoSimulacion = { error: "", resultado: null };
-export { inicial };
-
 export async function simularPension(
   _estadoAnterior: EstadoSimulacion,
   formData: FormData,
