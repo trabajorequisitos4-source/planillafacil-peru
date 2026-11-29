@@ -76,6 +76,9 @@ async function Contenido({searchParams}:Props){
       <Link href="/demo/asistencias" className="text-blue-700 underline">
         Volver a incidencias
       </Link>
+      <Link href="/demo/auditoria-sustentos" className="font-semibold text-blue-700 underline">
+        Ver historial de enlaces emitidos
+      </Link>
       <header>
         <p className="text-sm font-bold text-blue-700">EXPEDIENTES · ENTORNO DE PRUEBA</p>
         <h1 className="mt-2 text-3xl font-bold">Documentos de sustento</h1>
