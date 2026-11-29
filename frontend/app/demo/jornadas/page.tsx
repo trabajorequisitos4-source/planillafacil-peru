@@ -218,9 +218,14 @@ async function Contenido({ searchParams }: Props) {
         <section className="rounded-2xl bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-bold">Cobertura mensual de registros</h2>
-            <Link href="/demo/asistencias" className="font-semibold text-blue-700 underline">
-              Registrar asistencias e incidencias
-            </Link>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/demo/asistencias" className="font-semibold text-blue-700 underline">
+                Registrar incidencias
+              </Link>
+              <Link href="/demo/auditoria-asistencia" className="font-semibold text-blue-700 underline">
+                Ver auditoría de cambios
+              </Link>
+            </div>
           </div>
           <form method="get" className="mt-4 flex flex-wrap items-end gap-3">
             <label className="flex flex-col gap-2 text-sm">
