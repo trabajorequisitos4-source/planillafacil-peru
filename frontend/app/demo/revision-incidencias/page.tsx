@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
 import { revisarIncidencia } from "./actions";
 import { designarRevisor } from "./delegacion-actions";
+import { responderInvitacion } from "./aceptacion-actions";
 
 type Props = { searchParams: Promise<{ estado?: string; periodo?: string }> };
 type Registro = {
@@ -54,6 +55,14 @@ async function Contenido({ searchParams }: Props) {
     .maybeSingle();
   if (demoError) throw new Error("No se pudo comprobar tu demostración.");
 
+  const { data: invitaciones, error: invitacionesError } = await supabase
+    .from("demo_revisores_autorizados")
+    .select("id_demo,activo,aceptado_en")
+    .eq("id_revisor",user.id)
+    .eq("activo",true)
+    .is("aceptado_en",null);
+  if(invitacionesError)throw new Error("No se pudieron comprobar invitaciones.");
+
   const { data, error } = await supabase.rpc("listar_revision_incidencias_demo", {
     p_periodo: `${periodo}-01`,
   });
@@ -64,7 +73,11 @@ async function Contenido({ searchParams }: Props) {
   const mensajes: Record<string, string> = {
     revisado: "La decisión se registró con auditoría.",
     invalido: "Revisa la decisión y escribe un motivo para observar o rechazar.",
-    delegado: "El revisor quedó autorizado para este entorno de demostración.",
+    delegado: "Invitación enviada. El revisor deberá aceptarla antes de obtener acceso.",
+    invitacion_aceptada: "Aceptaste la invitación y ya puedes revisar las incidencias asignadas.",
+    invitacion_rechazada: "La invitación fue rechazada sin conceder acceso.",
+    invitacion_invalida: "No se pudo identificar la invitación.",
+    invitacion_error: "No se pudo responder a esa invitación.",
     revocado: "Se revocó el permiso de revisión.",
     delegacion_invalida: "Introduce un correo válido y una acción.",
     delegacion_error: "No se pudo autorizar o revocar. La cuenta debe existir y tener el correo confirmado.",
@@ -92,6 +105,33 @@ async function Contenido({ searchParams }: Props) {
             className="rounded-xl bg-blue-50 p-4 text-blue-900">
             {mensajes[estado]}
           </p>
+        )}
+
+        {(invitaciones ?? []).length > 0 && (
+          <section className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-bold">Invitaciones pendientes</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Otra cuenta te propuso revisar incidencias de demostración.
+              No tendrás acceso a sus registros hasta aceptar expresamente.
+            </p>
+            {(invitaciones ?? []).map(inv=>(
+              <form action={responderInvitacion} key={inv.id_demo}
+                className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border p-4">
+                <input type="hidden" name="id_demo" value={inv.id_demo}/>
+                <span className="flex-1 text-xs text-slate-500">
+                  Entorno: {inv.id_demo}
+                </span>
+                <button type="submit" name="respuesta" value="ACEPTAR"
+                  className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">
+                  Aceptar
+                </button>
+                <button type="submit" name="respuesta" value="RECHAZAR"
+                  className="rounded-lg border px-4 py-2 font-semibold">
+                  Rechazar
+                </button>
+              </form>
+            ))}
+          </section>
         )}
 
         {esPropietario && (
