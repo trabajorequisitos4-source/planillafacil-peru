@@ -67,6 +67,24 @@ async function Contenido({ searchParams }: Props) {
     p_periodo: `${periodo}-01`,
   });
   const registros = (data ?? []) as Registro[];
+  const ids = registros.map(r => r.id_incidencia);
+  const { data: documentos, error: documentosError } = ids.length
+    ? await supabase.from("demo_sustentos_incidencias")
+        .select("id_sustento,id_incidencia,nombre_archivo")
+        .in("id_incidencia",ids)
+    : {data:[],error:null};
+  if(documentosError){
+    throw new Error("No se pudieron consultar los documentos autorizados.");
+  }
+  const archivosPorIncidencia = new Map<string,{
+    id_sustento:string;
+    nombre_archivo:string;
+  }[]>();
+  for(const doc of documentos ?? []){
+    const lista=archivosPorIncidencia.get(doc.id_incidencia) ?? [];
+    lista.push({id_sustento:doc.id_sustento,nombre_archivo:doc.nombre_archivo});
+    archivosPorIncidencia.set(doc.id_incidencia,lista);
+  }
   const esPropietario = Boolean(demoPropio);
   const pendientes = registros.filter(r => r.estado === "PENDIENTE").length;
 
@@ -210,6 +228,20 @@ async function Contenido({ searchParams }: Props) {
                       {i.minutos_tardanza == null ? "" : ` · ${i.minutos_tardanza} min`}
                     </p>
                     <p className="mt-2 text-sm">{i.observacion || "Sin observación"}</p>
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      {(archivosPorIncidencia.get(i.id_incidencia)??[]).map(doc=>(
+                        <Link key={doc.id_sustento}
+                          href={`/demo/sustentos/archivo/${doc.id_sustento}`}
+                          className="text-sm font-semibold text-blue-700 underline">
+                          Documento: {doc.nombre_archivo}
+                        </Link>
+                      ))}
+                      {(archivosPorIncidencia.get(i.id_incidencia)??[]).length===0&&(
+                        <span className="text-xs text-slate-500">
+                          Sin archivos de sustento
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <span className="h-fit rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold">
                     {decisiones[i.estado] ?? i.estado}
