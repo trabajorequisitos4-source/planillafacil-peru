@@ -230,6 +230,12 @@ async function DashboardContent() {
               >
                 Gestionar trabajadores de demostración
               </a>
+              <a
+                href="/demo/pensiones"
+                className="ml-3 mt-5 inline-block rounded-xl border border-blue-300 bg-white px-5 py-3 font-semibold text-blue-900 hover:bg-blue-50"
+              >
+                Simular ONP / AFP
+              </a>
             </>
           ) : (
             <>
