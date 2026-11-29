@@ -98,6 +98,10 @@ async function Contenido({ searchParams }: Props) {
           className="mt-4 inline-block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
           Revisar y autorizar incidencias
         </Link>
+        <Link href="/demo/sustentos"
+          className="ml-3 mt-4 inline-block rounded-lg border border-blue-300 px-5 py-3 font-semibold text-blue-700">
+          Adjuntar sustentos privados
+        </Link>
         <p className="mt-2 text-slate-600">
           Registra observaciones de prueba por trabajador y fecha. No aplica
           descuentos, vacaciones ni pagos automáticamente.
