@@ -2,7 +2,9 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { inicial, simularPension } from "./actions";
+import { simularPension, type EstadoSimulacion } from "./actions";
+
+const inicial: EstadoSimulacion = { error: "", resultado: null };
 
 type Trabajador = {
   id_trabajador: string;
