@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { guardarPension } from "./pension-actions";
 
@@ -26,7 +26,7 @@ function BotonGuardar() {
   );
 }
 
-export default function PensionForm({
+function PensionFormEditor({
   idTrabajador,
   sistemaActual,
   afpActual,
@@ -38,15 +38,6 @@ export default function PensionForm({
   const [comision, setComision] = useState(
     comisionActual ?? ""
   );
-
-  // Sincronizar los datos cuando el servidor actualiza
-  // la información del trabajador.
-  useEffect(() => {
-    setSistema(sistemaActual);
-    setAfp(afpActual ?? "");
-    setComision(comisionActual ?? "");
-    setEditando(false);
-  }, [sistemaActual, afpActual, comisionActual]);
 
   function cancelar() {
     setSistema(sistemaActual);
@@ -168,4 +159,19 @@ export default function PensionForm({
       </div>
     </form>
   );
+}
+
+/**
+ * Cuando el servidor devuelve una nueva configuracion, React monta
+ * un editor nuevo con esos valores sin sincronizar estado en un effect.
+ */
+export default function PensionForm(props: Props) {
+  const clave = [
+    props.idTrabajador,
+    props.sistemaActual,
+    props.afpActual ?? "",
+    props.comisionActual ?? "",
+  ].join(":");
+
+  return <PensionFormEditor key={clave} {...props} />;
 }
