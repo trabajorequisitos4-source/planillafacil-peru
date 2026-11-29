@@ -250,6 +250,19 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </header>
 
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-5">
+          <h2 className="font-semibold text-blue-950">
+            Compara los descuentos del equipo completo
+          </h2>
+          <p className="mt-1 text-sm text-blue-900">
+            Simula todos los trabajadores con ONP/AFP sin modificar la planilla histórica.
+          </p>
+          <Link href="/demo/resumen-pensiones"
+            className="mt-3 inline-block rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800">
+            Ver resumen pensionario del equipo
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
