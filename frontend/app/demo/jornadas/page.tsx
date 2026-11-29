@@ -16,9 +16,12 @@ type Trabajador = {
 type Horario = {
   id_trabajador: string;
   dia_semana: number;
-  inicio: string;
-  fin: string;
+  inicio: string | null;
+  fin: string | null;
   descanso_minutos: number;
+  laborable: boolean;
+  vigente_desde: string;
+  vigente_hasta: string | null;
 };
 type Resumen = {
   id_trabajador: string;
@@ -63,8 +66,8 @@ async function Contenido({ searchParams }: Props) {
         supabase.from("demo_trabajadores")
           .select("id_trabajador,nombres,apellidos,fecha_ingreso")
           .eq("id_demo",demo.id_demo).order("apellidos"),
-        supabase.from("demo_horarios_semanales")
-          .select("id_trabajador,dia_semana,inicio,fin,descanso_minutos")
+        supabase.from("demo_horarios_vigencias")
+          .select("id_trabajador,dia_semana,inicio,fin,descanso_minutos,laborable,vigente_desde,vigente_hasta")
           .eq("id_demo",demo.id_demo),
       ])
     : [{ data: [] as Trabajador[], error: null },{ data: [] as Horario[], error: null }];
@@ -72,7 +75,14 @@ async function Contenido({ searchParams }: Props) {
     throw new Error("No se pudieron consultar los trabajadores u horarios.");
   }
   const trabajadores = (tr.data ?? []) as Trabajador[];
-  const horarios = (hr.data ?? []) as Horario[];
+  const versiones = (hr.data ?? []) as Horario[];
+  // La tabla semanal representa el horario vigente el primer día del mes consultado.
+  // El reporte mensual, en cambio, calcula la vigencia de cada día del mes.
+  const referencia = `${mes}-01`;
+  const horarios = versiones.filter(h =>
+    h.vigente_desde <= referencia &&
+    (h.vigente_hasta === null || h.vigente_hasta > referencia)
+  );
   const indice = new Map(horarios.map(h => [`${h.id_trabajador}:${h.dia_semana}`,h]));
 
   let resumen: Resumen[] = [];
@@ -96,7 +106,7 @@ async function Contenido({ searchParams }: Props) {
   }),{ programados:0,registrados:0,pendientes:0,tardanzas:0 });
 
   const mensajes: Record<string,string> = {
-    guardado:"Horario actualizado y cambio registrado en auditoría.",
+    guardado:"Nueva versión del horario registrada desde la fecha indicada, sin modificar meses previos.",
     invalido:"Verifica trabajador, día, horas y descanso.",
     error:"No se pudo guardar el horario. Revisa los datos y la sesión.",
   };
@@ -126,8 +136,9 @@ async function Contenido({ searchParams }: Props) {
         <section className="rounded-2xl bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold">Horarios semanales por trabajador</h2>
           <p className="mt-2 text-sm text-slate-600">
-            Los días sin horario configurado aparecen como «Sin horario»; esto no
-            determina por sí mismo si son descansos legales.
+            Se muestra la jornada vigente al primer día de ${mes}. El reporte mensual
+            utiliza el horario vigente de cada fecha, aunque haya cambios dentro del mes.
+            «Sin horario» no determina por sí mismo un descanso legal.
           </p>
           <div className="mt-5 overflow-x-auto">
             <table className="w-full min-w-[840px] text-left text-sm">
@@ -144,13 +155,15 @@ async function Contenido({ searchParams }: Props) {
                     {dias.map((d,i)=>{
                       const h=indice.get(`${t.id_trabajador}:${i+1}`);
                       return <td key={d} className="p-3 text-xs">
-                        {h ? (
+                        {h?.laborable && h.inicio && h.fin ? (
                           <span className="font-medium text-blue-800">
                             {h.inicio.slice(0,5)}–{h.fin.slice(0,5)}
                             <span className="block font-normal text-slate-500">
                               Desc. {h.descanso_minutos} min
                             </span>
                           </span>
+                        ) : h && !h.laborable ? (
+                          <span className="text-slate-600">Día sin jornada</span>
                         ) : <span className="text-slate-400">Sin horario</span>}
                       </td>;
                     })}
@@ -176,6 +189,11 @@ async function Contenido({ searchParams }: Props) {
                 <select name="dia_semana" className="rounded-lg border p-3">
                   {dias.map((d,i)=><option key={d} value={i+1}>{d}</option>)}
                 </select>
+              </label>
+              <label className="flex flex-col gap-2 text-sm">
+                Vigente desde
+                <input type="date" name="vigente_desde" required
+                  defaultValue="2026-12-01" className="rounded-lg border p-3"/>
               </label>
               <label className="flex flex-col gap-2 text-sm">
                 Tipo de día
@@ -210,8 +228,9 @@ async function Contenido({ searchParams }: Props) {
             Necesitas una demostración activa para modificar horarios.
           </p>}
           <p className="mt-3 text-xs text-slate-500">
-            Este primer módulo admite horarios del mismo día. Aún no soporta turnos nocturnos,
-            rotativos ni múltiples tramos por día.
+            Los cambios solo se aplican desde su fecha de vigencia y no pueden
+            comenzar en el pasado. En esta fase se admiten horarios de un solo tramo
+            dentro del mismo día, sin jornadas nocturnas ni turnos rotativos.
           </p>
         </section>
 
