@@ -132,15 +132,22 @@ async function PlanillasContent({ searchParams }: Props) {
     (snapshots ?? []).map((snapshot) => [snapshot.id_detalle, snapshot])
   );
 
-  const { data: versionActiva, error: versionesError } = await supabase
+  // Sugerir un periodo con tasas aprobadas que no tenga una planilla previa.
+  // El servidor valida además que TODOS los parámetros aplicables existan.
+  const { data: versionesAprobadas, error: versionesError } = await supabase
     .from("parametros_laborales_versiones")
-    .select("id_version")
-    .eq("estado", "APROBADO")
-    .limit(1);
+    .select("vigencia_desde")
+    .eq("estado", "APROBADO");
   if (versionesError) {
     throw new Error("No se pudo consultar el estado de las tasas.");
   }
-  const hayTasasAprobadas = Boolean(versionActiva?.length);
+
+  const periodosConTasas = [...new Set(
+    (versionesAprobadas ?? []).map((v) => v.vigencia_desde.slice(0, 7))
+  )].sort().reverse();
+  const periodosExistentes = new Set(listaPlanillas.map((p) => p.periodo.slice(0, 7)));
+  const periodosSugeridos = periodosConTasas.filter((p) => !periodosExistentes.has(p));
+  const hayTasasAprobadas = periodosConTasas.length > 0;
 
 
   // 6. Obtener nombres de trabajadores
@@ -366,19 +373,33 @@ async function PlanillasContent({ searchParams }: Props) {
             <p className="mt-4 rounded-lg bg-amber-50 p-4">
               Se requiere una demostración activa.
             </p>
+          ) : periodosSugeridos.length === 0 ? (
+            <p className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+              Los meses con tasas aprobadas ya tienen una planilla guardada
+              en este entorno. Por seguridad, no podemos sobrescribirlas.
+              Para generar otro mes, necesitamos tasas aprobadas para ese
+              periodo. Puedes consultar el cálculo individual sin modificar el historial.
+            </p>
           ) : (
-            <form action={generarPlanillaPensionada}
-              className="mt-5 flex flex-wrap items-end gap-4">
-              <label className="flex flex-col gap-2 text-sm font-medium">
-                Mes a simular
-                <input type="month" name="periodo" required
-                  className="rounded-lg border p-3"/>
-              </label>
-              <button type="submit"
-                className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
-                Generar con ONP / AFP
-              </button>
-            </form>
+            <>
+              <form action={generarPlanillaPensionada}
+                className="mt-5 flex flex-wrap items-end gap-4">
+                <label className="flex flex-col gap-2 text-sm font-medium">
+                  Mes a simular
+                  <input type="month" name="periodo" required
+                    defaultValue={periodosSugeridos[0]}
+                    className="rounded-lg border p-3"/>
+                </label>
+                <button type="submit"
+                  className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+                  Generar con ONP / AFP
+                </button>
+              </form>
+              <p className="mt-3 text-xs text-slate-600">
+                Periodos sugeridos según tasas aprobadas: {periodosSugeridos.join(", ")}.
+                El cálculo verificará todas las tasas necesarias.
+              </p>
+            </>
           )}
           <p className="mt-4 text-xs text-slate-500">
             Simulación de descuentos pensionarios, no boleta laboral oficial.
