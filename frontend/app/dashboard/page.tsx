@@ -23,6 +23,14 @@ async function DashboardContent() {
     redirect("/login");
   }
 
+  // La administración laboral es global e independiente del rol empresarial.
+  const { data: esAdministrador, error: adminError } =
+    await supabase.rpc("es_aprobador_laboral");
+
+  if (adminError) {
+    throw new Error("No se pudo verificar el acceso administrativo.");
+  }
+
   // 2. Consultar asignación empresarial
   const {
     data: asignacion,
@@ -257,6 +265,24 @@ async function DashboardContent() {
             </>
           )}
         </section>
+
+        {esAdministrador === true && (
+          <section className="mt-8 rounded-2xl border border-blue-200 bg-white p-6">
+            <h2 className="text-xl font-bold text-slate-900">
+              Administración global de PlanillaFácil
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Tu cuenta puede revisar y aprobar tasas laborales.
+              Este permiso es independiente de la pertenencia a una empresa.
+            </p>
+            <a
+              href="/admin/parametros"
+              className="mt-4 inline-block rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+            >
+              Revisar tasas ONP / AFP
+            </a>
+          </section>
+        )}
 
         {/* CIERRE DE SESIÓN */}
         <LogoutButton />
