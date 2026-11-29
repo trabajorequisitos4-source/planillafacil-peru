@@ -86,9 +86,23 @@ export default function SubirSustento({
         p_descripcion:descripcion,
       });
       if(registroError){
-        // Queda un objeto privado inaccesible. No exponemos enlace alguno.
-        setEstado("Se subió el archivo pero no se vinculó al expediente. "+
-          "No reintentes con información real; informa este error: "+registroError.code);
+        // Compensación best-effort: eliminar la subida huérfana.
+        // La política de Storage solo permite borrar archivos no vinculados
+        // de incidencias propias, pendientes y periodos abiertos.
+        const {error:limpiezaError}=await supabase.storage
+          .from(BUCKET).remove([ruta]);
+        if(limpiezaError){
+          setEstado(
+            "El documento no se vinculó y no se pudo limpiar el objeto privado. "+
+            "No subas información real; reporta el código "+registroError.code+
+            " para que administración lo revise."
+          );
+        }else{
+          setEstado(
+            "El documento no se vinculó y la subida temporal se eliminó. "+
+            "Revisa la incidencia y vuelve a intentarlo con un archivo de prueba."
+          );
+        }
         return;
       }
       setEstado("Documento registrado en el expediente.");
