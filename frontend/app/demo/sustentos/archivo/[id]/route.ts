@@ -32,6 +32,17 @@ export async function GET(
   if(signError||!enlace?.signedUrl){
     return NextResponse.json({error:"No se pudo abrir el documento"},{status:403});
   }
+  // Registrar la emisión del enlace ANTES de entregarlo al navegador.
+  // No demuestra una descarga efectiva; sí identifica quién lo solicitó.
+  const {data:idAuditoria,error:auditError}=await supabase.rpc(
+    "auditar_enlace_sustento_demo",{p_id_sustento:id}
+  );
+  if(auditError||!idAuditoria){
+    return NextResponse.json(
+      {error:"No se pudo registrar el acceso autorizado"},
+      {status:503,headers:{"Cache-Control":"no-store"}}
+    );
+  }
   const response=NextResponse.redirect(enlace.signedUrl,302);
   response.headers.set("Cache-Control","private, no-store");
   response.headers.set("Referrer-Policy","no-referrer");
