@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import { createClient } from "../../../lib/supabase/server";
-import { generarPlanilla } from "./actions";
+import { generarPlanilla, generarPlanillaPensionada } from "./actions";
 
 type Props = {
   searchParams: Promise<{ estado?: string }>;
@@ -101,7 +101,7 @@ async function PlanillasContent({ searchParams }: Props) {
       ? await supabase
           .from("demo_planilla_detalle")
           .select(
-            "id_planilla, id_trabajador, remuneracion_bruta"
+            "id_detalle, id_planilla, id_trabajador, remuneracion_bruta"
           )
           .in("id_planilla", idsPlanillas)
       : { data: [], error: null };
@@ -113,6 +113,35 @@ async function PlanillasContent({ searchParams }: Props) {
   }
 
   const listaDetalles = detalles ?? [];
+
+  // Los snapshots solo existen para planillas creadas con el nuevo motor.
+  // Las simulaciones antiguas permanecen sin modificar.
+  const idsDetalles = listaDetalles.map((detalle) => detalle.id_detalle);
+  const { data: snapshots, error: snapshotsError } =
+    idsDetalles.length > 0
+      ? await supabase.from("demo_pension_snapshots")
+          .select("id_detalle, sistema_pension, descuento_total, neto_estimado")
+          .in("id_detalle", idsDetalles)
+      : { data: [], error: null };
+
+  if (snapshotsError) {
+    throw new Error("No se pudieron consultar los snapshots pensionarios.");
+  }
+
+  const pensionPorDetalle = new Map(
+    (snapshots ?? []).map((snapshot) => [snapshot.id_detalle, snapshot])
+  );
+
+  const { data: versionActiva, error: versionesError } = await supabase
+    .from("parametros_laborales_versiones")
+    .select("id_version")
+    .eq("estado", "APROBADO")
+    .limit(1);
+  if (versionesError) {
+    throw new Error("No se pudo consultar el estado de las tasas.");
+  }
+  const hayTasasAprobadas = Boolean(versionActiva?.length);
+
 
   // 6. Obtener nombres de trabajadores
   const idsTrabajadores = [
@@ -162,12 +191,23 @@ async function PlanillasContent({ searchParams }: Props) {
       items,
       cantidad: items.length,
       total,
+      pensionCompleta:
+        items.length > 0 &&
+        items.every((detalle) => pensionPorDetalle.has(detalle.id_detalle)),
+      totalDescuentos: items.reduce((suma, detalle) =>
+        suma + Number(pensionPorDetalle.get(detalle.id_detalle)?.descuento_total ?? 0), 0),
+      totalNeto: items.reduce((suma, detalle) =>
+        suma + Number(pensionPorDetalle.get(detalle.id_detalle)?.neto_estimado ?? 0), 0),
     };
   });
 
   const mensajes: Record<string, string> = {
     generada:
       "Simulación generada o recuperada correctamente.",
+    pensionada_generada:
+      "Planilla pensionaria generada y guardada con sus parámetros históricos.",
+    error_pensionada:
+      "No se pudo generar. Comprueba que todas las tasas estén aprobadas, todos los trabajadores tengan ONP/AFP, que ninguno ingresó a mitad de mes y que el periodo no tenga otra planilla.",
     periodo_invalido:
       "Selecciona un periodo mensual válido.",
     error_generar:
@@ -303,9 +343,46 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
 
           <p className="mt-4 text-xs text-slate-500">
-            Esta simulación no incluye AFP, ONP,
+            Esta simulación básica no incluye AFP, ONP,
             beneficios sociales ni días trabajados.
             No constituye una planilla laboral oficial.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-bold">
+            Planilla con descuentos ONP / AFP
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            La nueva modalidad guarda los descuentos y las versiones de tasas
+            utilizadas. No puede reemplazar ni recalcular un mes ya generado.
+          </p>
+          {!hayTasasAprobadas ? (
+            <p className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+              Las tasas están pendientes de aprobación administrativa.
+              No es posible emitir esta simulación todavía.
+            </p>
+          ) : !pruebaActiva ? (
+            <p className="mt-4 rounded-lg bg-amber-50 p-4">
+              Se requiere una demostración activa.
+            </p>
+          ) : (
+            <form action={generarPlanillaPensionada}
+              className="mt-5 flex flex-wrap items-end gap-4">
+              <label className="flex flex-col gap-2 text-sm font-medium">
+                Mes a simular
+                <input type="month" name="periodo" required
+                  className="rounded-lg border p-3"/>
+              </label>
+              <button type="submit"
+                className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+                Generar con ONP / AFP
+              </button>
+            </form>
+          )}
+          <p className="mt-4 text-xs text-slate-500">
+            Simulación de descuentos pensionarios, no boleta laboral oficial.
+            Los ingresantes a mitad de mes requieren el módulo de prorrateo.
           </p>
         </section>
 
@@ -349,6 +426,19 @@ async function PlanillasContent({ searchParams }: Props) {
                     </div>
                   </div>
 
+                  {planilla.pensionCompleta && (
+                    <div className="border-b border-slate-100 bg-blue-50 px-5 py-4">
+                      <p className="font-semibold text-blue-900">
+                        Descuentos pensionarios: {moneda.format(planilla.totalDescuentos)}
+                      </p>
+                      <p className="font-semibold text-blue-900">
+                        Neto estimado: {moneda.format(planilla.totalNeto)}
+                      </p>
+                      <p className="text-xs text-blue-800">
+                        Resultado histórico guardado. No incluye otros descuentos.
+                      </p>
+                    </div>
+                  )}
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
                       <thead className="bg-white text-slate-500">
