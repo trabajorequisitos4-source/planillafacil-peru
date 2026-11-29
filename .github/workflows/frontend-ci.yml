@@ -3,13 +3,15 @@ name: Frontend CI
 on:
   push:
     branches:
-      - feature/**
-      - fix/**
       - main
   pull_request:
     branches:
       - main
-      - feature/**
+      - feature/sprint1-seguridad
+
+concurrency:
+  group: frontend-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
