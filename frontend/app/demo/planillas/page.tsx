@@ -303,6 +303,20 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-5">
+          <h2 className="font-semibold text-indigo-950">
+            Laboratorio de conceptos y escenarios de planilla
+          </h2>
+          <p className="mt-1 text-sm text-indigo-900">
+            Prueba ingresos o reducciones hipotéticas, con desglose ONP/AFP.
+            No altera remuneraciones, tributos ni planillas históricas.
+          </p>
+          <Link href="/demo/escenarios-planilla"
+            className="mt-3 inline-block rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">
+            Simular conceptos y ajustes
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
