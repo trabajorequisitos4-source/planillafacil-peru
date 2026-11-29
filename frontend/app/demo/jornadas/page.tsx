@@ -247,6 +247,9 @@ async function Contenido({ searchParams }: Props) {
               <Link href="/demo/calendario-asistencia" className="font-semibold text-blue-700 underline">
                 Calendario diario
               </Link>
+              <Link href="/demo/revision-incidencias" className="font-semibold text-blue-700 underline">
+                Revisar incidencias
+              </Link>
             </div>
           </div>
           <form method="get" className="mt-4 flex flex-wrap items-end gap-3">
