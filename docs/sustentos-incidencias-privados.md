@@ -22,4 +22,4 @@
 - Enlaces firmados continúan siendo utilizables hasta su vencimiento de 60 segundos aun cuando cambie la autorización. No compartir enlaces.
 - Bucket privado no equivale a expediente legal ni a archivo regulatorio apto para producción; diseñar retención, encriptación y eliminación conforme a la ley de protección de datos.
 - El revisor con acceso aceptado ve los archivos de las incidencias de la demo; para uso real limitar por expediente/rol, documentar quién accedió y exigir autorización empresarial.
-- El código SQL está aplicado como migración remota de Supabase `sustentos_incidencias_storage_privado_v1`. **Falta exportarlo como archivo de migración reproducible completo** con su DDL/políticas/funciones; este documento es una referencia de implementación, no lo sustituye.
+- El código SQL está aplicado como migración remota de Supabase `sustentos_incidencias_storage_privado_v1`. Su SQL completo aplicado se recuperó del historial remoto y quedó versionado en `db/changes/019_sustentos_storage_privado.sql`. Los esquemas base anteriores deben existir para reproducirlo.
