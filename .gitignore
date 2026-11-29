@@ -1,0 +1,28 @@
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Archivos generados
+.next/
+**/.next/
+dist/
+coverage/
+
+# Variables privadas
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Claves privadas
+*.pem
+*.key
+*.p12
+
+# Temporales
+*.log
+.DS_Store
+Thumbs.db
