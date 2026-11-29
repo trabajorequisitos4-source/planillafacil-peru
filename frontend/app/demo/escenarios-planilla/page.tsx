@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../../../lib/supabase/server";
 import { agregarAjuste, desactivarAjuste } from "./actions";
+import { guardarCaptura } from "./captura-actions";
 
 type Props={searchParams:Promise<{periodo?:string;estado?:string}>};
 type Escenario={
@@ -27,6 +28,8 @@ const nombres:Record<string,string>={
  desactivado:"Ajuste desactivado. El historial permanece guardado.",
  invalido:"Verifica el trabajador, concepto, importe y periodo.",
  error:"No se pudo modificar el escenario. Comprueba los datos y la vigencia de la prueba.",
+ captura_invalida:"Escribe una etiqueta válida para la captura.",
+ captura_error:"No fue posible guardar la captura del escenario.",
 };
 
 async function Contenido({searchParams}:Props){
@@ -108,6 +111,33 @@ async function Contenido({searchParams}:Props){
    </p>}
 
    {!errorCalculo&&resumen.length>0&&<>
+    <section className="rounded-xl border border-indigo-200 bg-white p-5 shadow-sm">
+      <h2 className="text-lg font-bold">Guardar una copia del escenario</h2>
+      <p className="mt-2 text-sm text-slate-600">
+        Guarda una fotografía inmutable de los importes actuales. No genera ni
+        modifica una planilla oficial y conserva las advertencias del cálculo.
+      </p>
+      <form action={guardarCaptura} className="mt-4 flex flex-wrap items-end gap-3">
+        <input type="hidden" name="periodo" value={periodo}/>
+        <label className="flex flex-1 flex-col gap-2 text-sm">
+          Etiqueta de referencia
+          <input name="etiqueta" maxLength={100} required
+            defaultValue={`Escenario educativo ${periodo}`}
+            className="rounded-lg border p-3"/>
+        </label>
+        <button className="rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white">
+          Guardar captura
+        </button>
+      </form>
+      <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
+        <Link href={`/demo/historial-escenarios?periodo=${periodo}`} className="underline">
+          Consultar historial
+        </Link>
+        <Link href={`/demo/escenarios-planilla/exportar?periodo=${periodo}`} className="underline">
+          Exportar CSV del escenario actual
+        </Link>
+      </div>
+    </section>
     <div className="grid gap-3 sm:grid-cols-5">
      {([
       ["Sueldos base",totales.bruto],
