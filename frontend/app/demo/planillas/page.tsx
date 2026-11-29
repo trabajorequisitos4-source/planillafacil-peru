@@ -289,6 +289,20 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+        <div className="rounded-xl border border-sky-200 bg-sky-50 p-5">
+          <h2 className="font-semibold text-sky-950">
+            Horarios semanales y resumen de asistencias
+          </h2>
+          <p className="mt-1 text-sm text-sky-900">
+            Consulta el horario del equipo, sus registros mensuales y los días sin
+            información. Los registros no modifican sueldos ni planillas.
+          </p>
+          <Link href="/demo/jornadas"
+            className="mt-3 inline-block rounded-lg bg-sky-700 px-4 py-2 font-semibold text-white hover:bg-sky-800">
+            Ver horarios y cobertura
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
