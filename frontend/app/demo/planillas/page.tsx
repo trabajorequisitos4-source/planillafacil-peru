@@ -275,6 +275,20 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+        <div className="rounded-xl border border-slate-300 bg-white p-5">
+          <h2 className="font-semibold text-slate-900">
+            Asistencias e incidencias del personal
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Anota asistencias, tardanzas, inasistencias y permisos de prueba.
+            El registro es informativo y no modifica la planilla ni sus descuentos.
+          </p>
+          <Link href="/demo/asistencias"
+            className="mt-3 inline-block rounded-lg bg-slate-800 px-4 py-2 font-semibold text-white hover:bg-slate-900">
+            Registrar incidencias
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
