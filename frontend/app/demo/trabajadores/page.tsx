@@ -1,0 +1,462 @@
+
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { redirect } from "next/navigation";
+import Link from "next/link";
+
+import { createClient } from "../../../lib/supabase/server";
+import { registrarTrabajador } from "./actions";
+import PensionForm from "./pension-form";
+
+type Props = {
+  searchParams: Promise<{ estado?: string }>;
+};
+
+const dinero = new Intl.NumberFormat("es-PE", {
+  style: "currency",
+  currency: "PEN",
+});
+
+async function TrabajadoresContent({
+  searchParams,
+}: Props) {
+  // Renderizar durante la petición en Next.js 16
+  await connection();
+
+  const supabase = await createClient();
+  const { estado } = await searchParams;
+
+  // 1. Verificar autenticación
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    redirect("/login");
+  }
+
+  // 2. Buscar entorno demo
+  const { data: demo, error: demoError } =
+    await supabase
+      .from("entornos_demo")
+      .select("id_demo, fecha_vencimiento")
+      .eq("id_usuario", user.id)
+      .maybeSingle();
+
+  if (demoError) {
+    throw new Error(
+      "No se pudo consultar tu prueba gratuita."
+    );
+  }
+
+  // 3. Comprobar vigencia
+  const { data: permitido, error: permisoError } =
+    await supabase.rpc("puede_usar_demo");
+
+  if (permisoError) {
+    throw new Error(
+      "No se pudo verificar la vigencia de la prueba."
+    );
+  }
+
+  const pruebaActiva = Boolean(
+    demo && permitido === true
+  );
+
+  // 4. Consultar trabajadores con información pensionaria
+  const { data: trabajadores, error: listaError } =
+    demo
+      ? await supabase
+          .from("demo_trabajadores")
+          .select(`
+            id_trabajador,
+            nombres,
+            apellidos,
+            cargo,
+            sueldo,
+            fecha_ingreso,
+            sistema_pension,
+            afp,
+            tipo_comision
+          `)
+          .eq("id_demo", demo.id_demo)
+          .order("fecha_creacion", {
+            ascending: false,
+          })
+      : { data: [], error: null };
+
+  if (listaError) {
+    throw new Error(
+      "No se pudieron consultar los trabajadores."
+    );
+  }
+
+  const lista = trabajadores ?? [];
+
+  // 5. Mensajes
+  const mensajes: Record<string, string> = {
+    guardado:
+      "Trabajador ficticio registrado correctamente.",
+
+    datos_invalidos:
+      "Revisa los datos del formulario.",
+
+    sin_demo:
+      "Primero debes activar tu prueba gratuita.",
+
+    demo_vencida:
+      "Tu prueba gratuita no está vigente.",
+
+    error_guardar:
+      "No se pudo guardar el trabajador.",
+
+    pension_guardada:
+      "Sistema pensionario guardado correctamente.",
+
+    pension_invalida:
+      "Selecciona una opción pensionaria válida.",
+
+    error_pension:
+      "No se pudo guardar la pensión. Comprueba tu prueba gratuita.",
+  };
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-8 text-slate-900">
+      <div className="mx-auto max-w-6xl space-y-7">
+
+        {/* CABECERA */}
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-blue-700">
+              PLANILLAFÁCIL PERÚ · DEMOSTRACIÓN
+            </p>
+
+            <h1 className="mt-2 text-3xl font-bold">
+              Gestión de trabajadores
+            </h1>
+
+            <p className="mt-2 text-slate-600">
+              Registra trabajadores ficticios,
+              configura sus pensiones y explora
+              el sistema.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/demo/planillas"
+              className="rounded-xl bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800"
+            >
+              Ir a planillas
+            </Link>
+
+            <Link
+              href="/dashboard"
+              className="rounded-xl border border-slate-300 bg-white px-5 py-3 font-medium hover:bg-slate-50"
+            >
+              Volver al dashboard
+            </Link>
+          </div>
+        </header>
+
+        {/* INDICADORES */}
+        <div className="grid gap-4 md:grid-cols-3">
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm">
+            <p className="text-sm text-slate-500">
+              Trabajadores registrados
+            </p>
+
+            <p className="mt-2 text-4xl font-bold">
+              {lista.length}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm">
+            <p className="text-sm text-slate-500">
+              Afiliados a ONP
+            </p>
+
+            <p className="mt-2 text-4xl font-bold">
+              {lista.filter(
+                (t) => t.sistema_pension === "ONP"
+              ).length}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm">
+            <p className="text-sm text-slate-500">
+              Estado de prueba
+            </p>
+
+            <p
+              className={`mt-2 text-xl font-bold ${
+                pruebaActiva
+                  ? "text-green-700"
+                  : "text-amber-700"
+              }`}
+            >
+              {pruebaActiva ? "ACTIVA" : "NO ACTIVA"}
+            </p>
+          </div>
+        </div>
+
+        {/* MENSAJES */}
+        {estado && mensajes[estado] && (
+          <div
+            role="status"
+            className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900"
+          >
+            {mensajes[estado]}
+          </div>
+        )}
+
+        {/* PRUEBA VENCIDA */}
+        {!pruebaActiva && (
+          <div
+            role="status"
+            className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900"
+          >
+            La prueba gratuita no está activa.
+            Puedes consultar tus trabajadores ficticios,
+            pero no registrar nuevos ni cambiar
+            su información pensionaria.
+
+            {!demo && (
+              <Link
+                href="/dashboard"
+                className="mt-3 block font-bold underline"
+              >
+                Activar prueba gratuita
+              </Link>
+            )}
+          </div>
+        )}
+
+        {/* REGISTRAR TRABAJADOR */}
+        {pruebaActiva && (
+          <section className="rounded-2xl bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-bold">
+              Registrar trabajador ficticio
+            </h2>
+
+            <p className="mt-2 text-sm text-slate-600">
+              Completa los datos del trabajador.
+              Su sistema pensionario podrá configurarse
+              después del registro.
+            </p>
+
+            <form
+              action={registrarTrabajador}
+              className="mt-6 grid gap-5 md:grid-cols-2"
+            >
+              <label className="block text-sm font-medium">
+                Nombres
+
+                <input
+                  name="nombres"
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  placeholder="Ej. Carlos"
+                  className="mt-2 w-full rounded-xl border border-slate-300 p-3"
+                />
+              </label>
+
+              <label className="block text-sm font-medium">
+                Apellidos
+
+                <input
+                  name="apellidos"
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  placeholder="Ej. Ramírez"
+                  className="mt-2 w-full rounded-xl border border-slate-300 p-3"
+                />
+              </label>
+
+              <label className="block text-sm font-medium">
+                Cargo
+
+                <input
+                  name="cargo"
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  placeholder="Ej. Asistente administrativo"
+                  className="mt-2 w-full rounded-xl border border-slate-300 p-3"
+                />
+              </label>
+
+              <label className="block text-sm font-medium">
+                Sueldo mensual (S/)
+
+                <input
+                  name="sueldo"
+                  type="number"
+                  required
+                  min="0"
+                  max="1000000"
+                  step="0.01"
+                  placeholder="1500.00"
+                  className="mt-2 w-full rounded-xl border border-slate-300 p-3"
+                />
+              </label>
+
+              <label className="block text-sm font-medium">
+                Fecha de ingreso
+
+                <input
+                  name="fecha_ingreso"
+                  type="date"
+                  required
+                  className="mt-2 w-full rounded-xl border border-slate-300 p-3"
+                />
+              </label>
+
+              <div className="flex items-end">
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+                >
+                  Guardar trabajador
+                </button>
+              </div>
+            </form>
+
+            <p className="mt-4 text-xs text-slate-500">
+              Utiliza únicamente datos ficticios.
+              Este entorno no genera planillas oficiales.
+            </p>
+          </section>
+        )}
+
+        {/* LISTADO DE TRABAJADORES */}
+        <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
+          <div className="border-b border-slate-200 p-6">
+            <h2 className="text-xl font-bold">
+              Trabajadores de demostración
+            </h2>
+
+            <p className="mt-2 text-sm text-slate-500">
+              Consulta los trabajadores y configura
+              su sistema de pensiones.
+            </p>
+          </div>
+
+          {lista.length === 0 ? (
+            <p className="p-8 text-center text-slate-500">
+              Todavía no tienes trabajadores registrados.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[900px] text-left text-sm">
+
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th className="p-4">Trabajador</th>
+                    <th className="p-4">Cargo</th>
+                    <th className="p-4">Sueldo</th>
+                    <th className="p-4">Ingreso</th>
+                    <th className="p-4">
+                      Sistema pensionario
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {lista.map((trabajador) => (
+                    <tr
+                      key={trabajador.id_trabajador}
+                      className="border-t border-slate-100 align-top"
+                    >
+                      <td className="p-4 font-medium">
+                        {trabajador.nombres}{" "}
+                        {trabajador.apellidos}
+                      </td>
+
+                      <td className="p-4">
+                        {trabajador.cargo}
+                      </td>
+
+                      <td className="p-4">
+                        {dinero.format(
+                          Number(trabajador.sueldo)
+                        )}
+                      </td>
+
+                      <td className="p-4">
+                        {trabajador.fecha_ingreso
+                          .split("-")
+                          .reverse()
+                          .join("/")}
+                      </td>
+
+                      <td className="p-4">
+                        {pruebaActiva ? (
+                          <PensionForm
+                            idTrabajador={
+                              trabajador.id_trabajador
+                            }
+                            sistemaActual={
+                              trabajador.sistema_pension
+                            }
+                            afpActual={trabajador.afp}
+                            comisionActual={
+                              trabajador.tipo_comision
+                            }
+                          />
+                        ) : (
+                          <div className="rounded-lg bg-slate-100 p-3">
+                            <p className="font-medium">
+                              {trabajador.sistema_pension ===
+                              "SIN_ASIGNAR"
+                                ? "Sin asignar"
+                                : trabajador.sistema_pension}
+                            </p>
+
+                            {trabajador.afp && (
+                              <p className="mt-1 text-xs text-slate-600">
+                                {trabajador.afp}
+                                {trabajador.tipo_comision
+                                  ? ` · ${trabajador.tipo_comision}`
+                                  : ""}
+                              </p>
+                            )}
+
+                            <p className="mt-2 text-xs text-amber-700">
+                              Edición no disponible
+                            </p>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
+
+// PÁGINA PRINCIPAL
+export default function DemoTrabajadoresPage(props: Props) {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-slate-100 p-8">
+          <p className="text-slate-600">
+            Cargando trabajadores de demostración...
+          </p>
+        </main>
+      }
+    >
+      <TrabajadoresContent {...props} />
+    </Suspense>
+  );
+}
