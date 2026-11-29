@@ -90,6 +90,9 @@ async function Contenido({ searchParams }: Props) {
         <Link href="/dashboard" className="text-blue-700 underline">
           Volver al panel
         </Link>
+        <Link href="/demo/sustentos" className="text-blue-700 underline">
+          Consultar archivos de sustento
+        </Link>
         <header>
           <p className="text-sm font-bold text-blue-700">CONTROL INTERNO · DEMOSTRACIÓN</p>
           <h1 className="mt-2 text-3xl font-bold">Revisión de incidencias</h1>
