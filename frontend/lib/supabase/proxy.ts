@@ -1,0 +1,46 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+
+/**
+ * Renueva tokens expirados y sincroniza cookies entre el request
+ * que recibirán los Server Components y la respuesta al navegador.
+ *
+ * La autorización de cada operación se sigue verificando en las
+ * páginas, acciones del servidor y políticas RLS.
+ */
+export async function updateSession(request: NextRequest) {
+  let response = NextResponse.next({ request });
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet, headers) {
+          cookiesToSet.forEach(({ name, value }) => {
+            request.cookies.set(name, value);
+          });
+
+          response = NextResponse.next({ request });
+
+          cookiesToSet.forEach(({ name, value, options }) => {
+            response.cookies.set(name, value, options);
+          });
+
+          // Evita cachear respuestas con tokens renovados.
+          for (const [name, value] of Object.entries(headers ?? {})) {
+            response.headers.set(name, value);
+          }
+        },
+      },
+    }
+  );
+
+  // No confiar en getSession() para validar identidad en el servidor.
+  await supabase.auth.getClaims();
+
+  return response;
+}
