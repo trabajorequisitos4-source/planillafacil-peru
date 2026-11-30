@@ -39,9 +39,18 @@ const COLUMNAS=[
 
 // Excel CSV formula injection: neutralizar valores con prefijo de formula
 // incluyendo espacios y controles iniciales.
-function celda(v:string|number){
+function celda(v:string|number,indice:number){
  let valor=String(v);
- if(/^[\s\u0000-\u001f]*[=+@-]/u.test(valor) || /^[\u0000-\u001f]/u.test(valor)){
+ // Las columnas tipadas admiten importes negativos numéricos legítimos,
+ // pero nunca fórmulas ni contenido arbitrario.
+ const esMonto=indice>=3&&indice<=11;
+ const esCantidad=indice===12;
+ if((esMonto && /^-?\\d+(?:\\.\\d{1,2})?$/.test(valor)) ||
+    (esCantidad && /^\\d+$/.test(valor))){
+   return '"'+valor+'"';
+ }
+ if(/^[\\s\\u0000-\\u001f]*[=+@-]/u.test(valor) ||
+    /^[\\u0000-\\u001f]/u.test(valor)){
    valor="'"+valor;
  }
  return '"'+valor.replaceAll('"','""')+'"';
@@ -82,7 +91,7 @@ export async function GET(request:NextRequest){
   "SIMULACION NO VALIDA PARA PAGO",
  ]);
  const contenido="\uFEFF"+
-  [COLUMNAS,...valores].map(f=>f.map(v=>celda(v)).join(";")).join("\r\n")+"\r\n";
+  [COLUMNAS,...valores].map(f=>f.map((v,i)=>celda(v,i)).join(";")).join("\r\n")+"\r\n";
  return new NextResponse(contenido,{
   status:200,
   headers:{
