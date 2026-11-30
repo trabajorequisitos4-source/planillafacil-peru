@@ -22,6 +22,7 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
  const [ingresoAnual,setIngresoAnual]=useState("");
  const [meses,setMeses]=useState("0");
  const [gratificacion,setGratificacion]=useState("0");
+ const [baseEsSalud,setBaseEsSalud]=useState("");
  const [enCurso,setEnCurso]=useState(false);
  const [mensaje,setMensaje]=useState("");
  const [resultado,setResultado]=useState<Resultado[]>([]);
@@ -35,7 +36,8 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
   || Number(horas1)>2||Number(horas3)>30
   || !/^[0-6]$/.test(meses)
   || !/^\d+(\.\d{1,2})?$/.test(gratificacion)
-  || (ingresoAnual!==""&&!/^\d+(\.\d{1,2})?$/.test(ingresoAnual))){
+  || (ingresoAnual!==""&&!/^\d+(\.\d{1,2})?$/.test(ingresoAnual))
+  || (baseEsSalud!==""&&!/^\d+(\.\d{1,2})?$/.test(baseEsSalud))){
    setMensaje("Comprueba el periodo y los importes de la simulación.");
    return;
   }
@@ -47,6 +49,7 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
     gratificacion_anterior:Number(gratificacion),
    };
    if(ingresoAnual!=="")datos.ingreso_quinta_anual=Number(ingresoAnual);
+   if(baseEsSalud!=="")datos.base_essalud=Number(baseEsSalud);
    const supabase=createClient();
    const {data,error}=await supabase.rpc("simular_componentes_laborales_demo",{
     p_trabajador:id,p_periodo:`${periodo}-01`,p_datos:datos,
@@ -92,6 +95,17 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
     <input type="number" min={0} max={1000000} step="0.01" value={ingresoAnual}
      placeholder="Opcional" onChange={e=>setIngresoAnual(e.target.value)}
      className="rounded-lg border p-3"/>
+   </label>
+   <label className="flex flex-col gap-2 text-sm">
+    Base total afecta a EsSalud del ejemplo (S/)
+    <input type="number" min={0} step="0.01" value={baseEsSalud}
+     placeholder="Obligatoria para obtener importe EsSalud"
+     onChange={e=>setBaseEsSalud(e.target.value)}
+     className="rounded-lg border p-3"/>
+    <span className="text-xs text-slate-500">
+     Incluye sueldo y otros conceptos remunerativos conocidos, como asignación
+     familiar cuando corresponda. No se presupone igual al sueldo básico.
+    </span>
    </label>
    <label className="flex flex-col gap-2 text-sm">Meses completos ilustrativos (0–6)
     <input type="number" min={0} max={6} step={1} value={meses}
