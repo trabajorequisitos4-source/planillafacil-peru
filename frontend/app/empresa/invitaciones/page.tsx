@@ -4,13 +4,16 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
 import InvitarForm from "./invitar-form";
-import { revocarInvitacionEmpresa } from "./actions";
+import { revocarInvitacionEmpresa, retirarMiembroEmpresa } from "./actions";
 
 type Props = { searchParams: Promise<{ estado?: string }> };
 type Empresa = { id_empresa: string; razon_social: string; estado_verificacion: string };
 type Invitacion = {
   id_invitacion: string; correo: string; rol: string; estado: string;
   creado_en: string; vence_en: string; aceptado_en: string | null;
+};
+type Miembro = {
+  id_usuario: string; correo: string; rol: string; es_propietario: boolean;
 };
 async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
   await connection();
@@ -34,7 +37,11 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
   const listas = await Promise.all(empresas.map(async e => {
     const { data, error } = await supabase.rpc("listar_invitaciones_empresa",{p_id_empresa:e.id_empresa});
     if (error) throw new Error("No se pudo consultar el historial de invitaciones.");
-    return {empresa:e,items:(data??[]) as Invitacion[]};
+    const { data: miembros, error: errorMiembros } = await supabase.rpc("listar_miembros_empresa",{
+      p_id_empresa:e.id_empresa,
+    });
+    if (errorMiembros) throw new Error("No se pudieron consultar los miembros de la empresa.");
+    return {empresa:e,items:(data??[]) as Invitacion[],miembros:(miembros??[]) as Miembro[]};
   }));
   return (
     <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
@@ -50,6 +57,8 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
         </header>
         {estado==="revocada" && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-emerald-900">Invitación revocada correctamente.</p>}
         {estado==="error" && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-900">No se pudo revocar la invitación.</p>}
+        {estado==="miembro_retirado" && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-emerald-900">Colaborador retirado correctamente. Su cuenta personal permanece intacta.</p>}
+        {(estado==="error_miembro" || estado==="miembro_invalido") && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-900">No se pudo retirar el colaborador. Revisa tus permisos.</p>}
         {empresas.length===0 ? (
           <section className="rounded-2xl border bg-white p-6">
             <p className="font-semibold">No tienes una empresa donde seas propietario.</p>
@@ -76,6 +85,36 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
                   )}
                 </div>
               )))}
+            </section>
+            <section className="space-y-4 rounded-2xl border bg-white p-5">
+              <h2 className="text-lg font-bold">Colaboradores con acceso</h2>
+              <p className="text-sm text-slate-600">Aquí puedes retirar el acceso de un colaborador. No se borra su cuenta ni el historial de las planillas.</p>
+              {listas.map(grupo => (
+                <div key={grupo.empresa.id_empresa} className="space-y-2">
+                  <h3 className="text-sm font-extrabold text-[#4a55db]">{grupo.empresa.razon_social}</h3>
+                  {grupo.miembros.map(m=>(
+                    <div key={m.id_usuario} className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 py-3">
+                      <div>
+                        <p className="break-words text-sm font-semibold">{m.correo}</p>
+                        <p className="text-xs text-slate-500">{m.rol}</p>
+                      </div>
+                      {!m.es_propietario && m.rol!=="ADMIN" && (
+                        <details className="min-w-[172px] text-sm">
+                          <summary className="cursor-pointer rounded-lg border border-red-200 px-3 py-2 font-semibold text-red-700">Retirar acceso</summary>
+                          <div className="mt-2 space-y-2 rounded-lg border border-red-100 bg-red-50 p-3">
+                            <p className="text-xs text-red-900">¿Confirmas retirar a esta persona de {grupo.empresa.razon_social}?</p>
+                            <form action={retirarMiembroEmpresa}>
+                              <input type="hidden" name="empresa" value={grupo.empresa.id_empresa}/>
+                              <input type="hidden" name="miembro" value={m.id_usuario}/>
+                              <button type="submit" className="rounded-lg bg-red-700 px-3 py-2 text-xs font-bold text-white">Sí, retirar acceso</button>
+                            </form>
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ))}
             </section>
           </>
         )}
