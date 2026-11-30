@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -11,7 +12,7 @@ type Invitacion = {
   id_invitacion: string; correo: string; rol: string; estado: string;
   creado_en: string; vence_en: string; aceptado_en: string | null;
 };
-export default async function InvitacionesEmpresaPage({ searchParams }: Props) {
+async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
   await connection();
   const { estado } = await searchParams;
   const supabase = await createClient();
@@ -81,5 +82,13 @@ export default async function InvitacionesEmpresaPage({ searchParams }: Props) {
         <p className="text-xs leading-5 text-slate-500">Las empresas pendientes de verificación no pueden operar nóminas reales. El rol Revisor no otorga acceso a los pagos ni a las planillas.</p>
       </div>
     </main>
+  );
+}
+
+export default function InvitacionesEmpresaPage(props: Props) {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Cargando invitaciones…</main>}>
+      <InvitacionesEmpresaPageContent {...props}/>
+    </Suspense>
   );
 }
