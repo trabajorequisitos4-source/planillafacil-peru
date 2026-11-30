@@ -95,6 +95,9 @@ async function Contenido({searchParams}:Props){
    )}
 
    <div className="flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
+    <Link href="/demo/revision-normativa" className="underline">
+     Seguimiento de evidencias normativas
+    </Link>
     <Link href={`/demo/conceptos-laborales?periodo=${periodo}`} className="underline">
      Ver bases de cálculo pendientes
     </Link>
