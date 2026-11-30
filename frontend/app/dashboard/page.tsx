@@ -264,7 +264,7 @@ async function DashboardContent() {
             <Link href="/mis-invitaciones"
               aria-label={invitacionesPendientes ? `${invitacionesPendientes} invitaciones pendientes` : "Mis invitaciones"}
               className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white px-3 py-2.5 text-sm font-bold text-[#4a55db] hover:bg-indigo-50">
-              <span aria-hidden="true">♧</span>
+              <span aria-hidden="true">🔔</span>
               <span>Invitaciones</span>
               {invitacionesPendientes>0 && (
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{invitacionesPendientes}</span>
