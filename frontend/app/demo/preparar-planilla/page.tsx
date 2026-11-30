@@ -187,23 +187,40 @@ async function Contenido({searchParams}:Props){
      <p className="mt-4 text-sm font-semibold">
       {brechas.length} revisiones identificadas · Ninguna habilita pago oficial
      </p>
-     <div className="mt-4 space-y-2">
-      {temas.map(([tema,titulo])=>{
-       const ejemplo=brechas.find(b=>b.tema===tema);
-       return <details key={tema} className="rounded-xl border border-slate-200">
-        <summary className="cursor-pointer p-4 font-semibold hover:bg-slate-50">
-         {titulo} <span className="font-normal text-slate-500">
-          · {ejemplo?.estado.replaceAll("_"," ").toLowerCase()??"sin trabajadores"}
+     <div className="mt-4 space-y-3">
+      {trabajadores.map(t=>{
+       const propios=brechas.filter(b=>b.id_trabajador===t.id_trabajador);
+       return <details key={t.id_trabajador} className="rounded-xl border border-slate-200"
+         open={trabajadores.length===1}>
+        <summary className="cursor-pointer p-4 text-base font-semibold hover:bg-slate-50">
+         {t.nombres} {t.apellidos}
+         <span className="ml-2 text-xs font-normal text-slate-600">
+          · {propios.length} puntos por comprobar
          </span>
         </summary>
-        <div className="space-y-2 border-t p-4 text-sm">
-         <p className="text-slate-700">{ejemplo?.explicacion??"Primero registra trabajadores."}</p>
-         <p className="font-semibold text-blue-900">
-          Siguiente paso: {ejemplo?.siguiente_paso??"Completa los datos del personal."}
-         </p>
+        <div className="space-y-2 border-t p-4">
+         {temas.map(([tema,titulo])=>{
+          const item=propios.find(b=>b.tema===tema);
+          return <details key={tema} className="rounded-lg bg-slate-50">
+           <summary className="cursor-pointer p-3 text-sm font-semibold hover:bg-slate-100">
+            {titulo} <span className="font-normal text-amber-800">
+             · {item?.estado.replaceAll("_"," ").toLowerCase()??"pendiente"}
+            </span>
+           </summary>
+           <div className="space-y-2 border-t border-slate-200 p-3 text-sm">
+            <p>{item?.explicacion??"Pendiente de revisión."}</p>
+            <p className="font-semibold text-blue-900">
+             Qué hacer: {item?.siguiente_paso??"Completar los datos del trabajador."}
+            </p>
+           </div>
+          </details>;
+         })}
         </div>
        </details>;
       })}
+      {trabajadores.length===0&&<p className="rounded-xl bg-amber-50 p-4 text-amber-900">
+       Primero registra a tu personal para ver qué falta comprobar.
+      </p>}
      </div>
     </>}
     <Link href="/demo/motor-laboral"
@@ -215,7 +232,7 @@ async function Contenido({searchParams}:Props){
     <h2 className="text-2xl font-bold">4. Consulta las simulaciones</h2>
     <p className="mt-2 text-slate-600">
      Puedes revisar cálculos ONP/AFP y escenarios de sueldos.
-     **No utilices esos importes para pagar ni declarar impuestos.**
+     No utilices esos importes para pagar ni declarar impuestos.
     </p>
     <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4">
      <h3 className="font-semibold text-amber-950">Resultado del control</h3>
