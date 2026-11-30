@@ -3,8 +3,9 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../../../lib/supabase/server";
+import { guardarControlCalidad } from "./actions";
 
-type Props={searchParams:Promise<{periodo?:string}>};
+type Props={searchParams:Promise<{periodo?:string;estado?:string}>};
 type Control={
  codigo:string;grupo:string;estado:string;valor:number;detalle:string;bloquea_emision:boolean;
 };
@@ -42,7 +43,7 @@ const grupos=["DATOS","CALCULO","ASISTENCIA","ESCENARIOS","NORMATIVA","NOMINA"];
 
 async function Contenido({searchParams}:Props){
  await connection();
- const {periodo:param}=await searchParams;
+ const {periodo:param,estado}=await searchParams;
  const periodo=param&&/^\d{4}-(0[1-9]|1[0-2])$/.test(param)?param:"2026-11";
  const supabase=await createClient();
  const {data:{user},error:authError}=await supabase.auth.getUser();
@@ -91,9 +92,36 @@ async function Contenido({searchParams}:Props){
     </div>
    </section>
 
+   {estado==="error"&&<p role="alert" className="rounded-xl bg-amber-50 p-5 text-amber-900">No se pudo guardar la captura. Revisa tu demostración y el límite por mes.</p>}
+   {estado==="datos_invalidos"&&<p role="alert" className="rounded-xl bg-amber-50 p-5 text-amber-900">Escribe una etiqueta válida de 3 a 120 caracteres.</p>}
+
    {error?<p role="alert" className="rounded-xl bg-amber-50 p-5 text-amber-900">
     No fue posible ejecutar los controles. Comprueba que la demostración esté activa.
    </p>:<>
+    <section className="rounded-xl border border-blue-200 bg-white p-5 shadow-sm">
+     <h2 className="text-lg font-bold">Guardar esta revisión para compararla después</h2>
+     <p className="mt-2 text-sm text-slate-600">
+      La captura almacena el resultado de estos diez controles, con fecha,
+      responsable y una huella SHA-256. No es una planilla oficial.
+     </p>
+     <form action={guardarControlCalidad} className="mt-4 flex flex-wrap items-end gap-3">
+      <input type="hidden" name="periodo" value={periodo}/>
+      <label className="flex min-w-[220px] flex-1 flex-col gap-2 text-sm">
+       Etiqueta del control
+       <input name="etiqueta" required minLength={3} maxLength={120}
+        defaultValue={`Control mensual ${periodo}`}
+        className="rounded-lg border p-3"/>
+      </label>
+      <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+       Guardar captura
+      </button>
+     </form>
+     <Link href={`/demo/historial-control-calidad?periodo=${periodo}`}
+      className="mt-3 inline-block text-sm font-semibold text-blue-700 underline">
+      Ver capturas históricas
+     </Link>
+    </section>
+
     <div className="grid gap-3 sm:grid-cols-3">
      {([
       ["Controles correctos",correctos],
