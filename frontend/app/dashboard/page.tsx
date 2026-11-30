@@ -25,6 +25,24 @@ async function DashboardContent() {
     redirect("/login");
   }
 
+  // Centro de notificaciones dentro de la aplicación (sin SMTP).
+  // El backend solo devuelve invitaciones empresariales dirigidas al correo
+  // verificado de la sesión y la política RLS filtra revisiones asignadas.
+  const [invitacionesEmpresa, invitacionesRevision] = await Promise.all([
+    supabase.rpc("listar_mis_invitaciones_empresa"),
+    supabase.from("demo_revisores_autorizados")
+      .select("id_demo")
+      .eq("id_revisor", user.id)
+      .eq("activo", true)
+      .is("aceptado_en", null),
+  ]);
+  if (invitacionesEmpresa.error || invitacionesRevision.error) {
+    throw new Error("No se pudieron consultar las invitaciones de tu cuenta.");
+  }
+  const numeroInvitacionesEmpresa = (invitacionesEmpresa.data ?? []).length;
+  const numeroInvitacionesRevision = (invitacionesRevision.data ?? []).length;
+  const invitacionesPendientes = numeroInvitacionesEmpresa + numeroInvitacionesRevision;
+
   // La administración laboral es global e independiente del rol empresarial.
   const { data: esAdministrador, error: adminError } =
     await supabase.rpc("es_aprobador_laboral");
@@ -189,6 +207,20 @@ async function DashboardContent() {
         : { titulo: "Continúa con tus cálculos", descripcion: "Revisa incidencias y conceptos pendientes.", ruta: "/demo/preparar-planilla", boton: "Continuar" };
   type Aviso = { titulo: string; descripcion: string; href: string; nivel: "atencion" | "informacion" };
   const avisos: Aviso[] = [];
+  if (numeroInvitacionesEmpresa>0) {
+    avisos.push({
+      titulo: `${numeroInvitacionesEmpresa} invitación(es) para unirte a una empresa`,
+      descripcion: "Consulta la empresa y tu rol; decide si deseas aceptar desde tu bandeja.",
+      href: "/mis-invitaciones", nivel: "atencion",
+    });
+  }
+  if (numeroInvitacionesRevision>0) {
+    avisos.push({
+      titulo: `${numeroInvitacionesRevision} invitación(es) para revisar incidencias`,
+      descripcion: "Una cuenta te delegó una revisión de demostración. Puedes aceptarla o rechazarla.",
+      href: "/mis-invitaciones", nivel: "atencion",
+    });
+  }
   if (!prueba) {
     avisos.push({ titulo: "Activa tu entorno de práctica", descripcion: "Para agregar trabajadores ficticios debes activar una demostración.", href: "#activar-demo", nivel: "atencion" });
   } else if (!pruebaActiva) {
@@ -229,6 +261,15 @@ async function DashboardContent() {
             </p>
           </div>
           <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:flex-nowrap">
+            <Link href="/mis-invitaciones"
+              aria-label={invitacionesPendientes ? `${invitacionesPendientes} invitaciones pendientes` : "Mis invitaciones"}
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white px-3 py-2.5 text-sm font-bold text-[#4a55db] hover:bg-indigo-50">
+              <span aria-hidden="true">♧</span>
+              <span>Invitaciones</span>
+              {invitacionesPendientes>0 && (
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{invitacionesPendientes}</span>
+              )}
+            </Link>
             <DashboardQuickActions pendientes={avisos.length} />
             <LogoutButton />
           </div>
