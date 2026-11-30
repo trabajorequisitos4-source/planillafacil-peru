@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { createHash } from "node:crypto";
 import { connection } from "next/server";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import AceptarForm from "./aceptar-form";
 
 type Props = { searchParams: Promise<{ codigo?: string }> };
 type Vista = { empresa: string; rol: string; vence_en: string };
-export default async function AceptarInvitacionPage({ searchParams }: Props) {
+async function AceptarInvitacionPageContent({ searchParams }: Props) {
   await connection();
   const { codigo: param } = await searchParams;
   const codigo = typeof param==="string" ? param : "";
@@ -68,5 +69,13 @@ export default async function AceptarInvitacionPage({ searchParams }: Props) {
         )}
       </section>
     </main>
+  );
+}
+
+export default function AceptarInvitacionPage(props: Props) {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Comprobando invitación…</main>}>
+      <AceptarInvitacionPageContent {...props}/>
+    </Suspense>
   );
 }
