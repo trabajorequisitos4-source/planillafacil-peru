@@ -47,11 +47,21 @@ BEGIN
   IF SQLERRM LIKE 'QA_FAIL:%' THEN RAISE; END IF;
   IF SQLERRM NOT LIKE '%no autorizado%' THEN RAISE; END IF;
  END;
+ RAISE NOTICE 'QA_PASS: acceso cruzado de lectura/escritura denegado; generador heredado bloqueado';
+END $qa$;
+RESET ROLE;
+DO $qa$
+DECLARE n integer;
+BEGIN
  SELECT count(*) INTO n FROM public.demo_planillas;
- IF n::text<>current_setting('qa.planillas_antes') THEN RAISE EXCEPTION 'QA_FAIL: planillas modificadas'; END IF;
+ IF n::text<>current_setting('qa.planillas_antes') THEN
+   RAISE EXCEPTION 'QA_FAIL: total de planillas cambió';
+ END IF;
  SELECT count(*) INTO n FROM public.demo_planilla_detalle;
- IF n::text<>current_setting('qa.detalles_antes') THEN RAISE EXCEPTION 'QA_FAIL: detalles modificados'; END IF;
- RAISE NOTICE 'QA_PASS: acceso cruzado de lectura/escritura denegado; generador heredado bloqueado; sin escrituras';
+ IF n::text<>current_setting('qa.detalles_antes') THEN
+   RAISE EXCEPTION 'QA_FAIL: total de detalles cambió';
+ END IF;
+ RAISE NOTICE 'QA_PASS: datos históricos y detalles intactos';
 END $qa$;
 ROLLBACK;
 SELECT has_function_privilege('anon','public.generar_planilla_demo(date)','EXECUTE') AS anon_denegado,
