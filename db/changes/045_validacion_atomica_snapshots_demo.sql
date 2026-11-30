@@ -203,5 +203,4 @@ BEGIN
     v_planilla,v_cantidad,v_total_bruto,
     v_total_descuento,v_total_neto;
 END;
-$function$
-
+$function$;
