@@ -127,165 +127,141 @@ async function DashboardContent() {
     : 0;
 
   return (
-    <main className="min-h-screen bg-slate-100 p-6 text-slate-900">
-      <div className="mx-auto max-w-4xl rounded-2xl bg-white p-8 shadow">
-        <h1 className="text-3xl font-bold">
-          Panel de PlanillaFácil Perú
-        </h1>
-
-        <p className="mt-3 text-slate-600">
-          Bienvenido al sistema de gestión de planillas.
-        </p>
-
-        {/* INFORMACIÓN DEL USUARIO */}
-        <div className="mt-6 space-y-4">
-          <div className="rounded-xl bg-blue-50 p-4">
-            <p className="text-sm font-medium text-blue-700">
-              Usuario autenticado
-            </p>
-            <p className="mt-1 break-all text-blue-950">
-              {user.email}
+    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+      <div className="mx-auto max-w-5xl space-y-8">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-blue-700">PLANILLAFÁCIL PERÚ</p>
+            <h1 className="mt-1 text-3xl font-bold">¿Qué deseas hacer hoy?</h1>
+            <p className="mt-2 text-slate-600">
+              Empieza por un paso. No necesitas conocer términos contables para explorar.
             </p>
           </div>
+          <LogoutButton />
+        </header>
 
-          <div className="rounded-xl bg-slate-100 p-4">
-            <p className="text-sm font-medium text-slate-600">
-              Rol asignado
+        {!prueba ? (
+          <section className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-bold">Activa tu demostración</h2>
+            <p className="mt-2 text-slate-600">
+              Usa datos ficticios para conocer el sistema durante 14 días.
             </p>
-            <p className="mt-1 text-lg font-semibold">
-              {nombreRol}
-            </p>
-          </div>
-
-          <div className="rounded-xl bg-slate-100 p-4">
-            <p className="text-sm font-medium text-slate-600">
-              Empresa
-            </p>
-            <p className="mt-1 text-lg font-semibold">
-              {nombreEmpresa}
-            </p>
-          </div>
-        </div>
-
-        {/* ESTADO DE LA EMPRESA */}
-        {!asignacion ? (
-          <div
-            role="status"
-            className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900"
-          >
-            Tu cuenta todavía no tiene una empresa asignada.
-            Puedes explorar la demostración gratuita mientras
-            completas el proceso de registro.
-          </div>
-        ) : !empresaVerificada ? (
-          <div
-            role="status"
-            className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900"
-          >
-            Tu empresa está pendiente de verificación.
-            Las operaciones laborales reales todavía
-            no están habilitadas.
+            <StartTrialButton />
+          </section>
+        ) : !pruebaActiva ? (
+          <div role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
+            La demostración ha vencido. Puedes consultar los datos ya registrados,
+            pero no guardar trabajadores ni crear simulaciones nuevas.
           </div>
         ) : (
-          <div
-            role="status"
-            className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-green-900"
-          >
-            Empresa verificada.
+          <div role="status" className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-900">
+            Demostración activa · {diasRestantes} días restantes · Datos de práctica
           </div>
         )}
 
-        {/* PRUEBA GRATUITA */}
-        <section className="mt-8 rounded-2xl border border-blue-200 bg-blue-50 p-6">
-          <h2 className="text-xl font-bold text-blue-950">
-            Prueba gratuita de PlanillaFácil
-          </h2>
-
-          {!prueba ? (
-            <>
-              <p className="mt-2 text-blue-800">
-                Activa tus 14 días gratuitos para explorar
-                las funciones de demostración.
+        <section aria-labelledby="pasos" className="space-y-4">
+          <div>
+            <h2 id="pasos" className="text-xl font-bold">Tus tres pasos principales</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Puedes regresar aquí cuando quieras. Todo lo que hagas en la demostración
+              es independiente de una planilla oficial.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            <a href="/demo/trabajadores"
+              className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+              <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-800">
+                1
+              </span>
+              <h3 className="text-xl font-bold">Mi personal</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Agrega trabajadores y revisa su sueldo y sistema de pensiones.
               </p>
-              <StartTrialButton />
-            </>
-          ) : pruebaActiva ? (
-            <>
-              <p className="mt-3 text-lg font-semibold text-green-700">
-                Prueba activa
+              <span className="mt-5 text-sm font-semibold text-blue-700 group-hover:underline">
+                Ver trabajadores →
+              </span>
+            </a>
+            <a href="/demo/asistencias"
+              className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+              <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-800">
+                2
+              </span>
+              <h3 className="text-xl font-bold">Asistencias</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Registra tardanzas, permisos y otros eventos, sin descontar sueldos automáticamente.
               </p>
-
-              <p className="mt-2 text-blue-900">
-                Días restantes: {diasRestantes}
+              <span className="mt-5 text-sm font-semibold text-blue-700 group-hover:underline">
+                Revisar asistencias →
+              </span>
+            </a>
+            <a href="/demo/planillas"
+              className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+              <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-800">
+                3
+              </span>
+              <h3 className="text-xl font-bold">Mis planillas</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Consulta simulaciones mensuales y sus resultados.
               </p>
-
-              <p className="mt-2 text-sm text-blue-800">
-                Fecha de vencimiento:{" "}
-                {fechaVencimiento?.toLocaleDateString(
-                  "es-PE",
-                  {
-                    timeZone: "America/Lima",
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric",
-                  }
-                )}
-              </p>
-
-              <a
-                href="/demo/trabajadores"
-                className="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-              >
-                Gestionar trabajadores de demostración
-              </a>
-              <a
-                href="/demo/pensiones"
-                className="ml-3 mt-5 inline-block rounded-xl border border-blue-300 bg-white px-5 py-3 font-semibold text-blue-900 hover:bg-blue-50"
-              >
-                Simular ONP / AFP
-              </a>
-            </>
-          ) : (
-            <>
-              <p className="mt-3 font-semibold text-red-700">
-                Tu prueba gratuita ha finalizado.
-              </p>
-              <p className="mt-2 text-blue-800">
-                Conservamos tus datos ficticios,
-                pero no puedes registrar nuevos trabajadores
-                hasta contar con acceso autorizado.
-              </p>
-
-              <a
-                href="/demo/trabajadores"
-                className="mt-5 inline-block rounded-xl border border-blue-300 bg-white px-5 py-3 font-semibold text-blue-900"
-              >
-                Consultar mis datos de demostración
-              </a>
-            </>
-          )}
+              <span className="mt-5 text-sm font-semibold text-blue-700 group-hover:underline">
+                Ver simulaciones →
+              </span>
+            </a>
+          </div>
         </section>
 
-        {esAdministrador === true && (
-          <section className="mt-8 rounded-2xl border border-blue-200 bg-white p-6">
-            <h2 className="text-xl font-bold text-slate-900">
-              Administración global de PlanillaFácil
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Tu cuenta puede revisar y aprobar tasas laborales.
-              Este permiso es independiente de la pertenencia a una empresa.
-            </p>
-            <a
-              href="/admin/parametros"
-              className="mt-4 inline-block rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-            >
-              Revisar tasas ONP / AFP
-            </a>
-          </section>
-        )}
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <h2 className="font-bold text-amber-950">Importante sobre los cálculos</h2>
+          <p className="mt-2 text-sm leading-relaxed text-amber-900">
+            El sistema todavía está en desarrollo. Los resultados son ejemplos de aprendizaje,
+            no montos autorizados para pagar trabajadores, declarar impuestos o emitir boletas oficiales.
+          </p>
+        </section>
 
-        {/* CIERRE DE SESIÓN */}
-        <LogoutButton />
+        <details className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <summary className="cursor-pointer rounded-2xl p-5 font-semibold hover:bg-slate-50">
+            Herramientas avanzadas y configuración
+            <span className="ml-2 text-sm font-normal text-slate-500">Opcional</span>
+          </summary>
+          <div className="space-y-6 border-t border-slate-100 p-5">
+            <div>
+              <h3 className="font-bold">Calculadoras y controles</h3>
+              <nav aria-label="Herramientas avanzadas" className="mt-3 grid gap-3 sm:grid-cols-2">
+                <a href="/demo/resumen-pensiones" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Resumen ONP y AFP</a>
+                <a href="/demo/motor-laboral" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Laboratorio de cálculos laborales</a>
+                <a href="/demo/control-calidad" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Control de calidad mensual</a>
+                <a href="/demo/conceptos-laborales" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Reglas laborales en revisión</a>
+                <a href="/demo/revision-incidencias" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Revisión de incidencias</a>
+                <a href="/demo/jornadas" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Configuración de horarios</a>
+              </nav>
+            </div>
+            <div className="border-t pt-4">
+              <h3 className="font-bold">Datos de tu cuenta</h3>
+              <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+                <div><dt className="text-slate-500">Correo</dt>
+                  <dd className="break-all font-medium">{user.email}</dd></div>
+                <div><dt className="text-slate-500">Rol</dt>
+                  <dd className="font-medium">{nombreRol}</dd></div>
+                <div><dt className="text-slate-500">Empresa</dt>
+                  <dd className="font-medium">{nombreEmpresa}</dd></div>
+                <div><dt className="text-slate-500">Validación</dt>
+                  <dd className="font-medium">{empresaVerificada ? "Verificada" : "Pendiente"}</dd></div>
+              </dl>
+              {!asignacion && <p className="mt-3 text-sm text-amber-900">
+                Todavía no tienes una empresa asignada. Puedes usar la demostración.
+              </p>}
+              {asignacion && !empresaVerificada && <p className="mt-3 text-sm text-amber-900">
+                Tu empresa todavía requiere validación para operar con datos reales.
+              </p>}
+            </div>
+            {esAdministrador === true && (
+              <a href="/admin/parametros"
+                className="inline-block rounded-lg border border-blue-300 px-4 py-3 font-semibold text-blue-700">
+                Administración de tasas ONP y AFP
+              </a>
+            )}
+          </div>
+        </details>
       </div>
     </main>
   );
