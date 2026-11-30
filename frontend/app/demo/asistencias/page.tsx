@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../../../lib/supabase/server";
-import { registrarIncidencia } from "./actions";
+import FormularioIncidencia from "./formulario-incidencia";
 
 type Props = {
   searchParams: Promise<{ periodo?: string; estado?: string }>;
@@ -25,14 +25,6 @@ type Incidencia = {
   observacion: string;
 };
 
-const tipos: Record<string, string> = {
-  ASISTENCIA: "Asistencia registrada",
-  INASISTENCIA: "Inasistencia reportada",
-  TARDANZA: "Tardanza reportada",
-  PERMISO: "Permiso reportado",
-  DESCANSO_MEDICO: "Descanso médico reportado",
-  VACACIONES: "Vacaciones reportadas",
-};
 
 async function Contenido({ searchParams }: Props) {
   await connection();
@@ -40,6 +32,12 @@ async function Contenido({ searchParams }: Props) {
   const mes = mesParam && /^\d{4}-(0[1-9]|1[0-2])$/.test(mesParam)
     ? mesParam : "2026-11";
   const [anio, numeroMes] = mes.split("-").map(Number);
+  const hoyLima = new Intl.DateTimeFormat("en-US",{
+    timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit",
+  }).formatToParts(new Date());
+  const parte = (tipo:string)=>hoyLima.find(x=>x.type===tipo)?.value??"";
+  const fechaHoy = `${parte("year")}-${parte("month")}-${parte("day")}`;
+  const fechaInicial = fechaHoy.startsWith(mes) ? fechaHoy : `${mes}-01`;
   const siguienteMes = new Date(Date.UTC(anio, numeroMes, 1)).toISOString().slice(0, 10);
 
   const supabase = await createClient();
@@ -93,15 +91,22 @@ async function Contenido({ searchParams }: Props) {
         <Link href="/demo/planillas" className="text-blue-700 underline">
           Volver a planillas
         </Link>
-        <h1 className="mt-5 text-3xl font-bold">Incidencias de asistencia</h1>
-        <Link href="/demo/revision-incidencias"
-          className="mt-4 inline-block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
-          Revisar y autorizar incidencias
-        </Link>
-        <Link href="/demo/sustentos"
-          className="ml-3 mt-4 inline-block rounded-lg border border-blue-300 px-5 py-3 font-semibold text-blue-700">
-          Adjuntar sustentos privados
-        </Link>
+        <h1 className="mt-5 text-3xl font-bold">Mis asistencias</h1>
+        <details className="mt-4 rounded-xl border bg-white">
+          <summary className="cursor-pointer p-4 font-semibold text-blue-700">
+            Revisiones y documentos (herramientas avanzadas)
+          </summary>
+          <div className="flex flex-wrap gap-3 border-t p-4">
+           <Link href="/demo/revision-incidencias"
+             className="rounded-xl border border-blue-200 px-4 py-3 font-semibold text-blue-700">
+             Revisar incidencias
+           </Link>
+           <Link href="/demo/sustentos"
+             className="rounded-xl border border-blue-200 px-4 py-3 font-semibold text-blue-700">
+             Adjuntar documentos
+           </Link>
+          </div>
+        </details>
         <p className="mt-2 text-slate-600">
           Registra observaciones de prueba por trabajador y fecha. No aplica
           descuentos, vacaciones ni pagos automáticamente.
@@ -115,7 +120,7 @@ async function Contenido({ searchParams }: Props) {
         )}
 
         <section className="mt-6 rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold">Registrar o corregir una incidencia</h2>
+          <h2 className="text-xl font-bold">Registrar una asistencia o evento</h2>
           {habilitado !== true ? (
             <p className="mt-4 rounded-lg bg-amber-50 p-4 text-amber-900">
               Se necesita una demostración activa para registrar incidencias.
@@ -123,45 +128,10 @@ async function Contenido({ searchParams }: Props) {
           ) : !(trabajadores?.length) ? (
             <p className="mt-4">Primero registra trabajadores en la demostración.</p>
           ) : (
-            <form action={registrarIncidencia} className="mt-5 grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-sm font-medium">
-                Trabajador
-                <select name="id_trabajador" required className="rounded-lg border p-3">
-                  <option value="">Selecciona trabajador</option>
-                  {trabajadores.map(t => (
-                    <option key={t.id_trabajador} value={t.id_trabajador}>
-                      {t.nombres} {t.apellidos}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="flex flex-col gap-2 text-sm font-medium">
-                Fecha de incidencia
-                <input type="date" name="fecha" required defaultValue={`${mes}-05`}
-                  className="rounded-lg border p-3"/>
-              </label>
-              <label className="flex flex-col gap-2 text-sm font-medium">
-                Tipo
-                <select name="tipo" required className="rounded-lg border p-3">
-                  {Object.entries(tipos).map(([codigo, descripcion]) =>
-                    <option key={codigo} value={codigo}>{descripcion}</option>
-                  )}
-                </select>
-              </label>
-              <label className="flex flex-col gap-2 text-sm font-medium">
-                Minutos de tardanza (solo para TARDANZA)
-                <input type="number" name="minutos_tardanza" min={1} max={1440}
-                  placeholder="Ej. 20" className="rounded-lg border p-3"/>
-              </label>
-              <label className="flex flex-col gap-2 text-sm font-medium sm:col-span-2">
-                Observación (máximo 500 caracteres)
-                <textarea name="observacion" maxLength={500} rows={2}
-                  className="rounded-lg border p-3" placeholder="Dato ficticio de prueba"/>
-              </label>
-              <button type="submit" className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white sm:col-span-2">
-                Guardar incidencia
-              </button>
-            </form>
+            <FormularioIncidencia
+              trabajadores={trabajadores ?? []}
+              fechaInicial={fechaInicial}
+            />
           )}
           <p className="mt-4 text-xs text-slate-500">
             Una incidencia por trabajador y fecha. Guardar nuevamente esa fecha
