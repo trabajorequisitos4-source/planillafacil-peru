@@ -217,6 +217,8 @@ async function PlanillasContent({ searchParams }: Props) {
       "No se pudo generar. Comprueba que todas las tasas estén aprobadas, todos los trabajadores tengan ONP/AFP, que ninguno ingresó a mitad de mes y que el periodo no tenga otra planilla.",
     periodo_invalido:
       "Selecciona un periodo mensual válido.",
+    confirmar_simulacion:
+      "Marca primero la confirmación: esto es una simulación educativa, no una planilla oficial.",
     error_generar:
       "No se pudo generar la simulación. Revisa los trabajadores y la vigencia de tu prueba.",
   };
@@ -491,11 +493,15 @@ async function PlanillasContent({ searchParams }: Props) {
                 />
               </label>
 
-              <button
-                type="submit"
-                className="rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800"
-              >
-                Generar simulación
+              <label className="w-full flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
+                <input type="checkbox" name="confirmacion" value="SI" required
+                  className="mt-1 h-4 w-4"/>
+                Entiendo que es una simulación básica que no calcula
+                descuentos ni autoriza pagar sueldos.
+              </label>
+              <button type="submit"
+                className="rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800">
+                Guardar simulación básica
               </button>
             </form>
           ) : (
@@ -519,7 +525,11 @@ async function PlanillasContent({ searchParams }: Props) {
           </p>
         </section>
 
-        <section className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
+        <details className="rounded-2xl border border-blue-200 bg-white shadow-sm">
+         <summary className="cursor-pointer p-5 text-lg font-bold text-blue-900 hover:bg-blue-50">
+           Opcional: simular descuentos ONP / AFP
+         </summary>
+        <section className="border-t border-blue-100 p-5">
           <h2 className="text-xl font-bold">
             Planilla con descuentos ONP / AFP
           </h2>
@@ -553,9 +563,15 @@ async function PlanillasContent({ searchParams }: Props) {
                     defaultValue={periodosSugeridos[0]}
                     className="rounded-lg border p-3"/>
                 </label>
+                <label className="flex w-full items-start gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
+                  <input type="checkbox" name="confirmacion" value="SI" required
+                    className="mt-1 h-4 w-4"/>
+                  Entiendo que el cálculo ONP/AFP es referencial, sin
+                  EsSalud, quinta categoría ni otros beneficios.
+                </label>
                 <button type="submit"
                   className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
-                  Generar con ONP / AFP
+                  Guardar simulación ONP / AFP
                 </button>
               </form>
               <p className="mt-3 text-xs text-slate-600">
@@ -569,6 +585,7 @@ async function PlanillasContent({ searchParams }: Props) {
             Los ingresantes a mitad de mes requieren el módulo de prorrateo.
           </p>
         </section>
+        </details>
 
         <div id="historial" className="scroll-mt-6" />
         {/* HISTORIAL */}
