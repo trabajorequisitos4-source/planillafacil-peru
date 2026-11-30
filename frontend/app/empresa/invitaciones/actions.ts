@@ -5,8 +5,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
 
-// El dominio se controla en código, nunca se construye con un Host header externo.
-const ORIGEN = "https://planillafacil-peru.vercel.app";
+// En Preview, usa el hostname que Vercel asigna al despliegue.
+// Nunca aceptes Host/X-Forwarded-Host del cliente para construir enlaces secretos.
+const PREVIEW_HOST = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_URL : undefined;
+const ORIGEN = PREVIEW_HOST && /^[a-z0-9-]+[.]vercel[.]app$/.test(PREVIEW_HOST)
+  ? `https://${PREVIEW_HOST}`
+  : "https://planillafacil-peru.vercel.app";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ROLES = ["REVISOR", "CONTADOR", "RRHH"] as const;
 
@@ -58,4 +62,24 @@ export async function revocarInvitacionEmpresa(form: FormData): Promise<void> {
   if (error || data !== true) redirect("/empresa/invitaciones?estado=error");
   revalidatePath("/empresa/invitaciones");
   redirect("/empresa/invitaciones?estado=revocada");
+}
+
+export async function retirarMiembroEmpresa(form: FormData): Promise<void> {
+  const empresa = String(form.get("empresa") ?? "");
+  const miembro = String(form.get("miembro") ?? "");
+  if (!UUID.test(empresa) || !UUID.test(miembro)) {
+    redirect("/empresa/invitaciones?estado=miembro_invalido");
+  }
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) redirect("/login");
+  const { data, error } = await supabase.rpc("retirar_miembro_empresa", {
+    p_id_empresa: empresa, p_id_usuario: miembro,
+  });
+  if (error || data !== true) {
+    redirect("/empresa/invitaciones?estado=error_miembro");
+  }
+  revalidatePath("/empresa/invitaciones");
+  revalidatePath("/empresas");
+  redirect("/empresa/invitaciones?estado=miembro_retirado");
 }

@@ -28,7 +28,7 @@ export default function InvitarForm({ empresas }: { empresas: Empresa[] }) {
   }
   const asunto = "Invitación a PlanillaFácil Perú";
   const mensaje = resultado.enlace
-    ? `Hola, te invito a colaborar en PlanillaFácil Perú. Abre este enlace, inicia sesión o crea una cuenta con este mismo correo y acepta la invitación (vence en 7 días):\n\n${resultado.enlace}\n\nEste enlace solo funciona para el correo invitado.`
+    ? `Hola, te invito a colaborar en PlanillaFácil Perú. Abre este enlace e inicia sesión con el correo al que se envió. Si aún no tienes cuenta, necesitarás registrarte y verificar el correo antes de aceptar (vence en 7 días):\n\n${resultado.enlace}\n\nEste enlace solo funciona para el correo invitado.`
     : "";
   const gmail = resultado.enlace
     ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(resultado.correo ?? "")}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`
@@ -37,7 +37,7 @@ export default function InvitarForm({ empresas }: { empresas: Empresa[] }) {
     <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <h2 className="text-lg font-bold">Invitar colaborador</h2>
       <p className="text-sm text-slate-600">
-        Un enlace solo no da acceso. La persona deberá confirmar el mismo correo y aceptar.
+        Un enlace solo no da acceso. La persona deberá confirmar el mismo correo y aceptar. Para las pruebas actuales, invita a alguien que ya tenga una cuenta verificada; las cuentas nuevas necesitan el envío de confirmación por SMTP.
       </p>
       <form onSubmit={enviar} className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-semibold">
