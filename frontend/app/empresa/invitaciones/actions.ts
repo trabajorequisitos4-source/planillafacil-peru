@@ -59,3 +59,23 @@ export async function revocarInvitacionEmpresa(form: FormData): Promise<void> {
   revalidatePath("/empresa/invitaciones");
   redirect("/empresa/invitaciones?estado=revocada");
 }
+
+export async function retirarMiembroEmpresa(form: FormData): Promise<void> {
+  const empresa = String(form.get("empresa") ?? "");
+  const miembro = String(form.get("miembro") ?? "");
+  if (!UUID.test(empresa) || !UUID.test(miembro)) {
+    redirect("/empresa/invitaciones?estado=miembro_invalido");
+  }
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) redirect("/login");
+  const { data, error } = await supabase.rpc("retirar_miembro_empresa", {
+    p_id_empresa: empresa, p_id_usuario: miembro,
+  });
+  if (error || data !== true) {
+    redirect("/empresa/invitaciones?estado=error_miembro");
+  }
+  revalidatePath("/empresa/invitaciones");
+  revalidatePath("/empresas");
+  redirect("/empresa/invitaciones?estado=miembro_retirado");
+}
