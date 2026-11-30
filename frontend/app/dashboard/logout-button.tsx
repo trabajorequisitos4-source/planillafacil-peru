@@ -32,14 +32,14 @@ export default function LogoutButton() {
   }
 
   return (
-    <div className="mt-8">
+    <div className="shrink-0">
       <button
         type="button"
         onClick={handleLogout}
         disabled={loading}
-        className="rounded-lg bg-red-600 px-5 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+        className="rounded-xl border border-[#e3e5ee] bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
       >
-        {loading ? "Cerrando sesión..." : "Cerrar sesión"}
+        {loading ? "Saliendo..." : "Salir"}
       </button>
 
       {error && (
