@@ -19,7 +19,7 @@ export default function LoginPage() {
   // Una sesión ya abierta no debe presentarse como un segundo login.
   useEffect(() => {
     const pedido = new URLSearchParams(window.location.search).get("continuar");
-    if (pedido && /^\\/invitacion\\/aceptar\\?codigo=[0-9a-f]{64}$/.test(pedido)) {
+    if (pedido && /^\/invitacion\/aceptar\?codigo=[0-9a-f]{64}$/.test(pedido)) {
       setContinuar(pedido);
     }
     let active = true;
