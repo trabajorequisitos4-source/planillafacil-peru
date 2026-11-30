@@ -25,6 +25,15 @@ type Incidencia = {
   observacion: string;
 };
 
+const tipos: Record<string,string>={
+ ASISTENCIA:"Asistió",
+ INASISTENCIA:"No asistió (reportado)",
+ TARDANZA:"Llegó tarde",
+ PERMISO:"Permiso",
+ DESCANSO_MEDICO:"Descanso médico",
+ VACACIONES:"Vacaciones",
+};
+
 
 async function Contenido({ searchParams }: Props) {
   await connection();
