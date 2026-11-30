@@ -13,7 +13,8 @@
 - db/tests/026_generador_legado_y_rls_cruzada.sql: rechazo del generador, lecturas y escrituras entre dos entornos, recuentos históricos.
 - db/tests/027_rls_empresas_y_estado_pendiente.sql: ambas empresas y membresías aisladas, no se puede operar empresa no verificada.
 - db/tests/028_idempotencia_inicio_demo.sql: dos llamadas no reinician la demo de 14 días.
-- Las tres pruebas se ejecutaron sin excepciones en transacciones reversibles. Se corrigió previamente una prueba que comparaba cantidades bajo distintos roles RLS.
+- db/tests/029_rpc_mutaciones_cruzadas.sql: deniega cambios de asistencia, horario y ajustes de otro usuario.
+- Las cuatro pruebas se ejecutaron sin excepciones en transacciones reversibles. Se corrigió previamente una prueba que comparaba cantidades bajo distintos roles RLS.
 
 ## Estado de las demás 27 funciones
 Aún requieren pruebas por API/HTTP con sesiones reales y parámetros manipulados:
