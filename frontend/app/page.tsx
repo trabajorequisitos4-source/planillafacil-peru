@@ -1,20 +1,5 @@
 import Link from "next/link";
-
-const tareas = [
-  { icono: "◉", color: "bg-[#fff1ef] text-[#c96557]", titulo: "Revisar información del personal", detalle: "Confirma los datos antes de simular una planilla", tiempo: "Hoy" },
-  { icono: "◷", color: "bg-[#eef0ff] text-[#4c5ce6]", titulo: "Consultar incidencias de asistencia", detalle: "Identifica tardanzas y permisos del mes", tiempo: "Hoy" },
-  { icono: "▤", color: "bg-[#e6f7fb] text-[#1498ac]", titulo: "Comprender los descuentos de pensión", detalle: "Explora ejemplos de ONP y AFP", tiempo: "Práctica" },
-  { icono: "✓", color: "bg-[#eef8ee] text-[#398452]", titulo: "Revisar cálculos educativos", detalle: "Los resultados no autorizan pagos reales", tiempo: "Demo" },
-];
-
-const secciones = [
-  { icono: "⌂", titulo: "Inicio", actual: true },
-  { icono: "♙", titulo: "Mi personal", actual: false },
-  { icono: "◷", titulo: "Asistencias", actual: false },
-  { icono: "▦", titulo: "Planillas demo", actual: false },
-  { icono: "▤", titulo: "Conceptos laborales", actual: false },
-  { icono: "?", titulo: "Ayuda", actual: false },
-];
+import InteractiveDashboardPreview from "../components/interactive-dashboard-preview";
 
 export default function Home() {
   return (
@@ -55,38 +40,7 @@ export default function Home() {
           </div>
           <p className="mt-3 text-xs text-[#8b8e9c]">Acceso con cuenta autorizada · Sin pagos laborales reales</p>
 
-          <div id="demostracion" className="relative mx-auto mt-16 max-w-[1150px] rounded-t-[21px] border border-b-0 border-[#eaecf2] bg-[#fafbff] p-2 shadow-[0_13px_65px_rgba(54,65,125,.10)] sm:mt-20 sm:p-3">
-            <div className="overflow-hidden rounded-t-[16px] bg-white text-left shadow-sm">
-              <div className="grid min-h-[420px] grid-cols-1 md:grid-cols-[215px_1fr] lg:min-h-[520px] lg:grid-cols-[240px_1fr]">
-                <aside className="hidden border-r border-[#ecedf4] bg-[#fcfcfe] p-5 md:block">
-                  <div className="mb-8 flex items-center gap-2 text-[14px] font-extrabold"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4a55db] text-white">P</span> Mi empresa <span className="ml-auto text-xs text-[#9ba0ac]">⌄</span></div>
-                  <div className="mb-5 rounded-lg bg-[#f4f5fa] px-3 py-2.5 text-xs text-[#9fa4ae]">⌕ &nbsp; Buscar</div>
-                  <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[.14em] text-[#a0a4b0]">Espacio de trabajo</p>
-                  <div className="space-y-1">
-                    {secciones.map(s=><div key={s.titulo} className={`flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-semibold ${s.actual?"bg-[#efefff] text-[#4752d0]":"text-[#646a78]"}`}><span className="w-4 text-center text-base">{s.icono}</span>{s.titulo}</div>)}
-                  </div>
-                  <p className="mt-9 rounded-xl bg-[#f3f4fc] p-3 text-[11px] leading-5 text-[#777f98]">Vista ilustrativa. No representa una planilla real.</p>
-                </aside>
-                <div className="bg-[#f8f9fd] px-4 py-5 sm:px-8 sm:py-8 lg:px-10">
-                  <div className="mb-7 flex items-start justify-between gap-4">
-                    <div><span className="text-[10px] font-bold uppercase tracking-[.13em] text-[#8d93a5]">Panel de demostración</span><h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">¡Hola! Bienvenido 👋</h2><p className="mt-2 text-xs text-[#7b8190]">Aquí tienes un resumen de tus próximos pasos.</p></div>
-                    <span className="hidden rounded-full border border-[#e5e8f0] bg-white px-3 py-2 text-xs text-[#7c8395] sm:block">○ &nbsp; Ayuda</span>
-                  </div>
-                  <div className="grid gap-5 lg:grid-cols-[1.65fr_1fr]">
-                    <div className="min-w-0 overflow-hidden rounded-xl border border-[#ebedf4] bg-white">
-                      <div className="border-b border-[#eef0f4] px-5 py-4 text-sm font-extrabold">Mis próximos pasos</div>
-                      {tareas.map(t=><div key={t.titulo} className="flex items-center gap-3 border-b border-[#f0f1f6] px-4 py-4 last:border-b-0 sm:px-5"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-lg ${t.color}`}>{t.icono}</span><div className="min-w-0 flex-1"><p className="text-[11px] font-bold leading-5 text-[#303440] sm:text-xs">{t.titulo}</p><p className="mt-0.5 text-[10px] leading-4 text-[#9196a3]">{t.detalle}</p></div><span className="hidden shrink-0 text-[10px] text-[#adb0bc] sm:block">{t.tiempo}</span></div>)}
-                    </div>
-                    <div className="space-y-4">
-                      <div className="rounded-xl border border-[#ebedf4] bg-white p-5"><h3 className="text-sm font-extrabold">Planilla del periodo</h3><p className="mt-4 rounded-lg bg-[#f8f9fd] px-4 py-5 text-center text-xs text-[#7d8392]">Sin planillas oficiales generadas</p></div>
-                      <div className="rounded-xl border border-[#ebedf4] bg-white p-5"><h3 className="text-sm font-extrabold">Tu equipo</h3><p className="mt-4 text-xs font-semibold">● &nbsp; Personal de ejemplo</p><p className="mt-2 text-[11px] text-[#8e93a1]">Explora trabajadores ficticios.</p></div>
-                      <div className="rounded-xl border border-[#ebedf4] bg-[#f1f2ff] p-5"><h3 className="text-sm font-bold text-[#444ebc]">Aprende paso a paso</h3><p className="mt-2 text-xs leading-5 text-[#777e98]">Conceptos de AFP, ONP y asistencia explicados sin tecnicismos.</p></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <InteractiveDashboardPreview />
         </section>
         <section id="funciones" className="bg-white px-6 pb-24 pt-24 sm:px-12 lg:px-20">
           <div className="mx-auto max-w-[1150px]"><p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#4a55db]">La plataforma</p><h2 className="mt-4 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl">Una experiencia más clara para tu equipo.</h2>
