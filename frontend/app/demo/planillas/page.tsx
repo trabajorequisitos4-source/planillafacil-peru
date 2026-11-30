@@ -332,6 +332,20 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-5">
+          <h2 className="font-semibold text-rose-950">
+            Diagnóstico previo al cálculo de planillas
+          </h2>
+          <p className="mt-1 text-sm text-rose-900">
+            Verifica trabajadores, tasas ONP/AFP, conceptos pendientes
+            de validación legal y ajustes hipotéticos antes de emitir pagos.
+          </p>
+          <Link href="/demo/diagnostico-planilla"
+            className="mt-3 inline-block rounded-lg bg-rose-700 px-4 py-2 font-semibold text-white hover:bg-rose-800">
+            Diagnosticar periodo
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
