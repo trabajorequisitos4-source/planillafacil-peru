@@ -47,6 +47,9 @@ async function Contenido({searchParams}:Props){
    <Link href="/demo/revision-normativa" className="font-semibold text-blue-700 underline">
     Presentar y revisar evidencias normativas
    </Link>
+   <Link href="/demo/cobertura-normativa" className="ml-4 font-semibold text-blue-700 underline">
+    Ver cobertura de las 30 comprobaciones
+   </Link>
    <header>
     <p className="text-sm font-bold text-blue-700">CONTROL DE NORMATIVA · PERÚ</p>
     <h1 className="mt-2 text-3xl font-bold">
