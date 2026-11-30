@@ -37,6 +37,29 @@ Carlos con sueldo S/1500, régimen GENERAL hipotético y jornada de 8 h, noviemb
 
 **Estos importes NO se suman ni se contabilizan automáticamente en la planilla**: sus bases, condiciones y periodos no están acreditados. Se realizaron pruebas en transacciones ROLLBACK; cero perfiles o liquidaciones de QA persistidos y dos planillas históricas preservadas.
 
+## Quinta categoría mensual: avance adicional
+
+Se implementó `public.simular_quinta_mensual_demo(trabajador,periodo,remuneracion_mensual,ingresos_anteriores,gratificaciones_ordinarias,retenciones_corte)` usando los divisores mensuales publicados por SUNAT:
+
+- Enero-marzo: impuesto anual proyectado / 12.
+- Abril: (impuesto proyectado - retenciones enero-marzo) / 9.
+- Mayo-julio: (impuesto proyectado - retenciones enero-abril) / 8.
+- Agosto: (impuesto proyectado - retenciones enero-julio) / 5.
+- Septiembre-noviembre: (impuesto proyectado - retenciones enero-agosto) / 4.
+- Diciembre: diferencia anual menos retenciones enero-noviembre.
+
+La función **requiere que los cuatro importes sean declarados explícitamente** y solo utiliza la UIT 2026; no inventa ingresos, no calcula bonificaciones extraordinarias en el mes ni se integra en PLAME. El resultado se marca siempre `bloquea_emision=true`. Interfaz en la misma página `/demo/motor-laboral`, archivo `quinta-mensual.tsx`.
+
+Casos de prueba con datos ficticios reversibles:
+- Enero, ingreso proyectado 12 × S/6000: impuesto anual S/3040; retención mensual ilustrativa S/253,33.
+- Septiembre, proyección S/120000 y retenciones al corte S/4000: impuesto anual S/9760; retención del mes S/1440.
+- Diciembre, proyección S/120000 y retenciones S/9000: retención del mes S/760.
+- El empleado del test ingresó realmente en noviembre, por lo que **únicamente durante el ROLLBACK de QA** se simuló su fecha de ingreso anterior a 2026. La fecha original quedó conservada.
+
+Fuente oficial: https://personas.sunat.gob.pe/trabajador-dependiente/como-me-deben-hacer-retencion-impuesto
+
+Test: `db/tests/020_quinta_mensual_2026.sql`. Falta la integración con históricos fiscales verificables y conciliación de situaciones especiales. Esto **no equivale a una retención legal declarable**.
+
 ## Seguridad
 - Función de simulación `SECURITY INVOKER`, restringida a `authenticated`, `auth.uid()` y propietario de demo activa. Sin escritura de planillas.
 - Función de configuración de perfiles con comprobación de propiedad, `SECURITY DEFINER SET search_path=''`, ejecución solo para usuarios autenticados y estado `regimen_verificado=false` forzado.
