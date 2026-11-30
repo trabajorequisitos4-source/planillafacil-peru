@@ -20,6 +20,10 @@ export async function generarPlanilla(formData: FormData) {
     redirect("/login");
   }
 
+  if (formData.get("confirmacion") !== "SI") {
+    redirect(`${RUTA}?estado=confirmar_simulacion`);
+  }
+
   // El formulario entrega YYYY-MM.
   const periodo = String(formData.get("periodo") ?? "");
 
@@ -69,6 +73,9 @@ export async function generarPlanillaPensionada(formData: FormData) {
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) redirect("/login");
 
+  if (formData.get("confirmacion") !== "SI") {
+    redirect(`${RUTA}?estado=confirmar_simulacion`);
+  }
   const periodo = String(formData.get("periodo") ?? "");
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(periodo)) {
     redirect(`${RUTA}?estado=periodo_invalido`);
