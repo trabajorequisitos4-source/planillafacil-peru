@@ -1,10 +1,11 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
 
 type Props = { searchParams: Promise<{ invitacion?: string }> };
-export default async function MisEmpresasPage({ searchParams }: Props) {
+async function MisEmpresasPageContent({ searchParams }: Props) {
   await connection();
   const {invitacion}=await searchParams;
   const supabase=await createClient();
@@ -41,5 +42,13 @@ export default async function MisEmpresasPage({ searchParams }: Props) {
         <p className="text-xs leading-5 text-slate-500">La pertenencia a una empresa no concede acceso a la demostración personal de otra cuenta ni habilita pagos oficiales.</p>
       </div>
     </main>
+  );
+}
+
+export default function MisEmpresasPage(props: Props) {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Cargando empresas…</main>}>
+      <MisEmpresasPageContent {...props}/>
+    </Suspense>
   );
 }
