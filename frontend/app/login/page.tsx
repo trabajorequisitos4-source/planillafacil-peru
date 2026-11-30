@@ -138,13 +138,9 @@ export default function LoginPage() {
                     </div>
                   </div>
                   <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#4a55db] px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(74,85,219,.16)] hover:bg-[#3945c5] disabled:opacity-60">{loading?"Ingresando...":"Iniciar sesión →"}</button>
-                  {continuar!=="/dashboard" ? (
-                    <p className="text-center text-xs leading-5 text-[#9296a5]">¿Aún no tienes una cuenta?
-                      <Link href={"/registro?codigo="+continuar.split("codigo=")[1]} className="ml-1 font-bold text-[#4a55db] underline">Regístrate con tu invitación</Link>
-                    </p>
-                  ) : (
-                    <p className="text-center text-xs leading-5 text-[#9296a5]">El registro público de empresas permanece cerrado. Los invitados pueden registrarse con su enlace.</p>
-                  )}
+                  <p className="text-center text-xs leading-5 text-[#9296a5]">
+                    Por ahora solo se aceptan cuentas registradas y con correo verificado. El registro nuevo está pausado mientras se configura el correo.
+                  </p>
                 </form>
               )}
               {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
