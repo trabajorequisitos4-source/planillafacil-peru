@@ -97,7 +97,7 @@ export default function InteractiveDashboardPreview() {
                   <span className="h-2 w-2 animate-pulse rounded-full bg-[#4a55db]" /> Consultando ejemplo...
                 </div>
               )}
-              <div key={vista} className="animate-[fadeInPanel_.45s_ease-out_both]">
+              <div key={vista} className="demo-page-transition">
                 {vista === "inicio" && (
                   <>
                     <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">¡Hola! Bienvenido 👋</h2>
@@ -179,7 +179,7 @@ export default function InteractiveDashboardPreview() {
           </div>
         </div>
       </div>
-      <style jsx>{`@keyframes fadeInPanel { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } } @media(prefers-reduced-motion:reduce){ .animate-\\[fadeInPanel_\\.45s_ease-out_both\\] { animation:none!important; } }`}</style>
+      <style jsx global>{`@keyframes fadeInPanel { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } } .demo-page-transition { animation: fadeInPanel .45s ease-out both; } @media (prefers-reduced-motion: reduce) { .demo-page-transition { animation: none !important; } }`}</style>
     </div>
   );
 }
