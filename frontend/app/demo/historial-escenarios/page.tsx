@@ -119,10 +119,15 @@ async function Contenido({searchParams}:Props){
       {s.requiere_revision&&<p className="mt-2 text-xs font-bold text-amber-800">
        La captura contiene ajustes que requieren revisión.
       </p>}
-      <Link href={`?periodo=${periodo}&captura=${s.id_captura}`}
-       className="mt-3 inline-block text-sm font-semibold text-blue-700 underline">
-       {seleccionado?.id_captura===s.id_captura?"Detalles mostrados":"Ver desglose guardado"}
-      </Link>
+      <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
+       <Link href={`?periodo=${periodo}&captura=${s.id_captura}`} className="underline">
+        {seleccionado?.id_captura===s.id_captura?"Detalles mostrados":"Ver desglose guardado"}
+       </Link>
+       <Link href={`/demo/historial-escenarios/exportar/${s.id_captura}`}
+        className="underline">
+        Exportar esta captura CSV
+       </Link>
+      </div>
      </article>)}</div>}
    </section>
 
