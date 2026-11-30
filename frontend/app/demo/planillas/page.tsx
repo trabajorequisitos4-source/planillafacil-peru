@@ -361,6 +361,22 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-5">
+          <h2 className="font-semibold text-blue-950">
+            Nuevo laboratorio de los diez conceptos laborales
+          </h2>
+          <p className="mt-1 text-sm text-blue-900">
+            Referencias oficiales de 2026, regímenes explícitos y simulación
+            separada de EsSalud, quinta, familia, horas extra, CTS,
+            gratificaciones, vacaciones y casos bloqueados.
+            No genera planillas oficiales.
+          </p>
+          <Link href="/demo/motor-laboral"
+            className="mt-3 inline-block rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">
+            Abrir motor laboral educativo
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
