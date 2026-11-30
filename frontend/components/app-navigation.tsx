@@ -10,11 +10,12 @@ const items = [
   { href: "/demo/asistencias", label: "Asistencias" },
   { href: "/demo/preparar-planilla", label: "Preparar planilla" },
   { href: "/dashboard#pendientes", label: "Pendientes" },
+  { href: "/mis-invitaciones", label: "Invitaciones" },
 ];
 
 export default function AppNavigation() {
   const pathname = usePathname();
-  if (!pathname || !(pathname.startsWith("/dashboard") || pathname.startsWith("/demo/") || pathname.startsWith("/admin/") || pathname === "/ayuda")) {
+  if (!pathname || !(pathname.startsWith("/dashboard") || pathname.startsWith("/demo/") || pathname.startsWith("/admin/") || pathname === "/ayuda" || pathname === "/mis-invitaciones" || pathname.startsWith("/empresa/") || pathname === "/empresas")) {
     return null;
   }
   return (
