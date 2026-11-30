@@ -136,22 +136,47 @@ async function DashboardContent() {
   let cantidadPersonal = 0;
   let cantidadPlanillas = 0;
   let cantidadIncidencias = 0;
+  let pensionesSinConfigurar = 0;
+  let alertasLegales: { tema: string; siguiente_paso: string; estado: string }[] = [];
+  let avisoMotor: string | null = null;
   let ultimosTrabajadores: { nombres: string; apellidos: string; cargo: string }[] = [];
 
   if (entorno) {
-    const [personal, planillas, incidencias, recientes] = await Promise.all([
+    const [personal, planillas, incidencias, recientes, sinPension] = await Promise.all([
       supabase.from("demo_trabajadores").select("id_trabajador", { count: "exact", head: true }).eq("id_demo", entorno.id_demo),
       supabase.from("demo_planillas").select("id_planilla", { count: "exact", head: true }).eq("id_demo", entorno.id_demo),
       supabase.from("demo_incidencias_asistencia").select("id_incidencia", { count: "exact", head: true }).eq("id_demo", entorno.id_demo),
       supabase.from("demo_trabajadores").select("nombres,apellidos,cargo").eq("id_demo", entorno.id_demo).order("fecha_creacion", { ascending: false }).limit(3),
+      supabase.from("demo_trabajadores").select("id_trabajador", { count: "exact", head: true }).eq("id_demo", entorno.id_demo).eq("sistema_pension", "SIN_ASIGNAR"),
     ]);
-    if (personal.error || planillas.error || incidencias.error || recientes.error) {
+    if (personal.error || planillas.error || incidencias.error || recientes.error || sinPension.error) {
       throw new Error("No se pudieron cargar los indicadores de tu espacio.");
     }
+    pensionesSinConfigurar = sinPension.count ?? 0;
     cantidadPersonal = personal.count ?? 0;
     cantidadPlanillas = planillas.count ?? 0;
     cantidadIncidencias = incidencias.count ?? 0;
     ultimosTrabajadores = recientes.data ?? [];
+    if (cantidadPersonal > 0) {
+      const partes = new Intl.DateTimeFormat("en-US", { timeZone: "America/Lima", year: "numeric", month: "2-digit" }).formatToParts(new Date());
+      const anio = partes.find(p => p.type === "year")?.value;
+      const mes = partes.find(p => p.type === "month")?.value;
+      if (anio && mes) {
+        const { data: brechas, error: brechasError } = await supabase.rpc("brechas_motor_laboral_demo", {
+          p_periodo: `${anio}-${mes}-01`,
+          p_id_trabajador: null,
+        });
+        if (brechasError) {
+          avisoMotor = "No fue posible comprobar los requisitos laborales. Abre la guía y revisa el estado antes de simular.";
+        } else {
+          const pendientes = (brechas ?? []) as { tema: string; siguiente_paso: string; estado: string; listo_para_pago: boolean }[];
+          // Evitar avisos repetidos para todos los trabajadores; agrupar por tema.
+          alertasLegales = [...new Map(pendientes.filter(b => !b.listo_para_pago && b.siguiente_paso).map(b => [b.tema, {
+            tema: b.tema, siguiente_paso: b.siguiente_paso, estado: b.estado,
+          }])).values()].slice(0, 4);
+        }
+      }
+    }
   }
   const avance = Number(cantidadPersonal > 0) + Number(cantidadPlanillas > 0);
   const siguientePaso = !entorno
@@ -161,6 +186,35 @@ async function DashboardContent() {
       : cantidadPlanillas === 0
         ? { titulo: "Prepara una planilla de práctica", descripcion: "Revisa tu equipo y los datos pendientes.", ruta: "/demo/preparar-planilla", boton: "Comenzar guía" }
         : { titulo: "Continúa con tus cálculos", descripcion: "Revisa incidencias y conceptos pendientes.", ruta: "/demo/preparar-planilla", boton: "Continuar" };
+  type Aviso = { titulo: string; descripcion: string; href: string; nivel: "atencion" | "informacion" };
+  const avisos: Aviso[] = [];
+  if (!prueba) {
+    avisos.push({ titulo: "Activa tu entorno de práctica", descripcion: "Para agregar trabajadores ficticios debes activar una demostración.", href: "#activar-demo", nivel: "atencion" });
+  } else if (!pruebaActiva) {
+    avisos.push({ titulo: "Tu demostración venció", descripcion: "Puedes consultar información anterior, pero no registrar nuevos datos.", href: "/demo/trabajadores", nivel: "atencion" });
+  }
+  if (asignacion && !empresaVerificada) {
+    avisos.push({ titulo: "Empresa pendiente de validación", descripcion: "Aún no está autorizada para operar con datos laborales reales.", href: "#datos-cuenta", nivel: "atencion" });
+  }
+  if (entorno && cantidadPersonal === 0) {
+    avisos.push({ titulo: "Falta registrar el personal", descripcion: "Agrega trabajadores ficticios antes de preparar tu primera planilla.", href: "/demo/trabajadores", nivel: "atencion" });
+  }
+  if (pensionesSinConfigurar > 0) {
+    avisos.push({ titulo: `${pensionesSinConfigurar} trabajador(es) sin sistema de pensiones`, descripcion: "Revisa ONP o AFP y completa la configuración para la simulación.", href: "/demo/trabajadores", nivel: "atencion" });
+  }
+  if (entorno && cantidadPersonal > 0 && cantidadPlanillas === 0) {
+    avisos.push({ titulo: "Aún no tienes planillas de demostración", descripcion: "Prepara la primera simulación y comprueba sus requisitos.", href: "/demo/preparar-planilla", nivel: "informacion" });
+  }
+  if (cantidadIncidencias > 0) {
+    avisos.push({ titulo: "Revisa las incidencias registradas", descripcion: "Comprueba si los permisos o ausencias requieren sustento o revisión. No se presupone que falte documentación.", href: "/demo/revision-incidencias", nivel: "informacion" });
+  }
+  if (alertasLegales.length > 0) {
+    avisos.push({ titulo: "Hay requisitos laborales por revisar", descripcion: `La guía detectó ${alertasLegales.length} tema(s) diferentes que requieren revisión antes de una planilla oficial.`, href: "/demo/preparar-planilla?paso=3", nivel: "atencion" });
+  }
+  if (avisoMotor) {
+    avisos.push({ titulo: "Verificación legal no disponible", descripcion: avisoMotor, href: "/demo/preparar-planilla", nivel: "atencion" });
+  }
+
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-8">
@@ -231,6 +285,40 @@ async function DashboardContent() {
               <Link href="/ayuda" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">? &nbsp; Preguntas y ayuda →</Link>
             </nav>
           </div>
+        </section>
+
+
+        <section id="pendientes" aria-labelledby="pendientes-titulo" className="rounded-3xl border border-[#e1e5f2] bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-[#4a55db]">Centro de avisos</p>
+              <h2 id="pendientes-titulo" className="mt-2 text-2xl font-extrabold tracking-tight">Notificaciones y tareas pendientes</h2>
+              <p className="mt-2 text-sm text-slate-600">Se actualizan al abrir el panel según los datos de tu cuenta. No son correos ni alertas push.</p>
+            </div>
+            <span className={`rounded-full px-3 py-2 text-xs font-bold ${avisos.length ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-800"}`}>
+              {avisos.length ? `${avisos.length} aviso(s) por revisar` : "Sin avisos detectados"}
+            </span>
+          </div>
+          {avisos.length ? (
+            <ul className="mt-6 grid gap-3 md:grid-cols-2">
+              {avisos.map(aviso => (
+                <li key={aviso.titulo} className={`rounded-2xl border p-5 ${aviso.nivel === "atencion" ? "border-amber-200 bg-amber-50/60" : "border-indigo-100 bg-[#f7f8ff]"}`}>
+                  <p className="text-sm font-bold">{aviso.nivel === "atencion" ? "● " : "ⓘ "}{aviso.titulo}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{aviso.descripcion}</p>
+                  <Link href={aviso.href} className="mt-3 inline-block text-sm font-semibold text-[#4a55db] hover:underline">Revisar ahora →</Link>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="mt-6 rounded-2xl bg-emerald-50 p-5 text-sm text-emerald-900">No hay nuevos avisos de configuración detectados. Esto no valida el cumplimiento legal de las planillas.</p>}
+          {alertasLegales.length > 0 && (
+            <details className="mt-5 rounded-2xl border border-[#e7e9f2] p-4">
+              <summary className="cursor-pointer text-sm font-bold">Ver requisitos laborales que necesitan revisión</summary>
+              <ul className="mt-4 space-y-3">
+                {alertasLegales.map((b, i) => <li key={`${b.tema}-${i}`} className="border-t border-slate-100 pt-3 text-sm"><strong>{b.tema}</strong><p className="mt-1 text-slate-600">{b.siguiente_paso}</p></li>)}
+              </ul>
+            </details>
+          )}
+          <p className="mt-5 text-xs text-slate-500">Avisos informativos: no aplican descuentos ni generan pagos automáticamente. Para justificar una incidencia, consulta el flujo de revisión y sustento.</p>
         </section>
 
         {!prueba ? (
@@ -346,7 +434,7 @@ async function DashboardContent() {
               </nav>
             </div>
             <div className="border-t pt-4">
-              <h3 className="font-bold">Datos de tu cuenta</h3>
+              <h3 id="datos-cuenta" className="font-bold">Datos de tu cuenta</h3>
               <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                 <div><dt className="text-slate-500">Correo</dt>
                   <dd className="break-all font-medium">{user.email}</dd></div>
