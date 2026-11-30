@@ -6,6 +6,7 @@ import { connection } from "next/server";
 
 import { createClient } from "../../lib/supabase/server";
 import LogoutButton from "./logout-button";
+import DashboardQuickActions from "./quick-actions";
 import StartTrialButton from "./start-trial-button";
 
 // Se ejecuta durante la petición, no en el prerenderizado.
@@ -227,7 +228,10 @@ async function DashboardContent() {
               Empieza por un paso. No necesitas conocer términos contables para explorar.
             </p>
           </div>
-          <LogoutButton />
+          <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:flex-nowrap">
+            <DashboardQuickActions pendientes={avisos.length} />
+            <LogoutButton />
+          </div>
         </header>
 
 
@@ -416,7 +420,7 @@ async function DashboardContent() {
           </p>
         </section>
 
-        <details className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <details id="herramientas-avanzadas" className="rounded-2xl border border-slate-200 bg-white shadow-sm">
           <summary className="cursor-pointer rounded-2xl p-5 font-semibold hover:bg-slate-50">
             Herramientas avanzadas y configuración
             <span className="ml-2 text-sm font-normal text-slate-500">Opcional</span>
