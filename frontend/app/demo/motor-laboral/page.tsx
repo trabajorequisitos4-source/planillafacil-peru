@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "../../../lib/supabase/server";
 import { configurarPerfilLaboral } from "./actions";
 import SimuladorLaboral from "./simulador";
+import QuintaMensual from "./quinta-mensual";
 
 type Props={searchParams:Promise<{estado?:string}>};
 type Trabajador={id_trabajador:string;nombres:string;apellidos:string;sueldo:number|string};
@@ -157,6 +158,7 @@ async function Contenido({searchParams}:Props){
     </div>}
    </section>
    <SimuladorLaboral trabajadores={lista}/>
+   <QuintaMensual trabajadores={lista}/>
    <p className="text-xs text-slate-600">
     Este laboratorio no sustituye las reglas oficiales por empresa ni la
     revisión profesional. El impuesto de quinta mostrado corresponde al
