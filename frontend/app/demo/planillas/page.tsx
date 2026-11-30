@@ -256,6 +256,10 @@ async function PlanillasContent({ searchParams }: Props) {
             Primero revisa los trabajadores, luego consulta o crea una simulación
             y finalmente revisa su resultado. No se generan boletas oficiales.
           </p>
+          <Link href="/demo/preparar-planilla"
+            className="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800">
+            Prefiero una guía paso a paso
+          </Link>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/demo/trabajadores"
               className="rounded-xl border border-blue-200 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">
