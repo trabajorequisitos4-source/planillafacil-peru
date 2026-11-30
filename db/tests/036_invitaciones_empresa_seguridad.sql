@@ -1,6 +1,10 @@
 -- QA reversible: invitación empresarial con aceptación ligada al correo confirmado.
 -- No se envían correos, no se conservan invitaciones ni membresías de prueba.
 BEGIN;
+SELECT set_config('qa.dest_mail',
+ (SELECT lower(email) FROM auth.users
+  WHERE id='dc689c8e-7237-4647-967e-222932eeebbd'
+    AND email_confirmed_at IS NOT NULL),true);
 SET LOCAL ROLE authenticated;
 DO $qa$
 DECLARE
@@ -9,7 +13,7 @@ DECLARE
   v_dueno_a uuid := 'baaa950c-307f-462c-aea2-7746d905dfcb';
   v_dueno_b uuid := '423e91af-410a-4270-bd88-9accfbfde645';
   v_destino uuid := 'dc689c8e-7237-4647-967e-222932eeebbd';
-  v_correo text;
+  v_correo text := current_setting('qa.dest_mail');
   v_inv uuid;
   v_inv2 uuid;
   v_hash text := repeat('a',64);
@@ -17,8 +21,6 @@ DECLARE
   v_n integer;
   v_ok boolean;
 BEGIN
-  SELECT lower(email) INTO STRICT v_correo FROM auth.users
-  WHERE id=v_destino AND email_confirmed_at IS NOT NULL;
 
   -- Un usuario con empresa propia NO puede invitar en una empresa ajena.
   PERFORM set_config('request.jwt.claim.sub',v_dueno_b::text,true);
