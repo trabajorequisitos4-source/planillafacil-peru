@@ -11,6 +11,14 @@ type InvitacionEmpresa = {
   id_invitacion: string; empresa: string; rol: string; vence_en: string; creado_en: string;
 };
 type InvitacionRevision = { id_demo: string };
+type Historial = {
+  id_invitacion: string; empresa: string; rol: string;
+  estado: string; creado_en: string; finalizado_en: string | null;
+};
+const textosEstado: Record<string,string> = {
+  ACEPTADA:"Aceptada", RECHAZADA:"Rechazada", REVOCADA:"Revocada",
+  EXPIRADA:"Vencida",
+};
 
 async function BandejaContent({ searchParams }: Props) {
   await connection();
@@ -18,20 +26,22 @@ async function BandejaContent({ searchParams }: Props) {
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) redirect("/login");
-  const [empresaRes, revisionRes] = await Promise.all([
+  const [empresaRes, revisionRes, historialRes] = await Promise.all([
     supabase.rpc("listar_mis_invitaciones_empresa"),
     supabase.from("demo_revisores_autorizados")
       .select("id_demo")
       .eq("id_revisor",user.id)
       .eq("activo",true)
       .is("aceptado_en",null),
+    supabase.rpc("historial_mis_invitaciones_empresa"),
   ]);
-  if (empresaRes.error || revisionRes.error) {
+  if (empresaRes.error || revisionRes.error || historialRes.error) {
     throw new Error("No fue posible consultar tus invitaciones.");
   }
   const invitacionesEmpresa = (empresaRes.data ?? []) as InvitacionEmpresa[];
   const invitacionesRevision = (revisionRes.data ?? []) as InvitacionRevision[];
   const total = invitacionesEmpresa.length + invitacionesRevision.length;
+  const historial = (historialRes.data ?? []) as Historial[];
 
   return (
     <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
@@ -127,6 +137,26 @@ async function BandejaContent({ searchParams }: Props) {
               </article>
             ))}
           </section>
+        )}
+        {historial.length>0 && (
+          <details className="rounded-2xl border border-[#e5e8f3] bg-white p-5">
+            <summary className="cursor-pointer text-sm font-bold text-slate-700">
+              Historial de invitaciones ({historial.length})
+            </summary>
+            <ul className="mt-3 divide-y divide-slate-100">
+              {historial.map(i=>(
+                <li key={i.id_invitacion} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                  <div>
+                    <p className="text-sm font-bold">{i.empresa}</p>
+                    <p className="text-xs text-slate-500">Rol: {i.rol}</p>
+                  </div>
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    {textosEstado[i.estado] ?? i.estado}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         <p className="text-xs leading-5 text-slate-500">
           Los avisos se actualizan al abrir o recargar la página. No son mensajes de Gmail ni notificaciones push.
