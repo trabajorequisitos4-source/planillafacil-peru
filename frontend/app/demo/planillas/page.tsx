@@ -233,12 +233,11 @@ async function PlanillasContent({ searchParams }: Props) {
             </p>
 
             <h1 className="mt-2 text-3xl font-bold">
-              Simulador de planillas
+              Mis planillas de prueba
             </h1>
 
             <p className="mt-2 text-slate-600">
-              Calcula remuneraciones brutas ficticias
-              y consulta el historial de simulaciones.
+              Consulta cuánto se ha calculado en tus simulaciones y revisa los resultados paso a paso.
             </p>
           </div>
 
@@ -249,6 +248,36 @@ async function PlanillasContent({ searchParams }: Props) {
             Volver al dashboard
           </Link>
         </header>
+
+        <section className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
+          <h2 className="text-xl font-bold">Tu planilla, sin complicaciones</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Aquí puedes consultar simulaciones mensuales de tu equipo.
+            Primero revisa los trabajadores, luego consulta o crea una simulación
+            y finalmente revisa su resultado. No se generan boletas oficiales.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/demo/trabajadores"
+              className="rounded-xl border border-blue-200 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">
+              1. Revisar personal
+            </Link>
+            <a href="#simulacion"
+              className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800">
+              2. Preparar simulación
+            </a>
+            <a href="#historial"
+              className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+              3. Ver resultados
+            </a>
+          </div>
+        </section>
+
+        <details className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <summary className="cursor-pointer p-5 font-semibold text-slate-900 hover:bg-slate-50">
+            Más herramientas de planillas
+            <span className="ml-2 text-sm font-normal text-slate-500">Opcional · nivel avanzado</span>
+          </summary>
+          <div className="space-y-4 border-t border-slate-100 p-4">
 
         <div className="rounded-xl border border-blue-200 bg-blue-50 p-5">
           <h2 className="font-semibold text-blue-950">
@@ -377,6 +406,9 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+          </div>
+        </details>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
@@ -429,7 +461,7 @@ async function PlanillasContent({ searchParams }: Props) {
         )}
 
         {/* GENERAR PLANILLA */}
-        <section className="rounded-2xl bg-white p-6 shadow-sm">
+        <section id="simulacion" className="scroll-mt-6 rounded-2xl bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold">
             Nueva simulación mensual
           </h2>
@@ -534,6 +566,7 @@ async function PlanillasContent({ searchParams }: Props) {
           </p>
         </section>
 
+        <div id="historial" className="scroll-mt-6" />
         {/* HISTORIAL */}
         <section className="rounded-2xl bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold">
