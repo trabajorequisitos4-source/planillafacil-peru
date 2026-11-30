@@ -12,6 +12,11 @@ type Invitacion = {
   id_invitacion: string; correo: string; rol: string; estado: string;
   creado_en: string; vence_en: string; aceptado_en: string | null;
 };
+const etiquetaEstado: Record<string,string> = {
+  PENDIENTE:"Pendiente de respuesta", ACEPTADA:"Aceptada",
+  RECHAZADA:"Rechazada por el destinatario", REVOCADA:"Revocada por la empresa",
+  EXPIRADA:"Vencida",
+};
 type Miembro = {
   id_usuario: string; correo: string; rol: string; es_propietario: boolean;
 };
@@ -74,7 +79,7 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
                 <div key={i.id_invitacion} className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 py-4">
                   <div className="min-w-0 flex-1">
                     <p className="break-words text-sm font-semibold">{i.correo}</p>
-                    <p className="mt-1 text-xs text-slate-500">{g.empresa.razon_social} · {i.rol} · {i.estado}</p>
+                    <p className="mt-1 text-xs text-slate-500">{g.empresa.razon_social} · {i.rol} · {etiquetaEstado[i.estado] ?? i.estado}</p>
                     <p className="mt-1 text-xs text-slate-500">Caduca: {new Date(i.vence_en).toLocaleDateString("es-PE")}</p>
                   </div>
                   {i.estado==="PENDIENTE" && (
