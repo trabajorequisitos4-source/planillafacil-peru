@@ -9,7 +9,7 @@ const acciones: Accion[] = [
   { titulo: "Completar datos", detalle: "Revisa requisitos y datos faltantes", href: "/dashboard#pendientes", icono: "✓", importante: true },
   { titulo: "Preparar planilla", detalle: "Guía paso a paso de simulación", href: "/demo/preparar-planilla", icono: "▤" },
   { titulo: "Revisar asistencias", detalle: "Permisos, tardanzas y justificantes", href: "/demo/asistencias", icono: "◷" },
-  { titulo: "Administrar", detalle: "Configuración y herramientas avanzadas", href: "/dashboard#herramientas-avanzadas", icono: "⚙" },
+  { titulo: "Administrar", detalle: "Invitaciones y permisos empresariales", href: "/empresa/invitaciones", icono: "⚙" },
 ];
 
 export default function DashboardQuickActions({ pendientes }: { pendientes: number }) {
