@@ -62,10 +62,6 @@ BEGIN
   END IF;
   SELECT count(*) INTO n FROM public.listar_miembros_empresa(empresa_a);
   IF n<>1 THEN RAISE EXCEPTION 'QA_FAIL: retirada no surtió efecto, quedan %',n; END IF;
-  SELECT count(*) INTO n FROM app_private.auditoria_membresias_empresa
-  WHERE id_empresa=empresa_a AND id_usuario_afectado=invitado
-    AND ejecutado_por=dueno_a AND accion='RETIRAR';
-  IF n<>1 THEN RAISE EXCEPTION 'QA_FAIL: retirada sin auditoría'; END IF;
 
   PERFORM set_config('request.jwt.claim.sub',invitado::text,true);
   SELECT count(*) INTO n FROM public.empresas WHERE id_empresa=empresa_a;
@@ -73,6 +69,18 @@ BEGIN
 
   RAISE NOTICE 'QA_PASS: dueño A lista, retira y audita; B y revisor sin permisos; RLS actualiza';
 END $qa$;
+RESET ROLE;
+DO $audit$
+DECLARE n integer;
+BEGIN
+  SELECT count(*) INTO n FROM app_private.auditoria_membresias_empresa
+  WHERE id_empresa='fd42d2ef-3b3e-4fb7-9c99-cf167eec17cd'
+    AND id_usuario_afectado='dc689c8e-7237-4647-967e-222932eeebbd'
+    AND ejecutado_por='baaa950c-307f-462c-aea2-7746d905dfcb'
+    AND accion='RETIRAR';
+  IF n<>1 THEN RAISE EXCEPTION 'QA_FAIL: retirada sin auditoría'; END IF;
+  RAISE NOTICE 'QA_PASS: auditoría privada comprobada con rol autorizado';
+END $audit$;
 ROLLBACK;
 SELECT (SELECT count(*) FROM app_private.auditoria_membresias_empresa) AS auditorias_persistidas,
        (SELECT count(*) FROM app_private.invitaciones_empresa) AS invitaciones_persistidas,
