@@ -1,5 +1,6 @@
 
 import { Suspense } from "react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -126,6 +127,40 @@ async function DashboardContent() {
       )
     : 0;
 
+
+  // Consultas acotadas al entorno del usuario; RLS aplica en cada tabla.
+  const { data: entorno, error: entornoError } = await supabase.from("entornos_demo")
+    .select("id_demo").eq("id_usuario", user.id).maybeSingle();
+  if (entornoError) throw new Error("No se pudo cargar tu demostración.");
+
+  let cantidadPersonal = 0;
+  let cantidadPlanillas = 0;
+  let cantidadIncidencias = 0;
+  let ultimosTrabajadores: { nombres: string; apellidos: string; cargo: string }[] = [];
+
+  if (entorno) {
+    const [personal, planillas, incidencias, recientes] = await Promise.all([
+      supabase.from("demo_trabajadores").select("id_trabajador", { count: "exact", head: true }).eq("id_demo", entorno.id_demo),
+      supabase.from("demo_planillas").select("id_planilla", { count: "exact", head: true }).eq("id_demo", entorno.id_demo),
+      supabase.from("demo_incidencias_asistencia").select("id_incidencia", { count: "exact", head: true }).eq("id_demo", entorno.id_demo),
+      supabase.from("demo_trabajadores").select("nombres,apellidos,cargo").eq("id_demo", entorno.id_demo).order("fecha_creacion", { ascending: false }).limit(3),
+    ]);
+    if (personal.error || planillas.error || incidencias.error || recientes.error) {
+      throw new Error("No se pudieron cargar los indicadores de tu espacio.");
+    }
+    cantidadPersonal = personal.count ?? 0;
+    cantidadPlanillas = planillas.count ?? 0;
+    cantidadIncidencias = incidencias.count ?? 0;
+    ultimosTrabajadores = recientes.data ?? [];
+  }
+  const avance = Number(cantidadPersonal > 0) + Number(cantidadPlanillas > 0);
+  const siguientePaso = !entorno
+    ? { titulo: "Activa tu demostración", descripcion: "Empieza con datos ficticios.", ruta: "#activar-demo", boton: "Activar" }
+    : cantidadPersonal === 0
+      ? { titulo: "Agrega tu primer trabajador", descripcion: "Registra una persona ficticia para empezar.", ruta: "/demo/trabajadores", boton: "Ir a personal" }
+      : cantidadPlanillas === 0
+        ? { titulo: "Prepara una planilla de práctica", descripcion: "Revisa tu equipo y los datos pendientes.", ruta: "/demo/preparar-planilla", boton: "Comenzar guía" }
+        : { titulo: "Continúa con tus cálculos", descripcion: "Revisa incidencias y conceptos pendientes.", ruta: "/demo/preparar-planilla", boton: "Continuar" };
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-8">
@@ -140,8 +175,66 @@ async function DashboardContent() {
           <LogoutButton />
         </header>
 
+
+        <section className="grid gap-5 lg:grid-cols-[1.65fr_1fr]" aria-label="Tu resumen de demostración">
+          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#4a55db]">Panel de trabajo</p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight">¡Hola! Este es tu resumen</h2>
+            <p className="mt-2 text-sm text-slate-500">Datos de práctica asociados exclusivamente a tu cuenta.</p>
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+              {[
+                { nombre: "Trabajadores", numero: cantidadPersonal, ruta: "/demo/trabajadores", tono: "bg-indigo-50 text-indigo-700" },
+                { nombre: "Planillas demo", numero: cantidadPlanillas, ruta: "/demo/planillas", tono: "bg-cyan-50 text-cyan-800" },
+                { nombre: "Incidencias", numero: cantidadIncidencias, ruta: "/demo/asistencias", tono: "bg-violet-50 text-violet-700" },
+              ].map((item) => (
+                <Link key={item.nombre} href={item.ruta} className={`rounded-2xl p-3 transition hover:shadow-sm sm:p-5 ${item.tono}`}>
+                  <p className="text-[11px] font-semibold sm:text-sm">{item.nombre}</p>
+                  <p className="mt-3 text-3xl font-extrabold">{item.numero}</p>
+                  <p className="mt-2 text-xs font-medium">Explorar →</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm sm:p-8">
+            <h2 className="text-lg font-extrabold">Tu siguiente paso</h2>
+            <p className="mt-3 text-xs font-semibold text-[#4a55db]">{avance} de 2 hitos completados</p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-indigo-50">
+              <div className="h-full rounded-full bg-[#4a55db]" style={{ width: `${avance * 50}%` }} />
+            </div>
+            <h3 className="mt-7 text-base font-bold">{siguientePaso.titulo}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{siguientePaso.descripcion}</p>
+            <Link href={siguientePaso.ruta} className="mt-5 inline-block rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white hover:bg-[#3944bb]">{siguientePaso.boton} →</Link>
+          </div>
+        </section>
+        <section className="grid gap-5 md:grid-cols-2">
+          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-lg font-extrabold">Personal reciente</h2>
+              <Link href="/demo/trabajadores" className="text-xs font-bold text-indigo-700 hover:underline">Ver todos →</Link>
+            </div>
+            {ultimosTrabajadores.length ? (
+              <div className="mt-4 divide-y divide-slate-100">
+                {ultimosTrabajadores.map((persona, i) => (
+                  <div key={i} className="flex items-center gap-3 py-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">{persona.nombres.slice(0,1)}{persona.apellidos.slice(0,1)}</span>
+                    <div><p className="text-sm font-bold">{persona.nombres} {persona.apellidos}</p><p className="text-xs text-slate-500">{persona.cargo}</p></div>
+                  </div>
+                ))}
+              </div>
+            ) : <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Aún no registras trabajadores ficticios. Puedes comenzar desde «Mi personal».</p>}
+          </div>
+          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-extrabold">Accesos rápidos</h2>
+            <nav aria-label="Accesos rápidos" className="mt-4 grid gap-2">
+              <Link href="/demo/preparar-planilla" className="rounded-xl bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">▤ &nbsp; Preparar planilla paso a paso →</Link>
+              <Link href="/demo/resumen-pensiones" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">◉ &nbsp; Conceptos ONP y AFP →</Link>
+              <Link href="/ayuda" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">? &nbsp; Preguntas y ayuda →</Link>
+            </nav>
+          </div>
+        </section>
+
         {!prueba ? (
-          <section className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
+          <section id="activar-demo" className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
             <h2 className="text-xl font-bold">Activa tu demostración</h2>
             <p className="mt-2 text-slate-600">
               Usa datos ficticios para conocer el sistema durante 14 días.
