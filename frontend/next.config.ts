@@ -16,7 +16,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Evita que el enlace temporal figure en Referer o en cachés de navegador.
+      { source: "/invitacion/:path*", headers: [
+        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "Cache-Control", value: "no-store" },
+      ] },
+    ];
   },
   // Desactivamos características experimentales de diagnóstico
   // que no aportan seguridad al despliegue.

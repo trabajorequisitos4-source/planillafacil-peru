@@ -14,9 +14,14 @@ export default function LoginPage() {
   const [checking, setChecking] = useState(true);
   const [signedInAs, setSignedInAs] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [continuar, setContinuar] = useState("/dashboard");
 
   // Una sesión ya abierta no debe presentarse como un segundo login.
   useEffect(() => {
+    const pedido = new URLSearchParams(window.location.search).get("continuar");
+    if (pedido && /^\/invitacion\/aceptar\?codigo=[0-9a-f]{64}$/.test(pedido)) {
+      setContinuar(pedido);
+    }
     let active = true;
     const supabase = createClient();
     supabase.auth.getUser().then(({ data, error: sessionError }) => {
@@ -61,7 +66,7 @@ export default function LoginPage() {
         return;
       }
       setPassword("");
-      router.replace("/dashboard");
+      router.replace(continuar);
       router.refresh();
     } catch {
       setError("No se pudo conectar. Revisa tu internet e inténtalo nuevamente.");
@@ -113,7 +118,7 @@ export default function LoginPage() {
                     <p className="mt-2 break-all text-sm text-slate-700">{signedInAs}</p>
                     <p className="mt-2 text-xs leading-5 text-slate-500">Las pestañas de un mismo navegador pueden compartir la sesión. Para acceder con otra cuenta, primero sal de la actual.</p>
                   </div>
-                  <Link href="/dashboard" className="block rounded-xl bg-[#4a55db] px-5 py-3.5 text-center text-sm font-bold text-white hover:bg-[#3a44c0]">Continuar a mi panel →</Link>
+                  <Link href={continuar} className="block rounded-xl bg-[#4a55db] px-5 py-3.5 text-center text-sm font-bold text-white hover:bg-[#3a44c0]">{continuar==="/dashboard"?"Continuar a mi panel →":"Continuar con mi invitación →"}</Link>
                   <button type="button" disabled={loading} onClick={cambiarCuenta} className="w-full rounded-xl border border-[#ced2e6] px-5 py-3.5 text-sm font-semibold text-[#4a55db] hover:bg-[#f7f8ff] disabled:opacity-60">{loading ? "Cerrando sesión..." : "Cambiar de cuenta"}</button>
                 </div>
               ) : (
@@ -133,7 +138,13 @@ export default function LoginPage() {
                     </div>
                   </div>
                   <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#4a55db] px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(74,85,219,.16)] hover:bg-[#3945c5] disabled:opacity-60">{loading?"Ingresando...":"Iniciar sesión →"}</button>
-                  <p className="text-center text-xs leading-5 text-[#9296a5]">El registro de nuevas cuentas se habilitará después de las pruebas de seguridad.</p>
+                  {continuar!=="/dashboard" ? (
+                    <p className="text-center text-xs leading-5 text-[#9296a5]">¿Aún no tienes una cuenta?
+                      <Link href={"/registro?codigo="+continuar.split("codigo=")[1]} className="ml-1 font-bold text-[#4a55db] underline">Regístrate con tu invitación</Link>
+                    </p>
+                  ) : (
+                    <p className="text-center text-xs leading-5 text-[#9296a5]">El registro público de empresas permanece cerrado. Los invitados pueden registrarse con su enlace.</p>
+                  )}
                 </form>
               )}
               {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
