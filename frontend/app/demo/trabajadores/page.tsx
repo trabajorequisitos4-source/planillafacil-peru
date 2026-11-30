@@ -133,13 +133,12 @@ async function TrabajadoresContent({
             </p>
 
             <h1 className="mt-2 text-3xl font-bold">
-              Gestión de trabajadores
+              Mi personal
             </h1>
 
             <p className="mt-2 text-slate-600">
-              Registra trabajadores ficticios,
-              configura sus pensiones y explora
-              el sistema.
+              Agrega una persona, comprueba su sueldo y elige su sistema de pensiones.
+              Puedes hacerlo paso a paso.
             </p>
           </div>
 
@@ -233,6 +232,16 @@ async function TrabajadoresContent({
             )}
           </div>
         )}
+
+        <section className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
+          <p className="text-sm font-semibold text-blue-950">
+            Paso 1: registra al trabajador. Paso 2: elige ONP o AFP.
+          </p>
+          <p className="mt-1 text-sm text-blue-900">
+            Si no sabes cuál corresponde, consulta la afiliación antes de elegir.
+            La información es ficticia y no genera pagos.
+          </p>
+        </section>
 
         {/* REGISTRAR TRABAJADOR */}
         {pruebaActiva && (
@@ -396,18 +405,21 @@ async function TrabajadoresContent({
 
                       <td className="p-4">
                         {pruebaActiva ? (
-                          <PensionForm
-                            idTrabajador={
-                              trabajador.id_trabajador
-                            }
-                            sistemaActual={
-                              trabajador.sistema_pension
-                            }
-                            afpActual={trabajador.afp}
-                            comisionActual={
-                              trabajador.tipo_comision
-                            }
-                          />
+                          <details className="rounded-xl border border-slate-200 bg-white">
+                            <summary className="cursor-pointer p-3 font-semibold text-blue-800 hover:bg-blue-50">
+                              {trabajador.sistema_pension === "SIN_ASIGNAR" ?
+                                "Elegir ONP o AFP" :
+                                `Pensión: ${trabajador.sistema_pension} · Cambiar`}
+                            </summary>
+                            <div className="border-t border-slate-100 p-3">
+                              <PensionForm
+                                idTrabajador={trabajador.id_trabajador}
+                                sistemaActual={trabajador.sistema_pension}
+                                afpActual={trabajador.afp}
+                                comisionActual={trabajador.tipo_comision}
+                              />
+                            </div>
+                          </details>
                         ) : (
                           <div className="rounded-lg bg-slate-100 p-3">
                             <p className="font-medium">
