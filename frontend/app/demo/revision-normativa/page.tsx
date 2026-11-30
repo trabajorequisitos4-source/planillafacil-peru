@@ -73,6 +73,8 @@ async function Contenido({searchParams}:Props){
    <Link href="/demo/conceptos-laborales" className="text-blue-700 underline">
     Volver a la matriz laboral
    </Link>
+   {demo&&<Link href="/demo/auditoria-normativa"
+     className="font-semibold text-blue-700 underline">Ver auditoría de invitaciones y decisiones</Link>}
    <header>
     <p className="text-sm font-semibold text-blue-700">CONTROL DOCUMENTAL DE REGLAS · DEMO</p>
     <h1 className="mt-2 text-3xl font-bold">Revisión de evidencias normativas</h1>
