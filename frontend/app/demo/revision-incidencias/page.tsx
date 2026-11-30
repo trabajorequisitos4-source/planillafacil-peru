@@ -55,6 +55,18 @@ async function Contenido({ searchParams }: Props) {
     .maybeSingle();
   if (demoError) throw new Error("No se pudo comprobar tu demostración.");
 
+  // La invitación tiene dos etapas: el propietario invita y el revisor acepta.
+  // Solo mostraremos contadores, sin exponer datos de otra cuenta.
+  const { data: revisoresPropios, error: revisoresError } = demoPropio
+    ? await supabase.from("demo_revisores_autorizados")
+        .select("activo,aceptado_en")
+        .eq("id_demo",demoPropio.id_demo)
+        .eq("activo",true)
+    : { data: [], error: null };
+  if (revisoresError) throw new Error("No se pudo consultar el estado de las invitaciones.");
+  const invitacionesPorAceptar = (revisoresPropios ?? []).filter(r => !r.aceptado_en).length;
+  const revisoresAceptados = (revisoresPropios ?? []).filter(r => !!r.aceptado_en).length;
+
   const { data: invitaciones, error: invitacionesError } = await supabase
     .from("demo_revisores_autorizados")
     .select("id_demo,activo,aceptado_en")
@@ -87,6 +99,7 @@ async function Contenido({ searchParams }: Props) {
   }
   const esPropietario = Boolean(demoPropio);
   const pendientes = registros.filter(r => r.estado === "PENDIENTE").length;
+  const pendientesRevisables = registros.filter(r => r.estado === "PENDIENTE" && r.puede_revisar).length;
 
   const mensajes: Record<string, string> = {
     revisado: "La decisión se registró con auditoría.",
@@ -105,12 +118,14 @@ async function Contenido({ searchParams }: Props) {
   return (
     <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-6">
-        <Link href="/dashboard" className="text-blue-700 underline">
-          Volver al panel
-        </Link>
-        <Link href="/demo/sustentos" className="text-blue-700 underline">
-          Consultar archivos de sustento
-        </Link>
+        <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Navegación de revisión">
+          <Link href="/dashboard" className="text-sm font-semibold text-blue-700 underline">
+            Volver al panel
+          </Link>
+          <Link href="/demo/sustentos" className="text-sm font-semibold text-blue-700 underline">
+            Consultar archivos de sustento
+          </Link>
+        </nav>
         <header>
           <p className="text-sm font-bold text-blue-700">CONTROL INTERNO · DEMOSTRACIÓN</p>
           <h1 className="mt-2 text-3xl font-bold">Revisión de incidencias</h1>
@@ -181,9 +196,17 @@ async function Contenido({ searchParams }: Props) {
                 Revocar
               </button>
             </form>
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="status">
+              {invitacionesPorAceptar > 0 ? (
+                <p><strong>{invitacionesPorAceptar} invitación{invitacionesPorAceptar === 1 ? "" : "es"} pendiente{invitacionesPorAceptar === 1 ? "" : "s"}.</strong> La otra persona debe iniciar sesión en otro navegador, abrir esta misma sección y pulsar «Aceptar». Hasta entonces no podrá revisar.</p>
+              ) : revisoresAceptados > 0 ? (
+                <p><strong>{revisoresAceptados} revisor{revisoresAceptados === 1 ? "" : "es"} autorizado{revisoresAceptados === 1 ? "" : "s"}.</strong> Solo esa cuenta podrá aprobar incidencias que no haya registrado.</p>
+              ) : (
+                <p><strong>Primero autoriza un revisor.</strong> Escribe el correo de otra cuenta ya registrada y verificada. Después, esa cuenta deberá aceptar la invitación.</p>
+              )}
+            </div>
             <p className="mt-3 text-xs text-slate-500">
-              El propietario conserva la lectura de sus registros,
-              pero no puede aprobarlos por sí mismo.
+              Esta cuenta solo puede registrar y consultar sus incidencias; no puede aprobarlas.
             </p>
           </section>
         )}
@@ -203,6 +226,9 @@ async function Contenido({ searchParams }: Props) {
           <div className="mt-4 flex flex-wrap gap-5 text-sm">
             <p>Registros del mes: <strong>{registros.length}</strong></p>
             <p>Pendientes: <strong>{pendientes}</strong></p>
+            {pendientesRevisables > 0 && (
+              <p className="font-semibold text-blue-700">Puedes revisar: {pendientesRevisables}</p>
+            )}
           </div>
         </section>
 
@@ -274,7 +300,9 @@ async function Contenido({ searchParams }: Props) {
                 ) : (
                   <p className="mt-3 text-sm text-slate-600">
                     {i.comentario || (i.estado === "PENDIENTE"
-                      ? "En espera de un revisor delegado."
+                      ? (i.puede_delegar
+                        ? "Esta cuenta no puede autoaprobar. El revisor invitado debe aceptar y entrar desde su sesión."
+                        : "En espera de un revisor autorizado o de que se complete la invitación.")
                       : "Decisión archivada; no puede sobrescribirse.")}
                   </p>
                 )}
