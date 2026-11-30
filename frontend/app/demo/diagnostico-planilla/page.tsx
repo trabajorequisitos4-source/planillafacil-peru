@@ -8,6 +8,11 @@ type Props={searchParams:Promise<{periodo?:string}>};
 type Control={
  control:string;resultado:string;detalle:string;bloquea_emision:boolean;
 };
+type Normativa={
+ total_conceptos:number;total_expedientes:number;pendientes:number;
+ evidencias_revisadas:number;observadas:number;descartadas:number;
+ reglas_listas_para_calculo:number;estado_emision:string;
+};
 const nombres:Record<string,string>={
  TRABAJADORES:"Trabajadores",
  PENSIONES:"Parámetros ONP/AFP",
@@ -34,6 +39,11 @@ async function Contenido({searchParams}:Props){
  });
  const resultados=(data??[]) as Control[];
  const bloqueos=resultados.filter(c=>c.bloquea_emision).length;
+ const {data:controlNormativo,error:errorNormativo}=await supabase.rpc(
+  "reporte_control_normativo_demo"
+ );
+ const normativa=(!errorNormativo && controlNormativo?.[0]
+  ? controlNormativo[0] : null) as Normativa|null;
 
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-4xl space-y-6">
@@ -93,6 +103,22 @@ async function Contenido({searchParams}:Props){
      </section>
     </>
    )}
+
+   {normativa&&<section className="rounded-xl bg-white p-6 shadow-sm">
+    <h2 className="text-lg font-bold">Seguimiento documental de conceptos</h2>
+    <p className="mt-2 text-sm text-slate-600">
+     {normativa.total_conceptos} conceptos, {normativa.total_expedientes} expedientes,
+     {normativa.pendientes} pendientes y {normativa.evidencias_revisadas} evidencias examinadas.
+    </p>
+    <p className="mt-3 font-semibold text-rose-800">
+     Reglas habilitadas para cálculo legal: {normativa.reglas_listas_para_calculo}.
+     La emisión de nómina integral permanece bloqueada.
+    </p>
+    <Link href="/demo/revision-normativa"
+     className="mt-3 inline-block font-semibold text-blue-700 underline">
+     Gestionar evidencias
+    </Link>
+   </section>}
 
    <div className="flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
     <Link href="/demo/revision-normativa" className="underline">
