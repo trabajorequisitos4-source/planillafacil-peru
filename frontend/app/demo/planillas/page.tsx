@@ -317,6 +317,21 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
+          <h2 className="font-semibold text-amber-950">
+            Matriz de conceptos laborales y bases de cálculo
+          </h2>
+          <p className="mt-1 text-sm text-amber-900">
+            Comprueba la vigencia y el estado de validación de ONP/AFP,
+            EsSalud, quinta categoría, CTS y gratificaciones para cada concepto.
+            Las clasificaciones no verificadas no se usan en pagos.
+          </p>
+          <Link href="/demo/conceptos-laborales"
+            className="mt-3 inline-block rounded-lg bg-amber-800 px-4 py-2 font-semibold text-white hover:bg-amber-900">
+            Revisar reglas laborales
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
