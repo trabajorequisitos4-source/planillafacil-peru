@@ -54,13 +54,10 @@ async function Contenido({searchParams}:Props){
    </Link>
    <header>
     <p className="text-sm font-bold text-blue-700">LABORATORIO LABORAL PERUANO · 2026</p>
-    <h1 className="mt-2 text-3xl font-bold">Motor de conceptos laborales</h1>
+    <h1 className="mt-2 text-3xl font-bold">Calculadora laboral de práctica</h1>
     <p className="mt-2 text-slate-600">
-     Reúne los diez temas del motor legal en un laboratorio controlado:
-     régimen, EsSalud, quinta categoría, asignación familiar, sobretiempo,
-     nocturnidad, incidencias, CTS, gratificaciones, vacaciones y liquidación
-     por cese. Son once resultados porque la nocturnidad se analiza por separado
-     de las horas extras.
+     Elige un trabajador y realiza cálculos educativos. Las opciones técnicas
+     están ocultas para que solo veas lo que necesitas. No es un sistema de pago.
     </p>
    </header>
    <section className="rounded-xl border border-rose-200 bg-white p-5">
@@ -76,7 +73,11 @@ async function Contenido({searchParams}:Props){
    {estado&&estados[estado]&&<p role="status" className="rounded-lg bg-blue-50 p-4 text-blue-950">
     {estados[estado]}
    </p>}
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <details className="rounded-xl border border-slate-200 bg-white">
+    <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
+     ¿De dónde salen las tasas de referencia? (Opcional)
+    </summary>
+   <section className="border-t border-slate-100 p-5">
     <h2 className="text-xl font-bold">Referencias normativas versionadas</h2>
     <p className="mt-2 text-sm text-slate-600">
      Estas referencias están acotadas a 2026. No asumimos las tasas de 2027.
@@ -93,9 +94,14 @@ async function Contenido({searchParams}:Props){
      </div>)}
     </div>
    </section>
+   </details>
    <Link href="/demo/auditoria-perfiles-laborales"
     className="font-semibold text-blue-700 underline">Ver historial de cambios de régimen</Link>
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <details className="rounded-xl border border-slate-200 bg-white">
+    <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
+      Configurar régimen laboral de un trabajador (opcional)
+    </summary>
+   <section className="border-t border-slate-100 p-5">
     <h2 className="text-xl font-bold">Configurar régimen de prueba por trabajador</h2>
     <p className="mt-2 text-sm text-slate-600">
      Nunca se marca «verificado» automáticamente. La inscripción REMYPE,
@@ -129,12 +135,11 @@ async function Contenido({searchParams}:Props){
        <option value="SI">Sí, solo en el escenario educativo</option>
       </select>
      </label>
-     <label className="flex flex-col gap-2 text-sm">Evidencia de REMYPE revisada
-      <select name="remype" defaultValue="NO" className="rounded-lg border p-3">
-       <option value="NO">No</option>
-       <option value="SI">Sí, se comprobó en el caso de prueba</option>
-      </select>
-     </label>
+     <input type="hidden" name="remype" value="NO"/>
+     <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
+      La inscripción REMYPE solo puede validarse mediante evidencia externa y
+      revisión independiente. Este formulario no puede aprobarla.
+     </p>
      <label className="flex flex-col gap-2 text-sm">Observaciones
       <input name="observaciones" maxLength={500}
        placeholder="Documento, condición o supuesto por revisar"
@@ -157,8 +162,27 @@ async function Contenido({searchParams}:Props){
      </p>)}
     </div>}
    </section>
-   <SimuladorLaboral trabajadores={lista}/>
-   <QuintaMensual trabajadores={lista}/>
+   </details>
+   <Link href="/demo/preparar-planilla?paso=3"
+    className="inline-block font-semibold text-blue-700 underline">
+    Antes de calcular: ¿qué información laboral falta por trabajador?
+   </Link>
+   <details className="rounded-xl bg-white shadow-sm" open>
+    <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
+      1. Calcular conceptos de práctica
+    </summary>
+    <div className="border-t p-3 sm:p-5">
+      <SimuladorLaboral trabajadores={lista}/>
+    </div>
+   </details>
+   <details className="rounded-xl bg-white shadow-sm">
+    <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
+      2. Calcular impuesto de quinta categoría (opcional)
+    </summary>
+    <div className="border-t p-3 sm:p-5">
+      <QuintaMensual trabajadores={lista}/>
+    </div>
+   </details>
    <p className="text-xs text-slate-600">
     Este laboratorio no sustituye las reglas oficiales por empresa ni la
     revisión profesional. El impuesto de quinta mostrado corresponde al
