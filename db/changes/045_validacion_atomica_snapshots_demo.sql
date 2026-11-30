@@ -1,3 +1,4 @@
+-- NO APLICAR: migración experimental pendiente de pruebas autorizadas.
 -- Fortalecimiento reversible del generador educativo pensionario.
 -- Comprueba la cardinalidad y aritmética de todos los snapshots antes del RETURN.
 -- No modifica planillas históricas ni tasas legales; PostgreSQL hace rollback
