@@ -30,7 +30,7 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
   e.preventDefault();
   if(enCurso)return;
   setMensaje("");setResultado([]);
-  if(!id||!/^(2026)-(10|11|12)$/.test(periodo)
+  if(!id||!/^(2026)-(0[1-9]|1[0-2])$/.test(periodo)
   || !/^\d+(\.\d{1,2})?$/.test(horas1)
   || !/^\d+(\.\d{1,2})?$/.test(horas3)
   || Number(horas1)>2||Number(horas3)>30
@@ -75,13 +75,10 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
      </option>)}
     </select>
    </label>
-   <label className="flex flex-col gap-2 text-sm">Periodo
-    <select value={periodo} onChange={e=>setPeriodo(e.target.value)}
-     className="rounded-lg border p-3">
-     <option value="2026-10">Octubre 2026</option>
-     <option value="2026-11">Noviembre 2026</option>
-     <option value="2026-12">Diciembre 2026</option>
-    </select>
+   <label className="flex flex-col gap-2 text-sm">Periodo de 2026
+    <input type="month" value={periodo} onChange={e=>setPeriodo(e.target.value)}
+     min="2026-01" max="2026-12" required
+     className="rounded-lg border p-3"/>
    </label>
    <label className="flex flex-col gap-2 text-sm">Primeras horas extra (0–2)
     <input type="number" min={0} max={2} step="0.25" value={horas1}
