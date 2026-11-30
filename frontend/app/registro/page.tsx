@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import RegistroForm from "./registro-form";
 
 type Props = { searchParams:Promise<{ codigo?: string }> };
-export default async function RegistroPage({ searchParams }: Props) {
+async function RegistroPageContent({ searchParams }: Props) {
   await connection();
   const {codigo} = await searchParams;
   const token = typeof codigo==="string" ? codigo : "";
@@ -20,5 +21,13 @@ export default async function RegistroPage({ searchParams }: Props) {
           : <RegistroForm codigo={token}/>}
       </section>
     </main>
+  );
+}
+
+export default function RegistroPage(props: Props) {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Preparando registro…</main>}>
+      <RegistroPageContent {...props}/>
+    </Suspense>
   );
 }
