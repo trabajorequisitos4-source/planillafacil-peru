@@ -92,6 +92,8 @@ async function Contenido({searchParams}:Props){
      </div>)}
     </div>
    </section>
+   <Link href="/demo/auditoria-perfiles-laborales"
+    className="font-semibold text-blue-700 underline">Ver historial de cambios de régimen</Link>
    <section className="rounded-xl bg-white p-6 shadow-sm">
     <h2 className="text-xl font-bold">Configurar régimen de prueba por trabajador</h2>
     <p className="mt-2 text-sm text-slate-600">
