@@ -243,8 +243,8 @@ async function Contenido({searchParams}:Props){
      </p>
     </div>
     <div className="mt-5 flex flex-wrap gap-3">
-     <Link href="/demo/planillas" className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white">
-      Consultar mis planillas de prueba
+     <Link href={`/demo/resumen-sueldo?periodo=${periodo}`} className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white">
+      Ver resumen de sueldos
      </Link>
      <Link href={`/demo/control-calidad?periodo=${periodo}`}
       className="rounded-xl border px-5 py-3 font-semibold text-blue-700">
