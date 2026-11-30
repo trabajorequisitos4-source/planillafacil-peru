@@ -206,17 +206,17 @@ async function DashboardContent() {
                 Revisar asistencias →
               </span>
             </a>
-            <a href="/demo/planillas"
+            <a href="/demo/resumen-sueldo"
               className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
               <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-800">
                 3
               </span>
-              <h3 className="text-xl font-bold">Mis planillas</h3>
+              <h3 className="text-xl font-bold">Resumen de sueldos</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                Consulta simulaciones mensuales y sus resultados.
+                Mira cuánto queda después de ONP o AFP, explicado sin tecnicismos.
               </p>
               <span className="mt-5 text-sm font-semibold text-blue-700 group-hover:underline">
-                Ver simulaciones →
+                Ver resumen de práctica →
               </span>
             </a>
           </div>
@@ -240,6 +240,7 @@ async function DashboardContent() {
               <h3 className="font-bold">Calculadoras y controles</h3>
               <nav aria-label="Herramientas avanzadas" className="mt-3 grid gap-3 sm:grid-cols-2">
                 <a href="/demo/resumen-pensiones" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Resumen ONP y AFP</a>
+                <a href="/demo/planillas" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Historial y simulación de planillas</a>
                 <a href="/demo/motor-laboral" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Laboratorio de cálculos laborales</a>
                 <a href="/demo/control-calidad" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Control de calidad mensual</a>
                 <a href="/demo/conceptos-laborales" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Reglas laborales en revisión</a>
