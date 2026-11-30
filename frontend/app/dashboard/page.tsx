@@ -222,6 +222,10 @@ async function DashboardContent() {
           </div>
         </section>
 
+        <div className="text-sm font-semibold text-blue-700">
+          <a href="/ayuda" className="underline">¿Qué significan ONP, AFP, EsSalud y los demás términos?</a>
+        </div>
+
         <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
           <h2 className="font-bold text-amber-950">Importante sobre los cálculos</h2>
           <p className="mt-2 text-sm leading-relaxed text-amber-900">
