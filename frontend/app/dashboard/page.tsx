@@ -222,6 +222,7 @@ async function DashboardContent() {
           <div>
             <p className="text-sm font-semibold text-blue-700">PLANILLAFÁCIL PERÚ</p>
             <h1 className="mt-1 text-3xl font-bold">¿Qué deseas hacer hoy?</h1>
+            <p className="mt-2 break-all text-xs font-medium text-[#4a55db]">Cuenta activa: {user.email}</p>
             <p className="mt-2 text-slate-600">
               Empieza por un paso. No necesitas conocer términos contables para explorar.
             </p>
