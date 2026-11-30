@@ -346,6 +346,21 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
+        <div className="rounded-xl border border-sky-200 bg-sky-50 p-5">
+          <h2 className="font-semibold text-sky-950">
+            Nuevo: control integral de calidad de planillas
+          </h2>
+          <p className="mt-1 text-sm text-sky-900">
+            Diez controles mensuales de trabajadores, ONP/AFP, asistencia,
+            incidencias y preparación legal. Exporta un CSV y guarda
+            capturas históricas sin alterar las planillas existentes.
+          </p>
+          <Link href="/demo/control-calidad"
+            className="mt-3 inline-block rounded-lg bg-sky-700 px-4 py-2 font-semibold text-white">
+            Revisar los 10 controles
+          </Link>
+        </div>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
