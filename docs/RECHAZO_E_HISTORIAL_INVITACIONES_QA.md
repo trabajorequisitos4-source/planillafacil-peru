@@ -25,3 +25,12 @@
 - Los roles empresariales no conceden automáticamente permisos sobre incidencias de la demostración personal de otra cuenta.
 - No se deben fusionar PRs anidados ni publicar en producción sin revisar dependencia y QA HTTP.
 - Los avisos del asesor de seguridad de Supabase se revisan aparte; el número de funciones SECURITY DEFINER no implica por sí solo una vulnerabilidad concreta.
+
+## Múltiples empresas y privacidad de la sesión
+- Se quitó la selección arbitraria `limit(1)` del dashboard: ahora consulta todas las membresías sujetas a RLS y, si existe más de una, indica cuántas hay con enlace a «Mis empresas». El nombre mostrado es solo de referencia, **no** una elección de empresa operativa.
+- Test `db/tests/046_multiples_empresas_y_retirada_independiente.sql` ejecutado en BEGIN/ROLLBACK:
+  - La misma identidad confirmó invitaciones a empresas A y B con roles distintos.
+  - Dos empresas visibles mediante RLS, sin acceso a planillas reales no verificadas.
+  - El dueño A la retiró de A y B siguió accesible; las invitaciones dejaron de estar pendientes tras aceptación.
+  - Terminado el test, persisten únicamente las dos membresías de partida y ninguna invitación de prueba.
+- La elección de empresa activa para futuras funciones operativas requerirá un contexto de empresa explícito y verificación por cada acción. No se ha activado una selección global que pudiera confundir empresas.
