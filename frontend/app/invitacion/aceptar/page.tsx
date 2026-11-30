@@ -12,6 +12,7 @@ async function AceptarInvitacionPageContent({ searchParams }: Props) {
   const { codigo: param } = await searchParams;
   const codigo = typeof param==="string" ? param : "";
   const valido = /^[0-9a-f]{64}$/.test(codigo);
+  const nuevoRegistroHabilitado = process.env.INVITED_SIGNUP_ENABLED === "true";
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const continuar = "/invitacion/aceptar?codigo=" + codigo;
@@ -35,15 +36,21 @@ async function AceptarInvitacionPageContent({ searchParams }: Props) {
           </p>
         ) : !user ? (
           <div className="space-y-4">
-            <p className="text-sm leading-6 text-slate-600">Para continuar debes iniciar sesión o registrarte con <strong>exactamente el correo que recibió la invitación</strong>. El enlace solo no otorga acceso.</p>
+            <p className="text-sm leading-6 text-slate-600">Debes iniciar sesión con <strong>exactamente el correo que recibió la invitación</strong>. El enlace solo no otorga acceso.</p>
             <Link href={"/login?continuar="+encodeURIComponent(continuar)}
               className="block rounded-xl bg-[#4a55db] px-5 py-3 text-center font-bold text-white">
               Ya tengo cuenta · Iniciar sesión
             </Link>
-            <Link href={"/registro?codigo="+codigo}
-              className="block rounded-xl border border-[#4a55db] px-5 py-3 text-center font-bold text-[#4a55db]">
-              No tengo cuenta · Registrarme
-            </Link>
+            {nuevoRegistroHabilitado ? (
+              <Link href={"/registro?codigo="+codigo}
+                className="block rounded-xl border border-[#4a55db] px-5 py-3 text-center font-bold text-[#4a55db]">
+                No tengo cuenta · Registrarme
+              </Link>
+            ) : (
+              <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                Por ahora solo pueden aceptar cuentas existentes con correo verificado. El registro nuevo se habilitará cuando esté listo el envío de confirmaciones.
+              </p>
+            )}
           </div>
         ) : !vista ? (
           <div className="space-y-3">
