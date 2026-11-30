@@ -18,7 +18,15 @@ BEGIN
  PERFORM public.configurar_perfil_laboral_demo(w,'GENERAL_728',8,true,false,
  'Solo perfil ficticio en transacción de prueba, no verificado');
  IF (SELECT monto_referencial FROM public.simular_componentes_laborales_demo(w,'2026-11-01','{}')
- WHERE componente='ESSALUD_EMPLEADOR')<>135 THEN RAISE EXCEPTION 'QA_FAIL: EsSalud'; END IF;
+ WHERE componente='ESSALUD_EMPLEADOR') IS NOT NULL THEN
+  RAISE EXCEPTION 'QA_FAIL: EsSalud sin base explicita'; END IF;
+ IF (SELECT monto_referencial FROM public.simular_componentes_laborales_demo(w,'2026-11-01',
+ '{"base_essalud":1500}')
+ WHERE componente='ESSALUD_EMPLEADOR') IS NOT NULL THEN
+  RAISE EXCEPTION 'QA_FAIL: base menor a sueldo + familia'; END IF;
+ IF (SELECT monto_referencial FROM public.simular_componentes_laborales_demo(w,'2026-11-01',
+ '{"base_essalud":1623}')
+ WHERE componente='ESSALUD_EMPLEADOR')<>146.07 THEN RAISE EXCEPTION 'QA_FAIL: EsSalud 146.07'; END IF;
  IF (SELECT monto_referencial FROM public.simular_componentes_laborales_demo(w,'2026-11-01','{}')
  WHERE componente='ASIGNACION_FAMILIAR')<>123 THEN RAISE EXCEPTION 'QA_FAIL: asignación familiar'; END IF;
  IF (SELECT monto_referencial FROM public.simular_componentes_laborales_demo(w,'2026-11-01',
