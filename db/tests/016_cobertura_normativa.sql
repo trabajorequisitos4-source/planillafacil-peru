@@ -7,11 +7,11 @@ SET LOCAL ROLE authenticated;
 DO $$
 DECLARE n integer; pendientes integer; revisadas integer; habilitadas integer;
 BEGIN
- SELECT count(*),count(*) FILTER(WHERE pendientes>0),
- count(*) FILTER(WHERE tiene_evidencia_revisada),
- count(*) FILTER(WHERE habilitado_para_calculo)
+ SELECT count(*),count(*) FILTER(WHERE m.pendientes>0),
+ count(*) FILTER(WHERE m.tiene_evidencia_revisada),
+ count(*) FILTER(WHERE m.habilitado_para_calculo)
  INTO n,pendientes,revisadas,habilitadas
- FROM public.matriz_cobertura_evidencias_demo('2026-11-01');
+ FROM public.matriz_cobertura_evidencias_demo('2026-11-01') m;
  IF n<>30 OR pendientes<>0 OR revisadas<>0 OR habilitadas<>0 THEN
   RAISE EXCEPTION 'QA_FAIL: 30 celdas, 0 expedientes, 0 aprobaciones esperadas';
  END IF;
