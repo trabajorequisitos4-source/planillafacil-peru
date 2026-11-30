@@ -421,6 +421,10 @@ async function PlanillasContent({ searchParams }: Props) {
           </div>
         </details>
 
+        <Link href="/ayuda" className="inline-block text-sm font-semibold text-blue-700 underline">
+          No entiendo estos términos. Ver explicaciones sencillas
+        </Link>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 shadow-sm">
