@@ -159,6 +159,18 @@ async function DashboardContent() {
           </div>
         )}
 
+        <section className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
+          <h2 className="text-xl font-bold text-blue-950">¿Es la primera vez que usas PlanillaFácil?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-blue-900">
+            Te acompañamos para revisar trabajadores, asistencias y cálculos
+            de práctica, sin mostrarte herramientas difíciles.
+          </p>
+          <a href="/demo/preparar-planilla"
+            className="mt-4 inline-block rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800">
+            Comenzar la guía paso a paso
+          </a>
+        </section>
+
         <section aria-labelledby="pasos" className="space-y-4">
           <div>
             <h2 id="pasos" className="text-xl font-bold">Tus tres pasos principales</h2>
