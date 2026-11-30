@@ -27,7 +27,7 @@
 
 ## Ejemplo reversible comprobado
 Carlos con sueldo S/1500, régimen GENERAL hipotético y jornada de 8 h, noviembre 2026:
-- EsSalud **costo empresarial referencial** S/135.
+- EsSalud **costo empresarial referencial** S/146.07 si se declara expresamente una base afecta de S/1623 (sueldo S/1500 + asignación familiar ilustrativa S/123). Sin base total confirmada, el motor NO da importe.
 - Asignación familiar **ejemplo** S/123.
 - Primera y segunda hora extra + una siguiente **de una jornada hipotética**: S/24.06.
 - Para ingreso anual de quinta **hipotético S/100000**, impuesto anual teórico S/6960 (NO retención mensual).
@@ -35,7 +35,7 @@ Carlos con sueldo S/1500, régimen GENERAL hipotético y jornada de 8 h, noviemb
 - Gratificación simplificada para 3 meses: S/811.50.
 - Vacaciones proporcionales meramente teóricas para 3 meses: 7.5 días.
 
-**Estos importes NO se suman ni se contabilizan automáticamente en la planilla**: sus bases, condiciones y periodos no están acreditados. Se realizaron pruebas en transacciones ROLLBACK; cero perfiles o liquidaciones de QA persistidos y dos planillas históricas preservadas.
+**Estos importes NO se suman ni se contabilizan automáticamente en la planilla**: sus bases, condiciones y periodos no están acreditados. El archivo `db/changes/039_essalud_base_explicita.sql` exige base total ingresada y nunca presupone que el sueldo básico sea suficiente cuando hay conceptos adicionales. Se realizaron pruebas en transacciones ROLLBACK; cero perfiles o liquidaciones de QA persistidos y dos planillas históricas preservadas.
 
 ## Quinta categoría mensual: avance adicional
 
