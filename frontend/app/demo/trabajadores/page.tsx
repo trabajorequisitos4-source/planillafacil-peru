@@ -159,6 +159,10 @@ async function TrabajadoresContent({
           </div>
         </header>
 
+        <Link href="/ayuda" className="inline-block text-sm font-semibold text-blue-700 underline">
+          ¿Qué es ONP o AFP? Consultar ayuda
+        </Link>
+
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
 
