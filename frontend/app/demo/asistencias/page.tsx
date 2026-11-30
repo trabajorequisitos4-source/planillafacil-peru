@@ -107,6 +107,9 @@ async function Contenido({ searchParams }: Props) {
            </Link>
           </div>
         </details>
+        <Link href="/ayuda" className="mt-3 inline-block text-sm font-semibold text-blue-700 underline">
+          Ayuda: ¿qué es una incidencia?
+        </Link>
         <p className="mt-2 text-slate-600">
           Registra observaciones de prueba por trabajador y fecha. No aplica
           descuentos, vacaciones ni pagos automáticamente.
