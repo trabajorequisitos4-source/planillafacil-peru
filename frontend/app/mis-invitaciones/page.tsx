@@ -4,7 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
 import { responderInvitacion } from "../demo/revision-incidencias/aceptacion-actions";
-import { aceptarDesdeBandeja } from "./actions";
+import { aceptarDesdeBandeja, rechazarDesdeBandeja } from "./actions";
 
 type Props = { searchParams: Promise<{ estado?: string }> };
 type InvitacionEmpresa = {
@@ -47,6 +47,11 @@ async function BandejaContent({ searchParams }: Props) {
             {total} invitación{total === 1 ? "" : "es"} pendiente{total === 1 ? "" : "s"}
           </p>
         </header>
+        {estado==="rechazada" && (
+          <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+            Invitación rechazada. No se ha creado ninguna membresía empresarial.
+          </p>
+        )}
         {(estado==="invalida"||estado==="error") && (
           <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
             No se pudo aceptar. Puede que la invitación haya vencido, fuera retirada o no esté destinada a este correo verificado.
@@ -72,12 +77,27 @@ async function BandejaContent({ searchParams }: Props) {
                 <h3 className="text-base font-bold">{i.empresa}</h3>
                 <p className="mt-2 text-sm text-slate-600">Rol ofrecido: <strong>{i.rol}</strong></p>
                 <p className="mt-1 text-xs text-slate-500">Vence: {new Date(i.vence_en).toLocaleDateString("es-PE")}</p>
-                <form action={aceptarDesdeBandeja} className="mt-4">
-                  <input type="hidden" name="id_invitacion" value={i.id_invitacion}/>
-                  <button type="submit" className="rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white hover:bg-[#3944bb]">
-                    Aceptar invitación
-                  </button>
-                </form>
+                <div className="mt-4 flex flex-wrap items-start gap-3">
+                  <form action={aceptarDesdeBandeja}>
+                    <input type="hidden" name="id_invitacion" value={i.id_invitacion}/>
+                    <button type="submit" className="rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white hover:bg-[#3944bb]">
+                      Aceptar invitación
+                    </button>
+                  </form>
+                  <details className="text-sm">
+                    <summary className="cursor-pointer rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700">
+                      Rechazar
+                    </summary>
+                    <form action={rechazarDesdeBandeja}
+                      className="mt-2 max-w-xs rounded-xl border border-red-200 bg-red-50 p-3">
+                      <p className="text-xs text-red-900">¿Confirmas que no deseas unirte a {i.empresa}?</p>
+                      <input type="hidden" name="id_invitacion" value={i.id_invitacion}/>
+                      <button type="submit" className="mt-2 rounded-lg bg-red-700 px-3 py-2 text-xs font-bold text-white">
+                        Confirmar rechazo
+                      </button>
+                    </form>
+                  </details>
+                </div>
                 <p className="mt-3 text-xs text-slate-500">La aceptación vincula tu cuenta a esta empresa. No autoriza pagos reales ni te da privilegios de propietario.</p>
               </article>
             ))}
