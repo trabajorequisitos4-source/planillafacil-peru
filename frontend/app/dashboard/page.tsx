@@ -53,14 +53,18 @@ async function DashboardContent() {
 
   // 2. Consultar asignación empresarial
   const {
-    data: asignacion,
+    data: asignaciones,
     error: asignacionError,
   } = await supabase
     .from("empresa_usuarios")
     .select("id_empresa, id_rol")
     .eq("id_usuario", user.id)
-    .limit(1)
-    .maybeSingle();
+    .order("id_empresa", { ascending: true });
+
+  // La demo sigue siendo personal. No existe una empresa activa global:
+  // mostrar la primera como referencia, con vínculo explícito a todas.
+  const totalEmpresas = (asignaciones ?? []).length;
+  const asignacion = (asignaciones ?? [])[0] ?? null;
 
   if (asignacionError) {
     throw new Error(
@@ -269,6 +273,11 @@ async function DashboardContent() {
               {invitacionesPendientes>0 && (
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{invitacionesPendientes}</span>
               )}
+            </Link>
+            <Link href="/cuenta/seguridad"
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white px-3 py-2.5 text-sm font-bold text-[#4a55db] hover:bg-indigo-50">
+              <span aria-hidden="true">🔒</span>
+              <span>Seguridad</span>
             </Link>
             <DashboardQuickActions pendientes={avisos.length} />
             <LogoutButton />
@@ -491,6 +500,17 @@ async function DashboardContent() {
                 <div><dt className="text-slate-500">Validación</dt>
                   <dd className="font-medium">{empresaVerificada ? "Verificada" : "Pendiente"}</dd></div>
               </dl>
+              {totalEmpresas>1 && (
+                <p className="mt-3 text-sm text-indigo-800">
+                  Esta cuenta pertenece a {totalEmpresas} empresas. Aquí se muestra una de referencia; no cambia los datos de la demostración.
+                  <Link href="/empresas" className="ml-1 font-bold underline">Ver todas y sus roles</Link>.
+                </p>
+              )}
+              {totalEmpresas===1 && (
+                <Link href="/empresas" className="mt-3 inline-block text-sm font-semibold text-indigo-700 underline">
+                  Consultar mi empresa y permisos →
+                </Link>
+              )}
               {!asignacion && <p className="mt-3 text-sm text-amber-900">
                 Todavía no tienes una empresa asignada. Puedes usar la demostración.
               </p>}

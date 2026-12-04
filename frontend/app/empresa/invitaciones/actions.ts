@@ -14,7 +14,27 @@ const ORIGEN = PREVIEW_HOST && /^[a-z0-9-]+[.]vercel[.]app$/.test(PREVIEW_HOST)
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ROLES = ["REVISOR", "CONTADOR", "RRHH"] as const;
 
-export type ResultadoInvitacion = { enlace?: string; correo?: string; vence?: string; error?: string };
+// HU003 · El dueño cambia el rol de un colaborador de su empresa.
+export async function cambiarRolMiembroEmpresa(form: FormData): Promise<void> {
+  const empresa = String(form.get("empresa") ?? "");
+  const miembro = String(form.get("miembro") ?? "");
+  const rol = String(form.get("rol") ?? "");
+  if (!UUID.test(empresa) || !UUID.test(miembro) || !(ROLES as readonly string[]).includes(rol)) {
+    redirect("/empresa/invitaciones?estado=rol_invalido");
+  }
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) redirect("/login");
+  const { data, error } = await supabase.rpc("cambiar_rol_miembro_empresa", {
+    p_id_empresa: empresa, p_id_usuario: miembro, p_rol: rol,
+  });
+  if (error || data !== true) redirect("/empresa/invitaciones?estado=error_rol");
+  revalidatePath("/empresa/invitaciones");
+  revalidatePath("/empresas");
+  redirect("/empresa/invitaciones?estado=rol_cambiado");
+}
+
+export type ResultadoInvitacion ={ enlace?: string; correo?: string; vence?: string; error?: string };
 
 function mensaje(errorCode?: string): string {
   if (errorCode === "23505") return "Ya existe una invitación pendiente o una membresía para ese correo.";

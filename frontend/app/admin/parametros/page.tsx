@@ -67,6 +67,7 @@ async function Contenido({ searchParams }: Props) {
     <main className="min-h-screen bg-slate-100 p-6 text-slate-900">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard" className="text-blue-700 underline">Volver al panel</Link>
+        <Link href="/admin/parametros-legales" className="ml-5 text-blue-700 underline">Parámetros legales (RMV, UIT)</Link>
         <h1 className="mt-6 text-3xl font-bold">Revisión de tasas laborales</h1>
         <p className="mt-2 text-slate-600">
           Antes de aprobar, comprueba el documento oficial, el porcentaje,
