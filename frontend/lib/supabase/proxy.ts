@@ -40,7 +40,27 @@ export async function updateSession(request: NextRequest) {
   );
 
   // No confiar en getSession() para validar identidad en el servidor.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+
+  // HU010: con doble factor activo y sesión AAL1, solo se permiten las
+  // páginas de acceso hasta escribir el código de la app autenticadora.
+  if (data?.claims && !esRutaDeAcceso(request.nextUrl.pathname)) {
+    const { data: nivel } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (nivel?.nextLevel === "aal2" && nivel.currentLevel !== "aal2") {
+      const destino = request.nextUrl.clone();
+      destino.pathname = "/login/verificar";
+      destino.search = "";
+      const redireccion = NextResponse.redirect(destino);
+      response.cookies.getAll().forEach((cookie) => redireccion.cookies.set(cookie));
+      return redireccion;
+    }
+  }
 
   return response;
+}
+
+const RUTAS_DE_ACCESO = ["/login", "/registro", "/recuperar", "/auth", "/ayuda"];
+
+function esRutaDeAcceso(ruta: string) {
+  return ruta === "/" || RUTAS_DE_ACCESO.some((r) => ruta === r || ruta.startsWith(`${r}/`));
 }

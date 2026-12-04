@@ -66,7 +66,12 @@ export default function LoginPage() {
         return;
       }
       setPassword("");
-      router.replace(continuar);
+      // HU010: si la cuenta tiene doble factor, falta el código de la app.
+      const { data: nivel } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      const destino = nivel?.nextLevel === "aal2" && nivel.currentLevel !== "aal2"
+        ? `/login/verificar?continuar=${encodeURIComponent(continuar)}`
+        : continuar;
+      router.replace(destino);
       router.refresh();
     } catch {
       setError("No se pudo conectar. Revisa tu internet e inténtalo nuevamente.");
@@ -138,6 +143,9 @@ export default function LoginPage() {
                     </div>
                   </div>
                   <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#4a55db] px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(74,85,219,.16)] hover:bg-[#3945c5] disabled:opacity-60">{loading?"Ingresando...":"Iniciar sesión →"}</button>
+                  <p className="text-center text-sm">
+                    <Link href="/recuperar" className="font-semibold text-[#4a55db] hover:underline">¿Olvidaste tu contraseña?</Link>
+                  </p>
                   <p className="text-center text-xs leading-5 text-[#9296a5]">
                     Por ahora solo se aceptan cuentas registradas y con correo verificado. El registro nuevo está pausado mientras se configura el correo.
                   </p>

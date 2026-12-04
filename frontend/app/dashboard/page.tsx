@@ -274,6 +274,11 @@ async function DashboardContent() {
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{invitacionesPendientes}</span>
               )}
             </Link>
+            <Link href="/cuenta/seguridad"
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white px-3 py-2.5 text-sm font-bold text-[#4a55db] hover:bg-indigo-50">
+              <span aria-hidden="true">🔒</span>
+              <span>Seguridad</span>
+            </Link>
             <DashboardQuickActions pendientes={avisos.length} />
             <LogoutButton />
           </div>

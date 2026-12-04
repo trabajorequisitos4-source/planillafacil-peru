@@ -4,7 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
 import InvitarForm from "./invitar-form";
-import { revocarInvitacionEmpresa, retirarMiembroEmpresa } from "./actions";
+import { cambiarRolMiembroEmpresa, revocarInvitacionEmpresa, retirarMiembroEmpresa } from "./actions";
 
 type Props = { searchParams: Promise<{ estado?: string }> };
 type Empresa = { id_empresa: string; razon_social: string; estado_verificacion: string };
@@ -64,6 +64,8 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
         {estado==="error" && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-900">No se pudo revocar la invitación.</p>}
         {estado==="miembro_retirado" && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-emerald-900">Colaborador retirado correctamente. Su cuenta personal permanece intacta.</p>}
         {(estado==="error_miembro" || estado==="miembro_invalido") && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-900">No se pudo retirar el colaborador. Revisa tus permisos.</p>}
+        {estado==="rol_cambiado" && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-emerald-900">Rol actualizado. El cambio quedó registrado en la auditoría.</p>}
+        {(estado==="error_rol" || estado==="rol_invalido") && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-900">No se pudo cambiar el rol. Solo el dueño puede hacerlo y no aplica a propietarios.</p>}
         {empresas.length===0 ? (
           <section className="rounded-2xl border bg-white p-6">
             <p className="font-semibold">No tienes una empresa donde seas propietario.</p>
@@ -93,7 +95,7 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
             </section>
             <section className="space-y-4 rounded-2xl border bg-white p-5">
               <h2 className="text-lg font-bold">Colaboradores con acceso</h2>
-              <p className="text-sm text-slate-600">Aquí puedes retirar el acceso de un colaborador. No se borra su cuenta ni el historial de las planillas.</p>
+              <p className="text-sm text-slate-600">Aquí puedes cambiar el rol de un colaborador o retirar su acceso. No se borra su cuenta ni el historial de las planillas.</p>
               {listas.map(grupo => (
                 <div key={grupo.empresa.id_empresa} className="space-y-2">
                   <h3 className="text-sm font-extrabold text-[#4a55db]">{grupo.empresa.razon_social}</h3>
@@ -104,6 +106,19 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
                         <p className="text-xs text-slate-500">{m.rol}</p>
                       </div>
                       {!m.es_propietario && m.rol!=="ADMIN" && (
+                        <div className="flex flex-wrap items-start gap-2">
+                        <form action={cambiarRolMiembroEmpresa} className="flex items-center gap-2">
+                          <input type="hidden" name="empresa" value={grupo.empresa.id_empresa}/>
+                          <input type="hidden" name="miembro" value={m.id_usuario}/>
+                          <label className="sr-only" htmlFor={`rol-${grupo.empresa.id_empresa}-${m.id_usuario}`}>Rol de {m.correo}</label>
+                          <select id={`rol-${grupo.empresa.id_empresa}-${m.id_usuario}`} name="rol" defaultValue={m.rol}
+                            className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold">
+                            <option value="REVISOR">Revisor</option>
+                            <option value="CONTADOR">Contador</option>
+                            <option value="RRHH">RRHH</option>
+                          </select>
+                          <button type="submit" className="rounded-lg border border-indigo-200 px-3 py-2 text-xs font-bold text-[#4a55db] hover:bg-indigo-50">Cambiar rol</button>
+                        </form>
                         <details className="min-w-[172px] text-sm">
                           <summary className="cursor-pointer rounded-lg border border-red-200 px-3 py-2 font-semibold text-red-700">Retirar acceso</summary>
                           <div className="mt-2 space-y-2 rounded-lg border border-red-100 bg-red-50 p-3">
@@ -115,6 +130,7 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
                             </form>
                           </div>
                         </details>
+                        </div>
                       )}
                     </div>
                   ))}
