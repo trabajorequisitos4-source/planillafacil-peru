@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 // Navegación consistente sin filtrar datos ni permisos: cada página comprueba Auth y RLS.
 const items = [
   { href: "/dashboard", label: "Panel" },
+  { href: "/empresas", label: "Empresas" },
   { href: "/demo/trabajadores", label: "Personal" },
   { href: "/demo/asistencias", label: "Asistencias" },
   { href: "/demo/preparar-planilla", label: "Preparar planilla" },
@@ -15,7 +16,7 @@ const items = [
 
 export default function AppNavigation() {
   const pathname = usePathname();
-  if (!pathname || !(pathname.startsWith("/dashboard") || pathname.startsWith("/demo/") || pathname.startsWith("/admin/") || pathname === "/ayuda" || pathname === "/mis-invitaciones" || pathname.startsWith("/empresa/") || pathname === "/empresas")) {
+  if (!pathname || !(pathname.startsWith("/dashboard") || pathname.startsWith("/demo/") || pathname.startsWith("/admin/") || pathname === "/ayuda" || pathname === "/mis-invitaciones" || pathname.startsWith("/empresa/") || pathname === "/empresas" || pathname.startsWith("/empresas/"))) {
     return null;
   }
   return (

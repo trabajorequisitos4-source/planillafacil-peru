@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AppNavigation from "../components/app-navigation";
@@ -24,7 +25,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><AppNavigation />{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* La navegación lee la ruta actual; en rutas dinámicas debe ir dentro de Suspense. */}
+        <Suspense fallback={null}><AppNavigation /></Suspense>
+        {children}
+      </body>
     </html>
   );
 }
