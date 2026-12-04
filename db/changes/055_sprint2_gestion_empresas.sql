@@ -95,9 +95,17 @@ BEGIN
     RAISE EXCEPTION 'El RUC ya está registrado' USING ERRCODE = '23505';
   END IF;
   SELECT id_rol INTO v_dueno FROM public.roles WHERE nombre = 'DUENO' AND estado = 'ACTIVO';
-  INSERT INTO public.empresas (ruc, razon_social, regimen_empresa, fecha_remype, ultimo_digito_ruc)
-  VALUES (p_ruc, upper(v_razon), p_regimen, p_fecha_remype, substr(p_ruc, 11, 1)::smallint)
+  INSERT INTO public.empresas (ruc, razon_social, regimen_empresa, fecha_remype)
+  VALUES (p_ruc, upper(v_razon), p_regimen, p_fecha_remype)
   RETURNING id_empresa INTO v_id;
+  -- En Supabase, ultimo_digito_ruc es una columna generada (se calcula sola a partir del RUC).
+  -- Solo se completa a mano donde todavía es una columna normal.
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+             WHERE table_schema = 'public' AND table_name = 'empresas'
+               AND column_name = 'ultimo_digito_ruc' AND is_generated = 'NEVER') THEN
+    EXECUTE 'UPDATE public.empresas SET ultimo_digito_ruc = $1 WHERE id_empresa = $2'
+      USING substr(p_ruc, 11, 1)::smallint, v_id;
+  END IF;
   INSERT INTO public.empresa_usuarios (id_empresa, id_usuario, id_rol) VALUES (v_id, v_actor, v_dueno);
   INSERT INTO app_private.auditoria_empresas (id_empresa, ruc, accion, ejecutado_por, despues)
   SELECT v_id, p_ruc, 'REGISTRAR', v_actor, to_jsonb(e) - 'id_empresa' FROM public.empresas e WHERE e.id_empresa = v_id;
