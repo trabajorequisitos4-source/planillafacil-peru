@@ -4,6 +4,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
+import { claveDemo, limpiarTexto, fechaIngresoValida, sueldoDemoValido } from "../../../lib/mype/registro-demo";
 
 const RUTA = "/demo/trabajadores";
 
@@ -21,9 +22,9 @@ export async function registrarTrabajador(formData: FormData) {
   }
 
   // Validar los datos recibidos.
-  const nombres = String(formData.get("nombres") ?? "").trim();
-  const apellidos = String(formData.get("apellidos") ?? "").trim();
-  const cargo = String(formData.get("cargo") ?? "").trim();
+  const nombres = limpiarTexto(String(formData.get("nombres") ?? ""));
+  const apellidos = limpiarTexto(String(formData.get("apellidos") ?? ""));
+  const cargo = limpiarTexto(String(formData.get("cargo") ?? ""));
   const sueldoTexto = String(formData.get("sueldo") ?? "").trim();
   const fechaIngreso = String(formData.get("fecha_ingreso") ?? "").trim();
 
@@ -33,21 +34,8 @@ export async function registrarTrabajador(formData: FormData) {
     (valor) => valor.length >= 2 && valor.length <= 100
   );
 
-  const sueldoValido =
-    /^\d+(\.\d{1,2})?$/.test(sueldoTexto) &&
-    Number.isFinite(sueldo) &&
-    sueldo >= 0 &&
-    sueldo <= 1000000;
-
-  const fechaValida =
-    /^\d{4}-\d{2}-\d{2}$/.test(fechaIngreso) &&
-    !Number.isNaN(Date.parse(fechaIngreso)) &&
-    new Date(fechaIngreso).toISOString().slice(0, 10) ===
-      fechaIngreso;
-
-  if (!textoValido || !sueldoValido || !fechaValida) {
-    redirect(`${RUTA}?estado=datos_invalidos`);
-  }
+  if (!textoValido || !sueldoDemoValido(sueldoTexto)) redirect(`${RUTA}?estado=datos_invalidos#registro`);
+  if (!fechaIngresoValida(fechaIngreso)) redirect(`${RUTA}?estado=fecha_invalida#registro`);
 
   // Comprobar que el usuario tiene una prueba.
   const { data: demo, error: demoError } = await supabase
@@ -57,7 +45,7 @@ export async function registrarTrabajador(formData: FormData) {
     .maybeSingle();
 
   if (demoError || !demo) {
-    redirect(`${RUTA}?estado=sin_demo`);
+    redirect(`${RUTA}?estado=sin_demo#registro`);
   }
 
   // Verificar vigencia en Supabase.
@@ -65,9 +53,16 @@ export async function registrarTrabajador(formData: FormData) {
     await supabase.rpc("puede_usar_demo");
 
   if (permisoError || permitido !== true) {
-    redirect(`${RUTA}?estado=demo_vencida`);
+    redirect(`${RUTA}?estado=demo_vencida#registro`);
   }
 
+  // Detecta fichas repetidas ya existentes; la garantía concurrente requiere la protección SQL.
+  const ficha={nombres,apellidos,cargo,sueldo,fecha_ingreso:fechaIngreso};
+  const {data:similares,error:consultaError}=await supabase.from("demo_trabajadores")
+    .select("nombres,apellidos,cargo,sueldo,fecha_ingreso").eq("id_demo",demo.id_demo)
+    .eq("fecha_ingreso",fechaIngreso).eq("sueldo",sueldo).limit(1000);
+  if(consultaError||(similares?.length??0)>=1000) redirect(`${RUTA}?estado=error_guardar#registro`);
+  if(similares?.some(t=>claveDemo(t)===claveDemo(ficha))) redirect(`${RUTA}?estado=duplicado#registro`);
   // RLS verifica nuevamente usuario y vigencia.
   const { error: insertError } = await supabase
     .from("demo_trabajadores")
@@ -81,10 +76,12 @@ export async function registrarTrabajador(formData: FormData) {
     });
 
   if (insertError) {
+    if(insertError.code==="23505") redirect(`${RUTA}?estado=duplicado#registro`);
+    if(insertError.code==="23514") redirect(`${RUTA}?estado=datos_invalidos#registro`);
     console.error("Error al registrar trabajador demo:", insertError.code);
-    redirect(`${RUTA}?estado=error_guardar`);
+    redirect(`${RUTA}?estado=error_guardar#registro`);
   }
 
   revalidatePath(RUTA);
-  redirect(`${RUTA}?estado=guardado`);
+  redirect(`${RUTA}?estado=guardado#registro`);
 }

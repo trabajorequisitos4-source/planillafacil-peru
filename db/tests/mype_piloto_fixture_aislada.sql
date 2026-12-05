@@ -1,0 +1,20 @@
+-- Fixture exclusiva de CI en base desechable, no ejecutar en Supabase real.
+create role authenticated nologin;
+create role anon nologin;
+create schema auth;
+create table auth.users(id uuid primary key);
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+grant usage on schema auth to authenticated;
+grant execute on function auth.uid() to authenticated;
+create table public.empresas(id_empresa uuid primary key);
+create table public.trabajadores(id_trabajador uuid primary key,id_empresa uuid not null references public.empresas);
+create table public.membresias_fixture(id_empresa uuid,id_usuario uuid,rol text);
+create function public.mi_rol_en_empresa(p_id_empresa uuid) returns text language sql stable security definer set search_path='' as $$ select rol from public.membresias_fixture where id_empresa=p_id_empresa and id_usuario=auth.uid() $$;
+create function public.sesion_cumple_mfa() returns boolean language sql stable as $$ select current_setting('fixture.mfa',true)='true' $$;
+create table public.parametros_laborales(codigo text primary key,nombre text not null,unidad text not null check(unidad in ('PORCENTAJE','SOLES','DIAS')));
+create table public.parametros_laborales_versiones(codigo text not null references public.parametros_laborales,alcance text not null,valor numeric not null check(valor>=0),vigencia_desde date not null,vigencia_hasta date,estado text not null check(estado in('PENDIENTE','APROBADO','RETIRADO')),fuente_url text,fuente_documento text,unique(codigo,alcance,vigencia_desde),check(vigencia_hasta>vigencia_desde));
+insert into public.parametros_laborales(codigo,nombre,unidad) select x,x,case when x='AFP_TOPE_SEGURO' then 'SOLES' else 'PORCENTAJE' end from unnest(array['AFP_APORTE','AFP_PRIMA','AFP_TOPE_SEGURO','AFP_COMISION_FLUJO','AFP_COMISION_SALDO','ONP_TASA']) x;
+insert into auth.users values ('00000000-0000-4000-8000-000000000001'),('00000000-0000-4000-8000-000000000002');
+insert into public.empresas values ('00000000-0000-4000-8000-000000000011'),('00000000-0000-4000-8000-000000000012');
+insert into public.trabajadores values ('00000000-0000-4000-8000-000000000021','00000000-0000-4000-8000-000000000011'),('00000000-0000-4000-8000-000000000022','00000000-0000-4000-8000-000000000012');
+insert into public.membresias_fixture values ('00000000-0000-4000-8000-000000000011','00000000-0000-4000-8000-000000000001','DUENO'),('00000000-0000-4000-8000-000000000012','00000000-0000-4000-8000-000000000002','CONTADOR');

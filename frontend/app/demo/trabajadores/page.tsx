@@ -7,6 +7,8 @@ import Link from "next/link";
 import { createClient } from "../../../lib/supabase/server";
 import { registrarTrabajador } from "./actions";
 import PensionForm from "./pension-form";
+import GuardarBoton from "./guardar-boton";
+import { FECHA_MIN_DEMO, hoyLima, fechaIngresoValida, claveDemo } from "../../../lib/mype/registro-demo";
 
 type Props = {
   searchParams: Promise<{ estado?: string }>;
@@ -93,6 +95,10 @@ async function TrabajadoresContent({
   }
 
   const lista = trabajadores ?? [];
+  const hoy=hoyLima();
+  const conteos=new Map<string,number>();
+  for(const t of lista){const k=claveDemo(t);conteos.set(k,(conteos.get(k)??0)+1);}
+  const hayIncidencias=lista.some(t=>!fechaIngresoValida(t.fecha_ingreso,hoy)||(conteos.get(claveDemo(t))??0)>1);
 
   // 5. Mensajes
   const mensajes: Record<string, string> = {
@@ -100,7 +106,9 @@ async function TrabajadoresContent({
       "Trabajador ficticio registrado correctamente.",
 
     datos_invalidos:
-      "Revisa los datos del formulario.",
+      "Revisa los datos: nombres, cargo y sueldo mayor que cero.",
+    fecha_invalida: "Fecha de ingreso inválida. Elige una fecha desde 01/01/1950 hasta hoy.",
+    duplicado: "Este trabajador ya está registrado con los mismos datos. No se creó otro registro.",
 
     sin_demo:
       "Primero debes activar tu prueba gratuita.",
@@ -206,7 +214,7 @@ async function TrabajadoresContent({
         </div>
 
         {/* MENSAJES */}
-        {estado && mensajes[estado] && (
+        {estado && mensajes[estado] && !pruebaActiva && (
           <div
             role="status"
             className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900"
@@ -249,7 +257,7 @@ async function TrabajadoresContent({
 
         {/* REGISTRAR TRABAJADOR */}
         {pruebaActiva && (
-          <section className="rounded-2xl bg-white p-6 shadow-sm">
+          <section id="registro" className="scroll-mt-4 rounded-2xl bg-white p-6 shadow-sm">
             <h2 className="text-xl font-bold">
               Registrar trabajador ficticio
             </h2>
@@ -260,6 +268,7 @@ async function TrabajadoresContent({
               después del registro.
             </p>
 
+            {estado && mensajes[estado] && <div role={["guardado","pension_guardada"].includes(estado)?"status":"alert"} className={`mt-4 rounded-xl border p-4 ${["guardado","pension_guardada"].includes(estado)?"border-green-200 bg-green-50 text-green-800":"border-amber-200 bg-amber-50 text-amber-900"}`}>{mensajes[estado]}</div>}
             <form
               action={registrarTrabajador}
               className="mt-6 grid gap-5 md:grid-cols-2"
@@ -310,7 +319,7 @@ async function TrabajadoresContent({
                   name="sueldo"
                   type="number"
                   required
-                  min="0"
+                  min="0.01"
                   max="1000000"
                   step="0.01"
                   placeholder="1500.00"
@@ -324,18 +333,15 @@ async function TrabajadoresContent({
                 <input
                   name="fecha_ingreso"
                   type="date"
+                  min={FECHA_MIN_DEMO}
+                  max={hoy}
                   required
                   className="mt-2 w-full rounded-xl border border-slate-300 p-3"
                 />
               </label>
 
               <div className="flex items-end">
-                <button
-                  type="submit"
-                  className="w-full rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-                >
-                  Guardar trabajador
-                </button>
+                <GuardarBoton/>
               </div>
             </form>
 
@@ -359,6 +365,7 @@ async function TrabajadoresContent({
             </p>
           </div>
 
+          {hayIncidencias&&<p role="status" className="mx-4 my-3 rounded-xl bg-amber-50 p-3 text-amber-900">Hay fichas antiguas con fechas inválidas o datos repetidos. Se conservan para revisión; no se borran automáticamente.</p>}
           {lista.length === 0 ? (
             <p className="p-8 text-center text-slate-500">
               Todavía no tienes trabajadores registrados.
@@ -388,6 +395,7 @@ async function TrabajadoresContent({
                       <td className="p-4 font-medium">
                         {trabajador.nombres}{" "}
                         {trabajador.apellidos}
+                        {(conteos.get(claveDemo(trabajador))??0)>1&&<span className="mt-1 block text-xs font-semibold text-amber-800">Posible duplicado</span>}
                       </td>
 
                       <td className="p-4">
@@ -405,6 +413,7 @@ async function TrabajadoresContent({
                           .split("-")
                           .reverse()
                           .join("/")}
+                        {!fechaIngresoValida(trabajador.fecha_ingreso,hoy)&&<span className="mt-1 block text-xs font-semibold text-red-700">Fecha inválida</span>}
                       </td>
 
                       <td className="p-4">
