@@ -18,15 +18,18 @@ export default function NominaIntegrada({empresa,periodo,trabajadores}:{empresa:
  <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="font-semibold mb-2">Asistencia y remuneraciones afectas</legend>
  <label>Jornada ordinaria diaria (minutos)<input className="block w-full border p-2 rounded" name="jornada" type="number" min={240} max={480} defaultValue="480" required/></label>
  <label>Feriados completos sin descanso sustitutorio<input className="block w-full border p-2 rounded" name="feriados" type="number" min="0" max="31" defaultValue="0" required/></label>
- <label>Asignación familiar acreditada (S/)<input className="block w-full border p-2 rounded" name="asignacion" type="number" min="0" step="0.01" defaultValue="0" required/></label>
+ <label><input type="checkbox" name="asignacion"/> Asignación familiar legal acreditada (régimen general; cálculo automático)</label>
  <label>Otros haberes afectos a pensión, salud y quinta (S/)<input className="block w-full border p-2 rounded" name="otrosHaberes" type="number" min="0" step="0.01" defaultValue="0" required/></label>
  <label className="sm:col-span-2">Incidencias por día: fecha, minutos extra, minutos tarde<textarea className="block w-full border p-2 rounded" name="incidencias" maxLength={2000} rows={3} placeholder={periodo+"-03,180,15"}/><span className="text-xs">Una fila por día, solo incidencias de jornada ordinaria. No incluir feriados ni ausencias completas.</span></label>
  </fieldset>
  <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="font-semibold mb-2">Salud e impuesto</legend>
  <label>Cobertura acreditada<select name="salud" value={salud} onChange={e=>S(e.target.value)} className="block w-full border p-2 rounded"><option value="ESSALUD">EsSalud regular</option><option value="SIS">SIS microempresa</option></select></label>
  {salud==="SIS"&&<label>Aporte SIS verificado (S/)<input name="sis" className="block w-full border p-2 rounded" type="number" min="0.01" step="0.01" required/></label>}
- <label>Proyección anual gravada revisada (S/)<input name="proyeccion" type="number" min="0" step="0.01" required className="block w-full border p-2 rounded"/><span className="text-xs">En diciembre, ingresos gravados reales de todo el año; no duplicar gratificaciones.</span></label>
- <label className="sm:col-span-2">Retenciones previas por mes, en soles, separadas por comas<input name="retenciones" className="block w-full border p-2 rounded" defaultValue={retenciones} maxLength={2000}/><span className="text-xs">Debe consignar cada uno de los {Math.max(0,mes-1)} meses anteriores, incluso cuando la retención sea cero.</span></label>
+ <label>Ingresos gravados de meses anteriores del año (S/)<input name="ingresosPrevios" type="number" min="0" step="0.01" required className="block w-full border p-2 rounded" defaultValue={mes===1?"0":""}/></label>
+ <label>Gratificaciones ordinarias del mes actual y siguientes, pagadas o previstas por separado (S/)<input name="gratificacionesRestantes" type="number" min="0" step="0.01" required className="block w-full border p-2 rounded"/><span className="text-xs">En diciembre solo las efectivamente abonadas en el mes, no las de meses anteriores.</span></label>
+ <label>Extras gravados ya abonados este mes, no incluidos en el bruto (S/)<input name="extrasYaPagadosMes" type="number" min="0" step="0.01" required className="block w-full border p-2 rounded"/></label>
+ <label>Retención de quinta ya efectuada este mismo mes (S/)<input name="retenidoEsteMes" type="number" min="0" step="0.01" required className="block w-full border p-2 rounded"/></label>
+ <label className="sm:col-span-2">Retenciones previas por mes, en soles, separadas por comas<input name="retenciones" className="block w-full border p-2 rounded" placeholder={retenciones} required={mes>1} maxLength={2000}/><span className="text-xs">Debe consignar cada uno de los {Math.max(0,mes-1)} meses anteriores, incluso cuando la retención sea cero.</span></label>
  <label>Otros descuentos acreditados (S/)<input name="descuentos" type="number" min="0" step="0.01" defaultValue="0" required className="block w-full border p-2 rounded"/></label>
  </fieldset>
  <fieldset className="grid gap-2"><legend className="font-semibold mb-2">Validación del borrador</legend>
