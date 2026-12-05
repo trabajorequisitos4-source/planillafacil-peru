@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Simulador from "./simulador";
+import Lote from "./lote";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "../../../../lib/supabase/server";
 import { UUID, soles } from "../../../../lib/mensajes-sprint2";
@@ -37,6 +38,6 @@ export default async function Page({params,searchParams}:{params:Promise<{id:str
  const completo=t.fecha_ingreso<=limites.inicio && (!t.fecha_cese || t.fecha_cese>=limites.fin);
  return <tr key={t.id_trabajador} className="border-t"><td className="p-3">{t.apellidos}, {t.nombres}</td><td>{h ? soles(h.sueldo_basico):"—"}</td><td>{h?.regimen_trabajador ?? "—"}</td><td>{!completo?"Ingreso o cese durante el mes":!h?"Revisar historial y vigencias":"Historial completo; falta validar reglas y parámetros"}</td></tr>;
  })}</tbody></table>{lista.length===0 && <p>No hay trabajadores para este periodo.</p>}</div>}
- {["MICRO","PEQUENA"].includes(empresa.regimen_empresa) && <Simulador/>}
+ {["MICRO","PEQUENA"].includes(empresa.regimen_empresa) && <><Simulador/><Lote/></>}
  </main>;
 }
