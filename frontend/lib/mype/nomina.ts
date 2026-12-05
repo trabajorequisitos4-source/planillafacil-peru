@@ -1,5 +1,5 @@
 import {calcularPension} from "./pension.ts";
-import {quinta,type QuintaEntrada} from "./quinta.ts";
+import {quinta,proyectarQuinta,type QuintaEntrada,type QuintaProyeccion} from "./quinta.ts";
 type Pension=Parameters<typeof calcularPension>[0] extends infer T?T extends {bruto:number}?Omit<T,"bruto">:never:never;
 export type NominaEntrada={
  regimen:"MICRO_REMYPE"|"PEQUENA_REMYPE"|"GENERAL_728";remypeValidado:boolean;derechosRevisados:boolean;
@@ -8,7 +8,7 @@ export type NominaEntrada={
  // Sólo feriados completos sin descanso sustitutorio; remuneración del feriado incluida en sueldo.
  feriadosSinDescanso:number;extra1Bp:number;extra2Bp:number;asignacionFamiliar:number;otrasRemuneraciones:number;
  pension:Pension;salud:"ESSALUD"|"SIS";essaludBp:number;sisAporte:number;
- tributacion:QuintaEntrada;otrosDescuentos:number;
+ tributacion:QuintaEntrada|QuintaProyeccion;otrosDescuentos:number;
 };
 export function nomina(e:NominaEntrada){
  const valido=(n:number,max=1e9)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
@@ -33,8 +33,8 @@ export function nomina(e:NominaEntrada){
  // Alcance: exclusivamente conceptos remunerativos afectos, sin subsidios ni EPS.
  const pension=calcularPension({...e.pension,bruto} as Parameters<typeof calcularPension>[0]);
  const salud=e.salud==="ESSALUD"?Math.round(Math.max(bruto,e.rmv)*e.essaludBp/10000):e.sisAporte;
- if(e.tributacion.proyeccionOrdinaria+e.tributacion.extraordinarioMes<bruto)throw Error("Proyección anual inferior a remuneración");
- const q=quinta(e.tributacion);
+ if("proyeccionOrdinaria" in e.tributacion&&e.tributacion.proyeccionOrdinaria+e.tributacion.extraordinarioMes<bruto)throw Error("Proyección anual inferior a remuneración");
+ const q="ingresosPrevios" in e.tributacion?proyectarQuinta(e.tributacion,base,bruto):quinta(e.tributacion);
  const descuentos=pension.total+q.retencion+e.otrosDescuentos;
  if(descuentos>bruto)throw Error("Descuentos exceden ingresos");
  return {sueldo:e.sueldo,asignacion:e.asignacionFamiliar,horasExtra,feriados,descuentoTardanza,bruto,pension,quinta:q.retencion,excesoQuinta:q.exceso,otros:e.otrosDescuentos,descuentos,neto:bruto-descuentos,salud,costo:bruto+salud};
