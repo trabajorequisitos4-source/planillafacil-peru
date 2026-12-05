@@ -6,7 +6,7 @@ import { createClient } from "../../../../lib/supabase/server";
 import { UUID, soles } from "../../../../lib/mensajes-sprint2";
 import { limitesMes, seleccionarVigencia, type Vigencia } from "../../../../lib/mype/periodo";
 
-type Historial = Vigencia & { sueldo_basico: number; regimen_trabajador: string; sistema_pension: string };
+type Historial = Vigencia & { sueldo_basico: number; regimen_trabajador: string; sistema_pension: string; codigo_afp: string | null; tipo_comision: string | null };
 type Trabajador = { id_trabajador: string; nombres: string; apellidos: string; fecha_ingreso: string; fecha_cese: string | null; historial_laboral: Historial[] };
 export const dynamic = "force-dynamic";
 export default async function Page({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{periodo?:string}>}) {
@@ -24,19 +24,32 @@ export default async function Page({params,searchParams}:{params:Promise<{id:str
  let lista: Trabajador[] = [];
  let fallo = false;
  if (limites && ["MICRO","PEQUENA"].includes(empresa.regimen_empresa)) {
-   const {data,error} = await supabase.from("trabajadores").select("id_trabajador,nombres,apellidos,fecha_ingreso,fecha_cese,historial_laboral(vigente_desde,vigente_hasta,sueldo_basico,regimen_trabajador,sistema_pension)").eq("id_empresa",id).lte("fecha_ingreso",limites.fin).or("fecha_cese.is.null,fecha_cese.gte."+limites.inicio).order("id_trabajador").limit(101);
+   const {data,error} = await supabase.from("trabajadores").select("id_trabajador,nombres,apellidos,fecha_ingreso,fecha_cese,historial_laboral(vigente_desde,vigente_hasta,sueldo_basico,regimen_trabajador,sistema_pension,codigo_afp,tipo_comision)").eq("id_empresa",id).lte("fecha_ingreso",limites.fin).or("fecha_cese.is.null,fecha_cese.gte."+limites.inicio).order("id_trabajador").limit(101);
    fallo = Boolean(error) || (data?.length ?? 0)>100;
    if (!fallo) lista = (data ?? []) as Trabajador[];
+ }
+ const pension = new Map<string,string>();
+ if(limites && !fallo){
+   for(const t of lista){
+     const h=seleccionarVigencia(t.historial_laboral,limites.inicio,limites.fin);
+     if(!h || t.fecha_ingreso>limites.inicio || (t.fecha_cese && t.fecha_cese<=limites.fin)) continue;
+     if(!["MICRO_REMYPE","PEQUENA_REMYPE","GENERAL_728"].includes(h.regimen_trabajador)) continue;
+     if(!["ONP","AFP"].includes(h.sistema_pension)||!Number.isFinite(Number(h.sueldo_basico))||Number(h.sueldo_basico)<=0) continue;
+     const {data,error}=await supabase.rpc("calcular_pension_periodo",{p_remuneracion:h.sueldo_basico,p_periodo:limites.inicio,p_sistema:h.sistema_pension,p_afp:h.codigo_afp,p_tipo_comision:h.tipo_comision});
+     const fila=Array.isArray(data)?data[0]:null;
+     const descuento=Number(fila?.descuento_total);
+     pension.set(t.id_trabajador,!error&&fila&&fila.descuento_total!=null&&Number.isFinite(descuento)&&descuento>=0&&descuento<=Number(h.sueldo_basico)?soles(descuento):"Bloqueado: revisar parámetros o configuración");
+   }
  }
  return <main className="space-y-5">
  <Link className="underline" href={`/empresas/${id}/trabajadores`}>Volver a trabajadores</Link>
  <h1 className="text-2xl font-bold">Preparar planilla · {empresa.razon_social}</h1>
  <p className="rounded-xl bg-amber-50 p-4 text-amber-900">Piloto MYPE: diagnóstico de datos, no genera pagos ni emite boletas.</p>
  <form className="flex flex-wrap gap-3 items-end"><label>Mes <input className="border rounded p-2" type="month" name="periodo" defaultValue={mes} required /></label><button className="rounded bg-slate-900 text-white p-2">Revisar personal</button></form>
- {!limites ? <p>Periodo inválido.</p> : !["MICRO","PEQUENA"].includes(empresa.regimen_empresa) ? <p>Empresa fuera del alcance del piloto MYPE.</p> : fallo ? <p>No se pudo revisar la lista completa. El piloto admite hasta 100 trabajadores por consulta.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th>Trabajador</th><th>Sueldo registrado</th><th>Régimen declarado</th><th>Diagnóstico</th></tr></thead><tbody>{lista.map(t=>{
+ {!limites ? <p>Periodo inválido.</p> : !["MICRO","PEQUENA"].includes(empresa.regimen_empresa) ? <p>Empresa fuera del alcance del piloto MYPE.</p> : fallo ? <p>No se pudo revisar la lista completa. El piloto admite hasta 100 trabajadores por consulta.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th>Trabajador</th><th>Sueldo registrado</th><th>Régimen declarado</th><th>Pensión estimada (solo sueldo básico)</th><th>Diagnóstico</th></tr></thead><tbody>{lista.map(t=>{
  const h=seleccionarVigencia(t.historial_laboral,limites.inicio,limites.fin);
  const completo=t.fecha_ingreso<=limites.inicio && (!t.fecha_cese || t.fecha_cese>=limites.fin);
- return <tr key={t.id_trabajador} className="border-t"><td className="p-3">{t.apellidos}, {t.nombres}</td><td>{h ? soles(h.sueldo_basico):"—"}</td><td>{h?.regimen_trabajador ?? "—"}</td><td>{!completo?"Ingreso o cese durante el mes":!h?"Revisar historial y vigencias":"Historial completo; falta validar reglas y parámetros"}</td></tr>;
+ return <tr key={t.id_trabajador} className="border-t"><td className="p-3">{t.apellidos}, {t.nombres}</td><td>{h ? soles(h.sueldo_basico):"—"}</td><td>{h?.regimen_trabajador ?? "—"}</td><td>{pension.get(t.id_trabajador) ?? "No calculado"}</td><td>{!completo?"Ingreso o cese durante el mes":!h?"Revisar historial y vigencias":"Historial completo; falta validar reglas y parámetros"}</td></tr>;
  })}</tbody></table>{lista.length===0 && <p>No hay trabajadores para este periodo.</p>}</div>}
  {["MICRO","PEQUENA"].includes(empresa.regimen_empresa) && <><Simulador/><Lote/></>}
  </main>;
