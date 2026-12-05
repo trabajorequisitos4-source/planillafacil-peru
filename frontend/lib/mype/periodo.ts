@@ -8,8 +8,8 @@ export function limitesMes(periodo: string) {
   return { inicio: periodo+"-01", fin: periodo+"-"+days };
 }
 export function seleccionarVigencia<T extends Vigencia>(historial: T[], inicio: string, fin: string) {
-  const coinciden = historial.filter(h => h.vigente_desde <= fin && (!h.vigente_hasta || h.vigente_hasta >= inicio));
+  const coinciden = historial.filter(h => h.vigente_desde <= fin && (!h.vigente_hasta || h.vigente_hasta > inicio));
   if (coinciden.length !== 1) return null;
   const h = coinciden[0];
-  return h.vigente_desde <= inicio && (!h.vigente_hasta || h.vigente_hasta >= fin) ? h : null;
+  return h.vigente_desde <= inicio && (!h.vigente_hasta || h.vigente_hasta > fin) ? h : null;
 }
