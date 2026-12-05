@@ -1,8 +1,9 @@
 "use client";
 import {useActionState,useState} from "react";
 import {calcularNominaEmpresarial} from "./nomina-actions";
+import {boletaPDF} from "../../../../lib/mype/boleta";
 const dinero=(n:number)=>new Intl.NumberFormat("es-PE",{style:"currency",currency:"PEN"}).format(n/100);
-export default function NominaIntegrada({empresa,periodo,trabajadores}:{empresa:string;periodo:string;trabajadores:{id:string;nombre:string}[]}){
+export default function NominaIntegrada({empresa,periodo,trabajadores,persistencia}:{empresa:string;periodo:string;trabajadores:{id:string;nombre:string}[];persistencia:boolean}){
  const [estado,accion,pendiente]=useActionState(calcularNominaEmpresarial,{});
  const [modificado,M]=useState(false);
  const [salud,S]=useState("ESSALUD");
@@ -10,7 +11,7 @@ export default function NominaIntegrada({empresa,periodo,trabajadores}:{empresa:
  const retenciones=Array.from({length:Math.max(0,mes-1)},()=> "0").join(",");
  return <section className="space-y-4 rounded-2xl border bg-white p-5">
  <h2 className="text-xl font-bold">Nómina integrada del trabajador</h2>
- <p className="text-sm text-slate-700">Borrador mensual con sueldo e historial reales y tasas aprobadas de Supabase. No permite guardar, cerrar ni pagar. No contempla ingresos parciales, subsidios, EPS, cese ni gratificaciones pagadas en esta misma nómina. Para esos casos se requiere revisión especializada.</p>
+ <p className="text-sm text-slate-700">Borrador mensual con sueldo e historial reales y tasas aprobadas de Supabase. No permite cerrar ni pagar una planilla oficial. No contempla ingresos parciales, subsidios, EPS, cese ni gratificaciones pagadas en esta misma nómina. Para esos casos se requiere revisión especializada.</p>
  {trabajadores.length===0?<p>No hay trabajadores en el periodo seleccionado.</p>:<form action={accion} onSubmit={()=>M(false)} onChange={()=>M(true)} className="space-y-4">
  <input type="hidden" name="empresa" value={empresa}/><input type="hidden" name="periodo" value={periodo}/>
  <label className="block font-medium">Trabajador<select name="trabajador" required className="block w-full border rounded p-2"><option value="">Seleccione trabajador</option>{trabajadores.map(t=><option key={t.id} value={t.id}>{t.nombre}</option>)}</select></label>
@@ -36,10 +37,10 @@ export default function NominaIntegrada({empresa,periodo,trabajadores}:{empresa:
  <label><input type="checkbox" name="remype"/> Verifiqué REMYPE cuando corresponde al trabajador.</label>
  <label><input type="checkbox" name="derechos" required/> Revisé derechos adquiridos, asignación familiar, historial tributario y que el periodo no contiene pagos extraordinarios por liquidar.</label>
  <label><input type="checkbox" name="asistencia" required/> Verifiqué jornada, asistencia y que no hay ausencias, subsidios, compensaciones u otras incidencias sin registrar.</label></fieldset>
- <button disabled={pendiente} className="rounded bg-slate-900 px-4 py-2 text-white disabled:opacity-50">{pendiente?"Calculando...":"Calcular borrador integrado"}</button>
+ <div className="flex flex-wrap gap-2"><button name="accion" value="calcular" disabled={pendiente} className="rounded bg-slate-900 px-4 py-2 text-white disabled:opacity-50">{pendiente?"Calculando...":"Calcular borrador integrado"}</button>{persistencia&&<button name="accion" value="guardar" disabled={pendiente} className="rounded border px-4 py-2">Guardar entrada revisada</button>}</div>{!persistencia&&<p className="text-xs text-slate-600">Almacenamiento de borradores todavía no habilitado en esta base de datos.</p>}
  </form>}
  {!modificado&&estado.error&&<p role="alert" className="rounded bg-amber-50 p-3 text-amber-900">{estado.error}</p>}
  {!modificado&&!pendiente&&estado.resultado&&<div className="space-y-2 rounded bg-slate-50 p-4"><h3 className="font-semibold">Resultado del cálculo en servidor (no oficial)</h3><dl>
- {([["Sueldo",estado.resultado.sueldo],["Asignación familiar",estado.resultado.asignacion],["Horas extras",estado.resultado.horasExtra],["Feriados",estado.resultado.feriados],["Tardanzas",estado.resultado.descuentoTardanza],["Bruto",estado.resultado.bruto],["Pensión",estado.resultado.pension.total],["Quinta",estado.resultado.quinta],["Exceso de quinta por revisar",estado.resultado.excesoQuinta],["Otros descuentos",estado.resultado.otros],["Neto",estado.resultado.neto],["Salud empleador",estado.resultado.salud],["Costo directo",estado.resultado.costo]] as [string,number][]).map(([k,v])=><div key={k} className="flex justify-between border-b py-2"><dt>{k}</dt><dd>{dinero(v)}</dd></div>)}</dl><details><summary>Versiones de parámetros utilizadas</summary><ul>{estado.versiones?.map((v,i)=><li key={v+i}>{v}</li>)}</ul></details></div>}
+ {([["Sueldo",estado.resultado.sueldo],["Asignación familiar",estado.resultado.asignacion],["Horas extras",estado.resultado.horasExtra],["Feriados",estado.resultado.feriados],["Tardanzas",estado.resultado.descuentoTardanza],["Bruto",estado.resultado.bruto],["Pensión",estado.resultado.pension.total],["Quinta",estado.resultado.quinta],["Exceso de quinta por revisar",estado.resultado.excesoQuinta],["Otros descuentos",estado.resultado.otros],["Neto",estado.resultado.neto],["Salud empleador",estado.resultado.salud],["Costo directo",estado.resultado.costo]] as [string,number][]).map(([k,v])=><div key={k} className="flex justify-between border-b py-2"><dt>{k}</dt><dd>{dinero(v)}</dd></div>)}</dl>{estado.aviso&&<p role="alert">{estado.aviso}</p>}{estado.revision&&<p>Entrada guardada: revisión {estado.revision}. No es una planilla cerrada.</p>}{estado.documento&&<button type="button" className="rounded border px-3 py-2" onClick={()=>{const r=estado.resultado,d=estado.documento;if(!r||!d)return;try{const pdf=boletaPDF({...d,empresa:d.empresa.slice(0,65),trabajador:d.trabajador.slice(0,65),bruto:r.bruto,pension:r.pension.total,quinta:r.quinta,otros:r.otros,salud:r.salud});const url=URL.createObjectURL(new Blob([new Uint8Array(pdf)],{type:"application/pdf"}));const a=document.createElement("a");a.href=url;a.download="borrador-nomina-"+d.periodo+".pdf";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{window.alert("No se pudo generar el PDF de borrador.");}}}>Descargar PDF del resultado (no oficial)</button>}<details><summary>Versiones de parámetros utilizadas</summary><ul>{estado.versiones?.map((v,i)=><li key={v+i}>{v}</li>)}</ul></details></div>}
  </section>;
 }
