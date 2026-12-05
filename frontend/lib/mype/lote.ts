@@ -1,4 +1,4 @@
-import { simular, type Entrada } from "./simulacion";
+import { simular, type Entrada } from "./simulacion.ts";
 export type Fila = Entrada & { id: string };
 export function simularLote(filas: Fila[]) {
  if (!filas.length || filas.length > 100) throw new Error("Ingrese entre 1 y 100 trabajadores");
