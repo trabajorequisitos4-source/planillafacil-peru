@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import Simulador from "./simulador";
 import Lote from "./lote";
 import Beneficios from "./beneficios";
@@ -9,8 +11,8 @@ import { limitesMes, seleccionarVigencia, type Vigencia } from "../../../../lib/
 
 type Historial = Vigencia & { sueldo_basico: number; regimen_trabajador: string; sistema_pension: string; codigo_afp: string | null; tipo_comision: string | null };
 type Trabajador = { id_trabajador: string; nombres: string; apellidos: string; fecha_ingreso: string; fecha_cese: string | null; historial_laboral: Historial[] };
-export const dynamic = "force-dynamic";
-export default async function Page({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{periodo?:string}>}) {
+async function Contenido({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{periodo?:string}>}) {
+ await connection();
  const [{id},{periodo}] = await Promise.all([params,searchParams]);
  if (!UUID.test(id)) notFound();
  const supabase = await createClient();
@@ -33,10 +35,10 @@ export default async function Page({params,searchParams}:{params:Promise<{id:str
  if(limites && !fallo){
    for(const t of lista){
      const h=seleccionarVigencia(t.historial_laboral,limites.inicio,limites.fin);
-     if(!h || t.fecha_ingreso>limites.inicio || (t.fecha_cese && t.fecha_cese<=limites.fin)) continue;
+     if(!h || t.fecha_ingreso>limites.inicio || (t.fecha_cese && t.fecha_cese<limites.fin)) continue;
      if(!["MICRO_REMYPE","PEQUENA_REMYPE","GENERAL_728"].includes(h.regimen_trabajador)) continue;
      if(!["ONP","AFP"].includes(h.sistema_pension)||!Number.isFinite(Number(h.sueldo_basico))||Number(h.sueldo_basico)<=0) continue;
-     const {data,error}=await supabase.rpc("calcular_pension_periodo",{p_remuneracion:h.sueldo_basico,p_periodo:limites.inicio,p_sistema:h.sistema_pension,p_afp:h.codigo_afp,p_tipo_comision:h.tipo_comision});
+     const {data,error}=await supabase.rpc("calcular_pension_periodo",{p_remuneracion:h.sueldo_basico,p_periodo:limites.inicio,p_sistema:h.sistema_pension,p_afp:h.codigo_afp,p_tipo_comision:h.tipo_comision==="MIXTA"?"SALDO":h.tipo_comision});
      const fila=Array.isArray(data)?data[0]:null;
      const descuento=Number(fila?.descuento_total);
      pension.set(t.id_trabajador,!error&&fila&&fila.descuento_total!=null&&Number.isFinite(descuento)&&descuento>=0&&descuento<=Number(h.sueldo_basico)?soles(descuento):"Bloqueado: revisar parámetros o configuración");
@@ -55,3 +57,5 @@ export default async function Page({params,searchParams}:{params:Promise<{id:str
  {["MICRO","PEQUENA"].includes(empresa.regimen_empresa) && <><Simulador/><Lote/><Beneficios/></>}
  </main>;
 }
+
+export default function Page(props: {params:Promise<{id:string}>;searchParams:Promise<{periodo?:string}>}) { return <Suspense fallback={<p>Cargando planilla…</p>}><Contenido {...props}/></Suspense>; }
