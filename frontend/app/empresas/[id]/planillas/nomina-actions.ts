@@ -27,7 +27,7 @@ export async function calcularNominaEmpresarial(_prev:Resultado,f:FormData):Prom
  const h=seleccionarVigencia(t.historial_laboral as Historial[],lim.inicio,lim.fin);
  if(!h||t.fecha_ingreso>lim.inicio||t.fecha_cese&&t.fecha_cese<lim.fin)return {error:"Historial incompleto o mes parcial: revisión manual requerida"};
  if(h.regimen_trabajador==="PEQUENA_REMYPE"&&empresa.regimen_empresa==="MICRO")return {error:"Régimen requiere revisión histórica"};
- const codigos=["RMV_MYPE","UIT_MYPE","ESSALUD_MYPE","EXTRA_12_MYPE","EXTRA_3_MYPE","ONP_TASA","AFP_APORTE","AFP_PRIMA","AFP_TOPE_SEGURO","AFP_COMISION_FLUJO","AFP_COMISION_SALDO"];
+ const codigos=["RMV_MYPE","UIT_MYPE","ESSALUD_MYPE","EXTRA_12_MYPE","EXTRA_3_MYPE","ASIG_FAMILIAR_MYPE","ONP_TASA","AFP_APORTE","AFP_PRIMA","AFP_TOPE_SEGURO","AFP_COMISION_FLUJO","AFP_COMISION_SALDO"];
  const {data:tasas,error}=await supabase.from("parametros_laborales_versiones").select("id_version,codigo,alcance,estado,valor,vigencia_desde,vigencia_hasta,fuente_url,parametros_laborales!inner(activo)").eq("parametros_laborales.activo",true).eq("estado","APROBADO").in("codigo",codigos).lte("vigencia_desde",lim.fin).or("vigencia_hasta.is.null,vigencia_hasta.gt."+lim.inicio);
  if(error)return {error:"No se pudieron consultar los parámetros aprobados"};
  const versiones:string[]=[];
@@ -41,10 +41,13 @@ export async function calcularNominaEmpresarial(_prev:Resultado,f:FormData):Prom
  pension={sistema:"AFP",aporte:bp("AFP_APORTE"),prima:bp("AFP_PRIMA"),comisionFlujo,topeSeguro:Math.round(valor("AFP_TOPE_SEGURO")*100)};
  }else throw Error("Configuración pensionaria inválida");
  const dias=texto(f,"incidencias").split(/\r?\n/).filter(Boolean).map(linea=>{const [fecha,extra,tarde,...sobran]=linea.split(",").map(x=>x.trim());if(sobran.length||!fecha||extra===undefined||tarde===undefined||fecha<lim.inicio||fecha>lim.fin||!/^\d{4}-\d{2}-\d{2}$/.test(fecha))throw Error("Incidencia fuera del mes o inválida");return {fecha,extraMin:entero(extra),tardanzaMin:entero(tarde)};});
- const historial=texto(f,"retenciones").split(",").map(x=>x.trim()).filter(Boolean).map(monto);
+ const historialTexto=texto(f,"retenciones");
+ const historial=historialTexto===""?[]:historialTexto.split(",").map(x=>monto(x.trim()));
+ const rmv=Math.round(valor("RMV_MYPE")*100);
+ const asignacion=f.get("asignacion")==="on"?Math.round(rmv*bp("ASIG_FAMILIAR_MYPE")/10000):0;
  const salud=texto(f,"salud");
  if(salud!=="ESSALUD"&&salud!=="SIS")throw Error("Cobertura inválida");
- const resultado=nomina({regimen:h.regimen_trabajador,remypeValidado:f.get("remype")==="on",derechosRevisados:f.get("derechos")==="on",mesCompleto:true,asistenciaRevisada:f.get("asistencia")==="on",sueldo:monto(String(h.sueldo_basico)),rmv:Math.round(valor("RMV_MYPE")*100),jornadaMinutos:entero(texto(f,"jornada")),dias,feriadosSinDescanso:entero(texto(f,"feriados")),extra1Bp:bp("EXTRA_12_MYPE"),extra2Bp:bp("EXTRA_3_MYPE"),asignacionFamiliar:monto(texto(f,"asignacion")),otrasRemuneraciones:monto(texto(f,"otrosHaberes")),pension,salud,essaludBp:salud==="ESSALUD"?bp("ESSALUD_MYPE"):0,sisAporte:salud==="SIS"?monto(texto(f,"sis")):0,tributacion:{mes:Number(periodo.slice(5)),uit:Math.round(valor("UIT_MYPE")*100),proyeccionOrdinaria:monto(texto(f,"proyeccion")),extraordinarioMes:0,retencionesPrevias:historial},otrosDescuentos:monto(texto(f,"descuentos"))});
+ const resultado=nomina({regimen:h.regimen_trabajador,remypeValidado:f.get("remype")==="on",derechosRevisados:f.get("derechos")==="on",mesCompleto:true,asistenciaRevisada:f.get("asistencia")==="on",sueldo:monto(String(h.sueldo_basico)),rmv,jornadaMinutos:entero(texto(f,"jornada")),dias,feriadosSinDescanso:entero(texto(f,"feriados")),extra1Bp:bp("EXTRA_12_MYPE"),extra2Bp:bp("EXTRA_3_MYPE"),asignacionFamiliar:asignacion,otrasRemuneraciones:monto(texto(f,"otrosHaberes")),pension,salud,essaludBp:salud==="ESSALUD"?bp("ESSALUD_MYPE"):0,sisAporte:salud==="SIS"?monto(texto(f,"sis")):0,tributacion:{mes:Number(periodo.slice(5)),uit:Math.round(valor("UIT_MYPE")*100),ingresosPrevios:monto(texto(f,"ingresosPrevios")),gratificacionesRestantes:monto(texto(f,"gratificacionesRestantes")),extrasYaPagadosMes:monto(texto(f,"extrasYaPagadosMes")),retencionesPrevias:historial,retenidoEsteMes:monto(texto(f,"retenidoEsteMes"))},otrosDescuentos:monto(texto(f,"descuentos"))});
  return {resultado,versiones};
  }catch(e){return {error:e instanceof Error?e.message:"No se pudo calcular la nómina"};}
 }
