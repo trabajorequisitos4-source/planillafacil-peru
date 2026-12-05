@@ -9,6 +9,7 @@ import Boleta from "./boleta";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "../../../../lib/supabase/server";
 import { UUID, soles } from "../../../../lib/mensajes-sprint2";
+import { parametroVigente, type Parametro } from "../../../../lib/mype/parametros";
 import { limitesMes, seleccionarVigencia, type Vigencia } from "../../../../lib/mype/periodo";
 
 type Historial = Vigencia & { sueldo_basico: number; regimen_trabajador: string; sistema_pension: string; codigo_afp: string | null; tipo_comision: string | null };
@@ -34,12 +35,19 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
    if (!fallo) lista = (data ?? []) as Trabajador[];
  }
  const pension = new Map<string,string>();
- if(limites && !fallo){
+ if(limites && !fallo && lista.length){
+   const {data:tasas,error:errorTasas}=await supabase.from("parametros_laborales_versiones").select("codigo,alcance,estado,valor,vigencia_desde,vigencia_hasta,fuente_url").eq("estado","APROBADO").in("codigo",["ONP_TASA","AFP_APORTE","AFP_PRIMA","AFP_TOPE_SEGURO","AFP_COMISION_FLUJO","AFP_COMISION_SALDO"]).lte("vigencia_desde",limites.fin).or("vigencia_hasta.is.null,vigencia_hasta.gt."+limites.inicio);
    for(const t of lista){
      const h=seleccionarVigencia(t.historial_laboral,limites.inicio,limites.fin);
      if(!h || t.fecha_ingreso>limites.inicio || (t.fecha_cese && t.fecha_cese<limites.fin)) continue;
      if(!["MICRO_REMYPE","PEQUENA_REMYPE","GENERAL_728"].includes(h.regimen_trabajador)) continue;
      if(!["ONP","AFP"].includes(h.sistema_pension)||!Number.isFinite(Number(h.sueldo_basico))||Number(h.sueldo_basico)<=0) continue;
+     try {
+       if(errorTasas)throw Error("No se pudieron consultar tasas");
+       const valor=(codigo:string,alcance="GENERAL")=>parametroVigente((tasas??[]) as Parametro[],codigo,alcance,limites.inicio,limites.fin);
+       if(h.sistema_pension==="ONP")valor("ONP_TASA");
+       else {valor("AFP_APORTE");valor("AFP_PRIMA");valor("AFP_TOPE_SEGURO");if(!h.codigo_afp||!["MIXTA","FLUJO"].includes(h.tipo_comision??""))throw Error("AFP incompleta");valor(h.tipo_comision==="FLUJO"?"AFP_COMISION_FLUJO":"AFP_COMISION_SALDO",h.codigo_afp);}
+     } catch {pension.set(t.id_trabajador,"Bloqueado: falta vigencia completa aprobada");continue;}
      const {data,error}=await supabase.rpc("calcular_pension_periodo",{p_remuneracion:h.sueldo_basico,p_periodo:limites.inicio,p_sistema:h.sistema_pension,p_afp:h.codigo_afp,p_tipo_comision:h.tipo_comision==="MIXTA"?"SALDO":h.tipo_comision});
      const fila=Array.isArray(data)?data[0]:null;
      const descuento=Number(fila?.descuento_total);
