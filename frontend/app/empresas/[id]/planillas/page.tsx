@@ -35,6 +35,8 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
    fallo = Boolean(error) || (data?.length ?? 0)>100;
    if (!fallo) lista = (data ?? []) as Trabajador[];
  }
+ const {error:errorPersistencia}=await supabase.from("mype_periodos_piloto").select("periodo").eq("id_empresa",id).limit(1);
+ const persistencia=!errorPersistencia;
  const pension = new Map<string,string>();
  if(limites && !fallo && lista.length){
    const {data:tasas,error:errorTasas}=await supabase.from("parametros_laborales_versiones").select("codigo,alcance,estado,valor,vigencia_desde,vigencia_hasta,fuente_url").eq("estado","APROBADO").in("codigo",["ONP_TASA","AFP_APORTE","AFP_PRIMA","AFP_TOPE_SEGURO","AFP_COMISION_FLUJO","AFP_COMISION_SALDO"]).lte("vigencia_desde",limites.fin).or("vigencia_hasta.is.null,vigencia_hasta.gt."+limites.inicio);
@@ -65,7 +67,7 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
  const completo=t.fecha_ingreso<=limites.inicio && (!t.fecha_cese || t.fecha_cese>=limites.fin);
  return <tr key={t.id_trabajador} className="border-t"><td className="p-3">{t.apellidos}, {t.nombres}</td><td>{h ? soles(h.sueldo_basico):"—"}</td><td>{h?.regimen_trabajador ?? "—"}</td><td>{pension.get(t.id_trabajador) ?? "No calculado"}</td><td>{!completo?"Ingreso o cese durante el mes":!h?"Revisar historial y vigencias":"Historial completo; falta validar reglas y parámetros"}</td></tr>;
  })}</tbody></table>{lista.length===0 && <p>No hay trabajadores para este periodo.</p>}</div>}
- {limites&&!fallo&&["MICRO","PEQUENA"].includes(empresa.regimen_empresa)&&<NominaIntegrada key={mes} empresa={id} periodo={mes} trabajadores={lista.map(t=>({id:t.id_trabajador,nombre:t.apellidos+", "+t.nombres}))}/>}
+ {limites&&!fallo&&["MICRO","PEQUENA"].includes(empresa.regimen_empresa)&&<NominaIntegrada key={mes} empresa={id} periodo={mes} persistencia={persistencia} trabajadores={lista.map(t=>({id:t.id_trabajador,nombre:t.apellidos+", "+t.nombres}))}/>}
  {["MICRO","PEQUENA"].includes(empresa.regimen_empresa) && <details className="space-y-3"><summary className="font-semibold cursor-pointer">Herramientas de simulación ficticia y pruebas</summary><Simulador/><Lote/><Beneficios/><Liquidacion/><Boleta/></details>}
  </main>;
 }
