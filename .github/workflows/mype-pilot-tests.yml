@@ -48,3 +48,6 @@ jobs:
           pg < db/proposals/mype_parametros_generales_pendientes.sql
           pg < db/proposals/mype_borradores_inmutables.sql
           pg < db/tests/mype_piloto_borradores_qa.sql
+          pg < db/tests/demo_registro_fixture.sql
+          pg < db/proposals/demo_registro_guard.sql
+          pg < db/tests/demo_registro_qa.sql
