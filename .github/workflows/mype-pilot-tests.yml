@@ -19,3 +19,32 @@ jobs:
         run: |
           node --version
           node --experimental-strip-types --test lib/mype/*.test.mjs
+
+  sql-aislado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture-local-sin-secretos
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verificar propuestas y RLS en PostgreSQL desechable
+        run: |
+          set -euo pipefail
+          pg() { docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -v ON_ERROR_STOP=1; }
+          pg < db/tests/mype_piloto_fixture_aislada.sql
+          pg < db/proposals/mype_parametros_diciembre_2026_pendientes.sql
+          pg < db/proposals/mype_parametros_generales_pendientes.sql
+          pg < db/proposals/mype_parametros_diciembre_2026_pendientes.sql
+          pg < db/proposals/mype_parametros_generales_pendientes.sql
+          pg < db/proposals/mype_borradores_inmutables.sql
+          pg < db/tests/mype_piloto_borradores_qa.sql
