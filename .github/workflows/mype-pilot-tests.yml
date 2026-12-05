@@ -1,0 +1,21 @@
+name: Pruebas piloto MYPE
+on:
+  push:
+    branches: [feature/sprint3-mype-piloto]
+  pull_request:
+    branches: [feature/invitaciones-rechazo-auditoria]
+permissions:
+  contents: read
+jobs:
+  unitarias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pruebas sin dependencias externas
+        working-directory: frontend
+        run: |
+          node --version
+          node --experimental-strip-types --test lib/mype/*.test.mjs
