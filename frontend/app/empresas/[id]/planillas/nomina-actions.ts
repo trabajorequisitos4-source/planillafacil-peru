@@ -4,8 +4,8 @@ import {UUID} from "../../../../lib/mensajes-sprint2";
 import {limitesMes,seleccionarVigencia,type Vigencia} from "../../../../lib/mype/periodo";
 import {parametroVigente,type Parametro} from "../../../../lib/mype/parametros";
 import {nomina,type NominaEntrada} from "../../../../lib/mype/nomina";
-type Resultado={error?:string;resultado?:ReturnType<typeof nomina>;versiones?:string[]};
-type Historial=Vigencia & {sueldo_basico:number;regimen_trabajador:NominaEntrada["regimen"];sistema_pension:string;codigo_afp:string|null;tipo_comision:string|null};
+type Resultado={error?:string;resultado?:ReturnType<typeof nomina>;versiones?:string[];revision?:number;aviso?:string;documento?:{periodo:string;empresa:string;trabajador:string}};
+type Historial=Vigencia & {id_historial:string;sueldo_basico:number;regimen_trabajador:NominaEntrada["regimen"];sistema_pension:string;codigo_afp:string|null;tipo_comision:string|null};
 type Version=Parametro & {id_version:string};
 function texto(f:FormData,k:string,max=2000){const v=f.get(k);if(typeof v!=="string"||v.length>max)throw Error("Campo inválido: "+k);return v.trim();}
 function monto(s:string){if(!/^\d{1,8}(\.\d{1,2})?$/.test(s))throw Error("Importe inválido");return Math.round(Number(s)*100);}
@@ -20,8 +20,8 @@ export async function calcularNominaEmpresarial(_prev:Resultado,f:FormData):Prom
  const {data:rol,error:rolError}=await supabase.rpc("mi_rol_en_empresa",{p_id_empresa:id});
  if(rolError||!["DUENO","CONTADOR"].includes(String(rol)))return {error:"Sin autorización"};
  const [{data:empresa,error:ee},{data:t,error:te}]=await Promise.all([
- supabase.from("empresas").select("regimen_empresa").eq("id_empresa",id).maybeSingle(),
- supabase.from("trabajadores").select("fecha_ingreso,fecha_cese,historial_laboral(vigente_desde,vigente_hasta,sueldo_basico,regimen_trabajador,sistema_pension,codigo_afp,tipo_comision)").eq("id_empresa",id).eq("id_trabajador",trabajador).maybeSingle()
+ supabase.from("empresas").select("regimen_empresa,razon_social").eq("id_empresa",id).maybeSingle(),
+ supabase.from("trabajadores") .select("nombres,apellidos,fecha_ingreso,fecha_cese,historial_laboral(id_historial,vigente_desde,vigente_hasta,sueldo_basico,regimen_trabajador,sistema_pension,codigo_afp,tipo_comision)").eq("id_empresa",id).eq("id_trabajador",trabajador).maybeSingle()
  ]);
  if(ee||te||!empresa||!t||!["MICRO","PEQUENA"].includes(empresa.regimen_empresa))return {error:"No se pudo consultar el trabajador del piloto"};
  const h=seleccionarVigencia(t.historial_laboral as Historial[],lim.inicio,lim.fin);
@@ -47,7 +47,14 @@ export async function calcularNominaEmpresarial(_prev:Resultado,f:FormData):Prom
  const asignacion=f.get("asignacion")==="on"?Math.round(rmv*bp("ASIG_FAMILIAR_MYPE")/10000):0;
  const salud=texto(f,"salud");
  if(salud!=="ESSALUD"&&salud!=="SIS")throw Error("Cobertura inválida");
- const resultado=nomina({regimen:h.regimen_trabajador,remypeValidado:f.get("remype")==="on",derechosRevisados:f.get("derechos")==="on",mesCompleto:true,asistenciaRevisada:f.get("asistencia")==="on",sueldo:monto(String(h.sueldo_basico)),rmv,jornadaMinutos:entero(texto(f,"jornada")),dias,feriadosSinDescanso:entero(texto(f,"feriados")),extra1Bp:bp("EXTRA_12_MYPE"),extra2Bp:bp("EXTRA_3_MYPE"),asignacionFamiliar:asignacion,otrasRemuneraciones:monto(texto(f,"otrosHaberes")),pension,salud,essaludBp:salud==="ESSALUD"?bp("ESSALUD_MYPE"):0,sisAporte:salud==="SIS"?monto(texto(f,"sis")):0,tributacion:{mes:Number(periodo.slice(5)),uit:Math.round(valor("UIT_MYPE")*100),ingresosPrevios:monto(texto(f,"ingresosPrevios")),gratificacionesRestantes:monto(texto(f,"gratificacionesRestantes")),extrasYaPagadosMes:monto(texto(f,"extrasYaPagadosMes")),retencionesPrevias:historial,retenidoEsteMes:monto(texto(f,"retenidoEsteMes"))},otrosDescuentos:monto(texto(f,"descuentos"))});
- return {resultado,versiones};
+ const entrada:NominaEntrada={regimen:h.regimen_trabajador,remypeValidado:f.get("remype")==="on",derechosRevisados:f.get("derechos")==="on",mesCompleto:true,asistenciaRevisada:f.get("asistencia")==="on",sueldo:monto(String(h.sueldo_basico)),rmv,jornadaMinutos:entero(texto(f,"jornada")),dias,feriadosSinDescanso:entero(texto(f,"feriados")),extra1Bp:bp("EXTRA_12_MYPE"),extra2Bp:bp("EXTRA_3_MYPE"),asignacionFamiliar:asignacion,otrasRemuneraciones:monto(texto(f,"otrosHaberes")),pension,salud,essaludBp:salud==="ESSALUD"?bp("ESSALUD_MYPE"):0,sisAporte:salud==="SIS"?monto(texto(f,"sis")):0,tributacion:{mes:Number(periodo.slice(5)),uit:Math.round(valor("UIT_MYPE")*100),ingresosPrevios:monto(texto(f,"ingresosPrevios")),gratificacionesRestantes:monto(texto(f,"gratificacionesRestantes")),extrasYaPagadosMes:monto(texto(f,"extrasYaPagadosMes")),retencionesPrevias:historial,retenidoEsteMes:monto(texto(f,"retenidoEsteMes"))},otrosDescuentos:monto(texto(f,"descuentos"))};
+ const resultado=nomina(entrada);
+ const documento={periodo,empresa:String(empresa.razon_social),trabajador:String(t.apellidos)+", "+String(t.nombres)};
+ if(f.get("accion")==="guardar"){
+   const {data:revision,error:guardarError}=await supabase.rpc("mype_registrar_entrada",{p_empresa:id,p_periodo:lim.inicio,p_trabajador:trabajador,p_datos:{entrada,id_historial:h.id_historial,versiones,regla:"nomina-piloto-v2"}});
+   if(guardarError||!Number.isInteger(Number(revision))||Number(revision)<=0)return {resultado,versiones,documento,aviso:"Cálculo disponible; no se pudo guardar el borrador. Revise habilitación de base y permisos."};
+   return {resultado,versiones,documento,revision:Number(revision)};
+ }
+ return {resultado,versiones,documento};
  }catch(e){return {error:e instanceof Error?e.message:"No se pudo calcular la nómina"};}
 }
