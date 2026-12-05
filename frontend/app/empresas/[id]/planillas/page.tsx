@@ -6,6 +6,7 @@ import Lote from "./lote";
 import Beneficios from "./beneficios";
 import Liquidacion from "./liquidacion";
 import Boleta from "./boleta";
+import NominaIntegrada from "./nomina-integrada";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "../../../../lib/supabase/server";
 import { UUID, soles } from "../../../../lib/mensajes-sprint2";
@@ -64,7 +65,8 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
  const completo=t.fecha_ingreso<=limites.inicio && (!t.fecha_cese || t.fecha_cese>=limites.fin);
  return <tr key={t.id_trabajador} className="border-t"><td className="p-3">{t.apellidos}, {t.nombres}</td><td>{h ? soles(h.sueldo_basico):"—"}</td><td>{h?.regimen_trabajador ?? "—"}</td><td>{pension.get(t.id_trabajador) ?? "No calculado"}</td><td>{!completo?"Ingreso o cese durante el mes":!h?"Revisar historial y vigencias":"Historial completo; falta validar reglas y parámetros"}</td></tr>;
  })}</tbody></table>{lista.length===0 && <p>No hay trabajadores para este periodo.</p>}</div>}
- {["MICRO","PEQUENA"].includes(empresa.regimen_empresa) && <><Simulador/><Lote/><Beneficios/><Liquidacion/><Boleta/></>}
+ {limites&&!fallo&&["MICRO","PEQUENA"].includes(empresa.regimen_empresa)&&<NominaIntegrada key={mes} empresa={id} periodo={mes} trabajadores={lista.map(t=>({id:t.id_trabajador,nombre:t.apellidos+", "+t.nombres}))}/>}
+ {["MICRO","PEQUENA"].includes(empresa.regimen_empresa) && <details className="space-y-3"><summary className="font-semibold cursor-pointer">Herramientas de simulación ficticia y pruebas</summary><Simulador/><Lote/><Beneficios/><Liquidacion/><Boleta/></details>}
  </main>;
 }
 
