@@ -1,0 +1,40 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { createClient } from "../../../../lib/supabase/server";
+import { UUID, soles } from "../../../../lib/mensajes-sprint2";
+import { limitesMes, seleccionarVigencia, type Vigencia } from "../../../../lib/mype/periodo";
+
+type Historial = Vigencia & { sueldo_basico: number; regimen_trabajador: string; sistema_pension: string };
+type Trabajador = { id_trabajador: string; nombres: string; apellidos: string; fecha_ingreso: string; fecha_cese: string | null; historial_laboral: Historial[] };
+export const dynamic = "force-dynamic";
+export default async function Page({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{periodo?:string}>}) {
+ const [{id},{periodo}] = await Promise.all([params,searchParams]);
+ if (!UUID.test(id)) notFound();
+ const supabase = await createClient();
+ const {data:{user},error:authError} = await supabase.auth.getUser();
+ if (authError || !user) redirect("/login");
+ const {data:rol,error:rolError} = await supabase.rpc("mi_rol_en_empresa",{p_id_empresa:id});
+ if (rolError || !["DUENO","CONTADOR"].includes(String(rol))) notFound();
+ const {data:empresa,error:empresaError} = await supabase.from("empresas").select("razon_social,regimen_empresa").eq("id_empresa",id).maybeSingle();
+ if (empresaError || !empresa) notFound();
+ const mes = periodo ?? new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Lima",year:"numeric",month:"2-digit"}).format(new Date());
+ const limites = limitesMes(mes);
+ let lista: Trabajador[] = [];
+ let fallo = false;
+ if (limites && ["MICRO","PEQUENA"].includes(empresa.regimen_empresa)) {
+   const {data,error} = await supabase.from("trabajadores").select("id_trabajador,nombres,apellidos,fecha_ingreso,fecha_cese,historial_laboral(vigente_desde,vigente_hasta,sueldo_basico,regimen_trabajador,sistema_pension)").eq("id_empresa",id).lte("fecha_ingreso",limites.fin).or("fecha_cese.is.null,fecha_cese.gte."+limites.inicio).order("id_trabajador").limit(101);
+   fallo = Boolean(error) || (data?.length ?? 0)>100;
+   if (!fallo) lista = (data ?? []) as Trabajador[];
+ }
+ return <main className="space-y-5">
+ <Link className="underline" href={`/empresas/${id}/trabajadores`}>Volver a trabajadores</Link>
+ <h1 className="text-2xl font-bold">Preparar planilla · {empresa.razon_social}</h1>
+ <p className="rounded-xl bg-amber-50 p-4 text-amber-900">Piloto MYPE: diagnóstico de datos, no calcula pagos ni emite boletas.</p>
+ <form className="flex flex-wrap gap-3 items-end"><label>Mes <input className="border rounded p-2" type="month" name="periodo" defaultValue={mes} required /></label><button className="rounded bg-slate-900 text-white p-2">Revisar personal</button></form>
+ {!limites ? <p>Periodo inválido.</p> : !["MICRO","PEQUENA"].includes(empresa.regimen_empresa) ? <p>Empresa fuera del alcance del piloto MYPE.</p> : fallo ? <p>No se pudo revisar la lista completa. El piloto admite hasta 100 trabajadores por consulta.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th>Trabajador</th><th>Sueldo registrado</th><th>Régimen declarado</th><th>Diagnóstico</th></tr></thead><tbody>{lista.map(t=>{
+ const h=seleccionarVigencia(t.historial_laboral,limites.inicio,limites.fin);
+ const completo=t.fecha_ingreso<=limites.inicio && (!t.fecha_cese || t.fecha_cese>=limites.fin);
+ return <tr key={t.id_trabajador} className="border-t"><td className="p-3">{t.apellidos}, {t.nombres}</td><td>{h ? soles(h.sueldo_basico):"—"}</td><td>{h?.regimen_trabajador ?? "—"}</td><td>{!completo?"Ingreso o cese durante el mes":!h?"Revisar historial y vigencias":"Historial completo; falta validar reglas y parámetros"}</td></tr>;
+ })}</tbody></table>{lista.length===0 && <p>No hay trabajadores para este periodo.</p>}</div>}
+ </main>;
+}
