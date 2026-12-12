@@ -11,7 +11,8 @@
 - Proyecto Supabase `rmopmultnqrdyksyzthw` se encontraba `ACTIVE_HEALTHY` el 12/12/2026.
 - Datos conservados: 27 trabajadores ficticios de demostración, 2 membresías empresariales y 2 planillas demo.
 - Tablas `trabajadores` e `historial_laboral` **existen**; `mype_periodos_piloto` **no existe**.
-- El historial de migraciones de Supabase no enumera 054–058 pese a existir estructuras y funciones de Sprint 2. **No reinterpretar ausencia como falta de esquema.** Requiere una comparación detallada y un registro de *baseline* antes de instalar cambios pendientes.
+- La migración correctiva del registro de empresas (SQL 058) se aplicó a Supabase el 12/12/2026 con el nombre `sprint2_corrige_registrar_empresa_generated_ruc_20261212`: corrige el error 428C9 de la columna generada `ultimo_digito_ruc`. El QA reversible `db/tests/047` y `048` se volvió a ejecutar con éxito en la base real.
+- El historial de migraciones de Supabase todavía no enumera los SQL 054–057 pese a existir estructuras y funciones correspondientes. **No reinterpretar ausencia como falta de esquema.** Requiere comparar definiciones y establecer un baseline antes de aplicar scripts antiguos.
 - El servicio SMTP personalizado está desactivado por decisión del propietario. La bandeja de invitaciones internas no necesita SMTP para cuentas confirmadas existentes.
 - La versión de producción actual fue emitida desde una rama de desarrollo, por lo que hay que alinear branch-to-deployment tras validar un release.
 - Vercel tiene protección de despliegue habilitada; las URL Preview pueden solicitar acceso de miembro.
@@ -49,3 +50,9 @@
 - No se fuerza la rama principal ni se borra historia de cambios.
 - Se mantiene separada la rama piloto; la base real no recibe propuestas SQL sin pruebas.
 - Cualquier operación laboral con consecuencias legales se trata como pendiente hasta validación.
+
+## Reparación de registro demo
+
+- La migración externa `demo_registro_guard` está aplicada en Supabase desde el 05/12/2026: se verificaron columna, trigger e índice únicos, sin reejecutarlos.
+- El frontend estable incorpora `useFormStatus`, validación de fecha/importe, advertencia de ficha duplicada y pruebas unitarias (con CI).
+- Se preservaron las 26 fichas antiguas que preceden a la nueva protección: no son necesariamente duplicados y no se eliminaron. Resolver duplicados reales requiere inspección y decisión explícita del dueño.
