@@ -14,14 +14,16 @@ export default function LoginPage() {
   const [checking, setChecking] = useState(true);
   const [signedInAs, setSignedInAs] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [continuar, setContinuar] = useState("/dashboard");
+  // Destino único validado desde el navegador, sin actualización sincrónica en un efecto.
+  const [continuar] = useState(() => {
+    if (typeof window === "undefined") return "/dashboard";
+    const pedido = new URLSearchParams(window.location.search).get("continuar");
+    return pedido && /^\/invitacion\/aceptar\?codigo=[0-9a-f]{64}$/.test(pedido)
+      ? pedido : "/dashboard";
+  });
 
   // Una sesión ya abierta no debe presentarse como un segundo login.
   useEffect(() => {
-    const pedido = new URLSearchParams(window.location.search).get("continuar");
-    if (pedido && /^\/invitacion\/aceptar\?codigo=[0-9a-f]{64}$/.test(pedido)) {
-      setContinuar(pedido);
-    }
     let active = true;
     const supabase = createClient();
     supabase.auth.getUser().then(({ data, error: sessionError }) => {
