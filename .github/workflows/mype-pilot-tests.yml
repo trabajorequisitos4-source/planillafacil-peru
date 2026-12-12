@@ -1,7 +1,7 @@
 name: Pruebas piloto MYPE
 on:
   push:
-    branches: [feature/sprint3-mype-piloto]
+    branches: [main, feature/sprint3-mype-piloto]
   pull_request:
     branches: [main]
 permissions:
