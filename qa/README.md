@@ -21,3 +21,11 @@ PG_URL=postgresql://... MAIL_DIR=/ruta/correos node qa/e2e-sprint1.js
 ```
 
 Deja las capturas y `resultados.json` en `capturas-sprint1/` (o en `CAPTURAS`).
+
+## Protección de ejecución
+
+Por seguridad, el script **solo permite por defecto URLs locales** (`localhost`, `127.0.0.1`) para la aplicación, Supabase y PostgreSQL. No lo ejecutes contra producción: crea cuentas, modifica permisos y el segundo factor.
+
+Solo para un **entorno remoto aislado de pruebas** verificado, puedes establecer `E2E_CONFIRMAR_BASE_DE_PRUEBAS=CONFIRMO` antes de ejecutarlo. Esta opción elimina el bloqueo local; no convierte por sí sola la base en un entorno seguro.
+
+`CAPTURAS` debe señalar una subcarpeta del directorio de ejecución. El script elimina recursivamente esa carpeta antes de generar nuevas capturas, por lo que nunca debe ser un directorio con archivos ajenos.
