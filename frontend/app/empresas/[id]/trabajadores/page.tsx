@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
+import {pilotoHabilitado} from "../../../../lib/mype/publicacion";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "../../../../lib/supabase/server";
 import { UUID, fechaPe, soles } from "../../../../lib/mensajes-sprint2";
@@ -52,7 +53,7 @@ async function Contenido({ params, searchParams }: Props) {
         <Encabezado grupo={`${empresa.razon_social} · RUC ${empresa.ruc}`} titulo="Trabajadores" texto={puedeEditar ? "Registra, busca y actualiza a tu personal." : "Tu rol (contador) permite consultar, no modificar."} />
       </div>
       <Avisos estado={estado} error={error} />
-      {process.env.MYPE_PILOTO_ENABLED === "true" && ["DUENO", "CONTADOR"].includes(String(rol)) && <Link className={botonPrimario + " inline-block"} href={`/empresas/${id}/planillas`}>Preparar planilla mensual</Link>}
+      {pilotoHabilitado() && ["DUENO", "CONTADOR"].includes(String(rol)) && <Link className={botonPrimario + " inline-block"} href={`/empresas/${id}/planillas`}>Preparar planilla mensual</Link>}
       <form role="search" className="flex flex-wrap gap-2" action={`/empresas/${id}/trabajadores`}>
         <label htmlFor="q" className="sr-only">Buscar por DNI o nombre</label>
         <input id="q" name="q" defaultValue={busqueda} placeholder="Buscar por DNI o nombre" className="w-full max-w-sm rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" />
