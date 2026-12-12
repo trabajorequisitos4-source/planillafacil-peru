@@ -102,6 +102,7 @@ async function Contenido({ params, searchParams }: Props) {
                 <input name="numero_documento" required maxLength={12} placeholder="45678912" className={campo} />
               </label>
             </div>
+            <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900">Identidad declarada: el formato del DNI no confirma su existencia ni titularidad. La consulta RENIEC requiere un servicio autorizado; no está conectada. No se envían datos a terceros.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className={etiqueta}>Nombres<input name="nombres" required minLength={2} maxLength={100} className={campo} /></label>
               <label className={etiqueta}>Apellidos<input name="apellidos" required minLength={2} maxLength={100} className={campo} /></label>

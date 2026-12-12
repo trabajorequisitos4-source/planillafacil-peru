@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
+import { rucFormatoValido, documentoFormatoValido } from "../../lib/mype/identidad";
 import { claveDeError, FECHA, UUID } from "../../lib/mensajes-sprint2";
 
 // Sprint 2 · RF004 Gestión de empresas y RF005 Gestión de trabajadores.
@@ -31,9 +32,9 @@ function datosEmpresa(form: FormData) {
 
 // HU013 · Registrar empresa con RUC y régimen
 export async function registrarEmpresa(form: FormData): Promise<void> {
-  const ruc = texto(form, "ruc", 11).replace(/\D/g, "");
+  const ruc = String(form.get("ruc") ?? "").trim();
   const d = datosEmpresa(form);
-  if (!/^\d{11}$/.test(ruc) || !d.valido) redirect("/empresas/nueva?error=ruc_invalido");
+  if (!rucFormatoValido(ruc) || !d.valido) redirect("/empresas/nueva?error=ruc_invalido");
   const supabase = await sesion();
   const { error } = await supabase.rpc("registrar_empresa", {
     p_ruc: ruc, p_razon_social: d.razon, p_regimen: d.regimen, p_fecha_remype: d.fecha,
@@ -89,6 +90,8 @@ export async function registrarTrabajador(form: FormData): Promise<void> {
   if (!UUID.test(empresa)) redirect("/empresas?error=datos");
   const base = `/empresas/${empresa}/trabajadores`;
   const tipo = texto(form, "tipo_documento", 3);
+  const numeroDocumento = String(form.get("numero_documento") ?? "").trim().toUpperCase();
+  if (!documentoFormatoValido(tipo,numeroDocumento)) redirect(`${base}?error=documento_formato#nuevo`);
   const fecha = texto(form, "fecha_ingreso", 10);
   const c = condiciones(form);
   if (!["DNI", "CE", "PAS"].includes(tipo) || !FECHA.test(fecha) || !Number.isFinite(c.sueldo) || !["ONP", "AFP"].includes(c.sistema)) {
@@ -96,7 +99,7 @@ export async function registrarTrabajador(form: FormData): Promise<void> {
   }
   const supabase = await sesion();
   const { error } = await supabase.rpc("registrar_trabajador", {
-    p_id_empresa: empresa, p_tipo_documento: tipo, p_numero_documento: texto(form, "numero_documento", 12).toUpperCase(),
+    p_id_empresa: empresa, p_tipo_documento: tipo, p_numero_documento: numeroDocumento,
     p_nombres: texto(form, "nombres", 100), p_apellidos: texto(form, "apellidos", 100), p_fecha_ingreso: fecha,
     p_tiene_hijos: form.get("tiene_hijos") === "on", p_cargo: c.cargo, p_sueldo: c.sueldo,
     p_sistema_pension: c.sistema, p_codigo_afp: c.afp, p_tipo_comision: c.comision,

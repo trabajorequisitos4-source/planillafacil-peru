@@ -11,3 +11,5 @@ test("extraordinario aumenta retención",()=>assert.equal(quinta({mes:1,uit,proy
 
 test("proyección automática enero",()=>assert.equal(proyectarQuinta({mes:1,uit,ingresosPrevios:0,gratificacionesRestantes:1200000,extrasYaPagadosMes:0,retencionesPrevias:[],retenidoEsteMes:0},500000,500000).retencion,25333));
 test("diciembre descuenta retención ya realizada ese mes",()=>assert.equal(proyectarQuinta({mes:12,uit,ingresosPrevios:5500000,gratificacionesRestantes:0,extrasYaPagadosMes:0,retencionesPrevias:[150000,...Array(10).fill(0)],retenidoEsteMes:10000},500000,500000).retencion,12000));
+
+test("escala configurable rechaza límites superpuestos o tasas fuera de rango",()=>{for(const regla of [{deduccion:0,topes:[100,100],tasasBp:[1,2,3]},{deduccion:0,topes:[100],tasasBp:[1,10001]}])assert.throws(()=>impuestoAnualQuinta(100000,uit,regla));});

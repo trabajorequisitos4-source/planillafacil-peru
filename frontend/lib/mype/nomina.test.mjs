@@ -21,3 +21,5 @@ test("rechaza inconsistencias entre periodo fiscal y mes tributario",()=>{
  assert.throws(()=>nomina({...e,periodo:"2026-11"}),/Periodo/);
  assert.throws(()=>nomina({...e,periodo:"2028-02",tributacion:{...e.tributacion,mes:2},dias:[{fecha:"2028-02-29",extraMin:30,tardanzaMin:0}]}),/Historial tributario incompleto/);
 });
+
+test("tasa EsSalud modificable en escenario aprobado",()=>assert.equal(nomina({...e,essaludBp:1000}).salud,18000));

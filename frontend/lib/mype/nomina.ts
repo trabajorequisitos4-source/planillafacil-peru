@@ -20,7 +20,7 @@ export function nomina(e:NominaEntrada){
  if(![e.sueldo,e.rmv,e.asignacionFamiliar,e.otrasRemuneraciones,e.sisAporte,e.otrosDescuentos].every(n=>valido(n))||e.rmv<=0||e.sueldo<e.rmv||!valido(e.jornadaMinutos,480)||e.jornadaMinutos<240||!valido(e.extra1Bp,10000)||e.extra1Bp<2500||!valido(e.extra2Bp,10000)||e.extra2Bp<3500||!valido(e.essaludBp,10000)||!valido(e.feriadosSinDescanso,31))throw Error("Bases o tasas inválidas");
  if(e.regimen!=="GENERAL_728"&&e.asignacionFamiliar!==0)throw Error("Asignación familiar especial requiere revisar derecho individual");
  if(e.salud!=="ESSALUD"&&!(e.salud==="SIS"&&e.regimen==="MICRO_REMYPE"))throw Error("Cobertura de salud no soportada");
- if(e.salud==="ESSALUD"&&e.essaludBp!==900||e.salud==="SIS"&&e.sisAporte<=0)throw Error("Aporte de salud no validado");
+ if(e.salud==="ESSALUD"&&e.essaludBp<=0||e.salud==="SIS"&&e.sisAporte<=0)throw Error("Aporte de salud no validado");
  const base=e.sueldo+e.asignacionFamiliar;
  const porMinuto=base/30/e.jornadaMinutos;
  const fechas=new Set<string>();let extra=0,tardanza=0;
