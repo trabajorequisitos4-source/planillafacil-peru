@@ -35,7 +35,7 @@ create policy mype_entradas_insertar on public.mype_entradas_piloto for insert t
 -- Serializa incluso los INSERT directos autorizados por RLS. Una simple
 -- consulta MAX(revision)+1 sin bloqueo puede colisionar con envíos paralelos.
 -- El candado es transaccional: PostgreSQL lo libera en COMMIT/ROLLBACK.
-create function public.mype_asignar_revision() returns trigger language plpgsql security invoker set search_path='' as $
+create function public.mype_asignar_revision() returns trigger language plpgsql security invoker set search_path='' as $mype_rev$
 declare
  v_revision integer;
  v_datos jsonb;
@@ -55,7 +55,7 @@ begin
  end if;
  new.revision:=coalesce(v_revision,0)+1;
  return new;
-end $;
+end $mype_rev$;
 revoke all on function public.mype_asignar_revision() from public,anon,authenticated;
 create trigger mype_revision before insert on public.mype_entradas_piloto for each row execute function public.mype_asignar_revision();
 create function public.mype_registrar_entrada(p_empresa uuid,p_periodo date,p_trabajador uuid,p_datos jsonb)
