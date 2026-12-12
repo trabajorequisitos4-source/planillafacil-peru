@@ -1,6 +1,7 @@
 -- Solo CI tras fixture y propuestas; no datos reales.
 do $$ begin
- if (select count(*) from public.parametros_laborales_versiones)<>18 then raise exception 'Se esperaban 18 versiones propuestas'; end if;
+ if (select count(*) from public.parametros_laborales_versiones)<>28 then raise exception 'Se esperaban 28 versiones propuestas'; end if;
+ if (select count(*) from public.parametros_laborales_versiones where codigo like 'QUINTA_%' and vigencia_desde='2026-01-01' and vigencia_hasta='2027-01-01')<>10 then raise exception 'Escala tributaria anual incompleta'; end if;
  if exists(select 1 from public.parametros_laborales_versiones where estado<>'PENDIENTE') then raise exception 'No se permite aprobación automática'; end if;
 end $$;
 set role authenticated;

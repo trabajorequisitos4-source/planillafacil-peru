@@ -24,6 +24,10 @@ async function Contenido({ searchParams }: Props) {
           <span className="mt-1 block text-xs font-normal text-slate-500">11 dígitos. El sistema comprueba el dígito verificador.</span>
         </label>
         <CamposEmpresa />
+        <aside className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <strong>Verificación empresarial pendiente</strong>
+          <p>Comprueba el RUC, razón social, estado ACTIVO y condición HABIDO en <a className="underline" href="https://www.gob.pe/565-consulta-de-ruc/565-consultar-el-estado-del-ruc" target="_blank" rel="noopener noreferrer">SUNAT</a> y, si corresponde, la inscripción en <a className="underline" href="https://www.gob.pe/279-registro-de-la-micro-y-pequena-empresa-remype" target="_blank" rel="noopener noreferrer">REMYPE</a>. El formato válido no acredita existencia ni representación. No se realiza consulta automática todavía.</p>
+        </aside>
         <p className="text-xs text-slate-500">Al registrarla quedarás como dueño. La empresa empieza «pendiente de verificación»: puedes registrar a tus trabajadores, pero las nóminas reales se habilitan después de verificarla.</p>
         <button type="submit" className={botonPrimario}>Registrar empresa</button>
       </form>

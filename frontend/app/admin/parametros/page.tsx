@@ -100,7 +100,7 @@ async function Contenido({ searchParams }: Props) {
                       </p>
                       <p className="mt-2 text-lg font-semibold">
                         Valor: {p.valor}
-                        {["AFP_TOPE_SEGURO","RMV_MYPE","UIT_MYPE"].includes(p.codigo) ? " soles" : " %"}
+                        {(["AFP_TOPE_SEGURO","RMV_MYPE","UIT_MYPE","QUINTA_DEDUCCION"].includes(p.codigo)||p.codigo.startsWith("QUINTA_TOPE_")) ? " soles" : " %"}
                       </p>
                       <p className="mt-2 text-sm">
                         Desde: {p.vigencia_desde} · Hasta (exclusiva): {p.vigencia_hasta ?? "sin límite"}
