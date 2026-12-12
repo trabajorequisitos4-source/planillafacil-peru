@@ -29,13 +29,11 @@ const notas = [
 export default function InteractiveDashboardPreview() {
   const [vista, setVista] = useState<Vista>("inicio");
   const [automatico, setAutomatico] = useState(true);
-  const [cargando, setCargando] = useState(false);
   const [busqueda, setBusqueda] = useState("");
 
   // La animación es una representación: nunca consulta datos reales de Supabase.
   useEffect(() => {
     if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setAutomatico(false);
       return;
     }
     if (!automatico) return;
@@ -48,12 +46,6 @@ export default function InteractiveDashboardPreview() {
     }, 5200);
     return () => window.clearInterval(id);
   }, [automatico]);
-
-  useEffect(() => {
-    setCargando(true);
-    const id = window.setTimeout(() => setCargando(false), 420);
-    return () => window.clearTimeout(id);
-  }, [vista]);
 
   function cambiarVista(key: Vista) {
     setVista(key);
@@ -92,11 +84,6 @@ export default function InteractiveDashboardPreview() {
               </button>
             </div>
             <div className="relative min-h-[375px]" aria-live="off">
-              {cargando && (
-                <div className="pointer-events-none absolute right-0 top-0 z-10 flex items-center gap-2 rounded-full bg-[#eef0ff] px-3 py-1.5 text-[10px] font-semibold text-[#4a55db]" role="status">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#4a55db]" /> Consultando ejemplo...
-                </div>
-              )}
               <div key={vista} className="demo-page-transition">
                 {vista === "inicio" && (
                   <>
