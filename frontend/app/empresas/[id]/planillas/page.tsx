@@ -22,6 +22,17 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
  const supabase = await createClient();
  const {data:{user},error:authError} = await supabase.auth.getUser();
  if (authError || !user) redirect("/login");
+ if (process.env.MYPE_PILOTO_ENABLED !== "true") {
+   return <main className="mx-auto max-w-3xl space-y-4 px-4 py-12">
+     <h1 className="text-2xl font-bold">Piloto de nóminas en preparación</h1>
+     <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+       El motor MYPE todavía requiere validar tasas, historial laboral, asistencia,
+       beneficios y cierre mensual. No se pueden calcular ni guardar nóminas empresariales
+       desde esta versión.
+     </p>
+     <Link className="text-indigo-700 underline" href={`/empresas/${id}/trabajadores`}>Volver a trabajadores</Link>
+   </main>;
+ }
  const {data:rol,error:rolError} = await supabase.rpc("mi_rol_en_empresa",{p_id_empresa:id});
  if (rolError || !["DUENO","CONTADOR"].includes(String(rol))) notFound();
  const {data:empresa,error:empresaError} = await supabase.from("empresas").select("razon_social,regimen_empresa").eq("id_empresa",id).maybeSingle();
