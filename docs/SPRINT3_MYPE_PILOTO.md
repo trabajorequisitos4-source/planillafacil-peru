@@ -4,7 +4,7 @@
 
 Las calculadoras de nómina, quinta categoría, pensiones, beneficios, liquidaciones y PDF de simulación están implementadas como **piloto**, no como módulo oficial de pago de planillas. Se ejecutan con entradas en céntimos y tasas explícitas o versiones aprobadas. El servicio de producción no dispone aún de datos de trabajadores empresariales reales ni parámetros MYPE completos aprobados.
 
-**El piloto se encuentra desactivado por defecto en el servidor.** Para habilitar sus páginas y Server Actions en un entorno aislado, configurar `MYPE_PILOTO_ENABLED=true` solo después de revisar sus riesgos. Si la variable no existe o tiene cualquier otro valor, la ruta `/empresas/[id]/planillas` muestra un aviso de indisponibilidad, la Server Action rechaza cálculos y no aparece el enlace desde trabajadores.
+**El piloto se encuentra desactivado por defecto en el servidor y además bloqueado permanentemente en Vercel Production.** Para habilitar sus páginas y Server Actions en un entorno aislado de pruebas, configurar `MYPE_PILOTO_ENABLED=true` solo después de revisar sus riesgos y siempre fuera de Production. Aunque la variable se active por error en Production, la ruta y la acción seguirán bloqueadas. Si la variable no existe o tiene cualquier otro valor, la ruta `/empresas/[id]/planillas` muestra un aviso de indisponibilidad, la Server Action rechaza cálculos y no aparece el enlace desde trabajadores.
 
 **No configurar esa variable en Vercel Production.** Esta bandera es un mecanismo de publicación, no una autorización suficiente para operar planillas reales.
 
@@ -21,7 +21,7 @@ Las calculadoras de nómina, quinta categoría, pensiones, beneficios, liquidaci
 ## QA automatizada
 
 `.github/workflows/mype-pilot-tests.yml` ejecuta:
-1. Tests Node de cálculos puros y entradas inválidas, incluidas fechas y topes.
+1. Tests Node de cálculos puros y entradas inválidas, incluidas fechas, topes y el bloqueo de publicación en Production.
 2. PostgreSQL 16 desechable: propuestas de tablas y parámetros (en estado PENDIENTE), RLS/roles/MFA, revisiones secuenciales e inmutables.
 3. `db/tests/mype_piloto_concurrencia.sh`: 10 envíos paralelos idénticos producen **una** revisión; luego 10 envíos diferentes generan revisiones 2–11 sin pérdidas.
 
