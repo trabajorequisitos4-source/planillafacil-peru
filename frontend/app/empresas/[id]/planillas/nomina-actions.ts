@@ -1,5 +1,6 @@
 "use server";
 import {createClient} from "../../../../lib/supabase/server";
+import {pilotoHabilitado} from "../../../../lib/mype/publicacion";
 import {UUID} from "../../../../lib/mensajes-sprint2";
 import {limitesMes,seleccionarVigencia,type Vigencia} from "../../../../lib/mype/periodo";
 import {parametroVigente,type Parametro} from "../../../../lib/mype/parametros";
@@ -11,7 +12,7 @@ function texto(f:FormData,k:string,max=2000){const v=f.get(k);if(typeof v!=="str
 function monto(s:string){if(!/^\d{1,8}(\.\d{1,2})?$/.test(s))throw Error("Importe inválido");return Math.round(Number(s)*100);}
 function entero(s:string){if(!/^\d{1,4}$/.test(s))throw Error("Entero inválido");return Number(s);}
 export async function calcularNominaEmpresarial(_prev:Resultado,f:FormData):Promise<Resultado>{
- if (process.env.MYPE_PILOTO_ENABLED !== "true") return {error:"Motor MYPE experimental no habilitado."};
+ if (!pilotoHabilitado()) return {error:"Motor MYPE experimental no habilitado."};
  try{
  const id=texto(f,"empresa",36),trabajador=texto(f,"trabajador",36),periodo=texto(f,"periodo",7),lim=limitesMes(periodo);
  if(!UUID.test(id)||!UUID.test(trabajador)||!lim)throw Error("Empresa, trabajador o periodo inválido");
