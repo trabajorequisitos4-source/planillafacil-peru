@@ -70,7 +70,7 @@ async function Contenido({ searchParams }: Props) {
         <Link href="/admin/parametros-legales" className="ml-5 text-blue-700 underline">Parámetros legales (RMV, UIT)</Link>
         <h1 className="mt-6 text-3xl font-bold">Revisión de tasas laborales</h1>
         <p className="mt-2 text-slate-600">
-          Antes de aprobar, comprueba el documento oficial, el porcentaje,
+          Antes de aprobar, comprueba el documento oficial, el valor y su unidad,
           la administradora y las fechas. La aprobación es irreversible en esta fase.
         </p>
         {estado === "aprobada" && (
@@ -100,7 +100,7 @@ async function Contenido({ searchParams }: Props) {
                       </p>
                       <p className="mt-2 text-lg font-semibold">
                         Valor: {p.valor}
-                        {p.codigo === "AFP_TOPE_SEGURO" ? " soles" : " %"}
+                        {["AFP_TOPE_SEGURO","RMV_MYPE","UIT_MYPE"].includes(p.codigo) ? " soles" : " %"}
                       </p>
                       <p className="mt-2 text-sm">
                         Desde: {p.vigencia_desde} · Hasta (exclusiva): {p.vigencia_hasta ?? "sin límite"}
