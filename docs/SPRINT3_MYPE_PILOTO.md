@@ -1,22 +1,43 @@
-# Sprint 3 — piloto MYPE
+# PlanillaFácil Perú — Sprint 3, piloto MYPE (12/12/2026)
 
-Base: 7bef6952212654745e3be0759e8a5992e1794c3f. No modificar producción ni el entorno demo.
+## Estado real
 
-## Alcance
-Micro y pequeña empresa peruana, con régimen laboral efectivo acreditado por trabajador. Conservar régimen general para derechos adquiridos y compatibilidad futura; bloquear casos especiales no soportados. No inferir régimen por tamaño ni por declaración REMYPE sin verificación.
+Las calculadoras de nómina, quinta categoría, pensiones, beneficios, liquidaciones y PDF de simulación están implementadas como **piloto**, no como módulo oficial de pago de planillas. Se ejecutan con entradas en céntimos y tasas explícitas o versiones aprobadas. El servicio de producción no dispone aún de datos de trabajadores empresariales reales ni parámetros MYPE completos aprobados.
 
-## Integración
-Reutilizar empresas, empresa_usuarios, trabajadores, historial_laboral y parametros_laborales_versiones. Resolver vigencias por periodo y bloquear huecos, solapamientos, cambios intramensuales no soportados y parámetros sin aprobación. No reutilizar IDs ni datos de demo en empresas. Separar reglas por régimen, concepto y vigencia. Importes monetarios en numeric, snapshots inmutables y aislamiento por empresa.
+**El piloto se encuentra desactivado por defecto en el servidor.** Para habilitar sus páginas y Server Actions en un entorno aislado, configurar `MYPE_PILOTO_ENABLED=true` solo después de revisar sus riesgos. Si la variable no existe o tiene cualquier otro valor, la ruta `/empresas/[id]/planillas` muestra un aviso de indisponibilidad, la Server Action rechaza cálculos y no aparece el enlace desde trabajadores.
 
-## Criterios de aceptación
-- Registro de empresa y trabajador existente sin regresiones.
-- Previsualización mensual con sueldo, ONP/AFP, aportes empresariales, asignación familiar y quinta cuando corresponda; sin asumir cero ante datos faltantes.
-- CTS, gratificación y vacaciones según régimen efectivo y derechos adquiridos; bloquear supuestos no soportados.
-- Permisos por empresa y rol, pruebas de acceso cruzado y de revocación.
-- Parámetros legales contrastados con fuentes oficiales y aprobados antes de calcular.
-- Pruebas con datos sintéticos, casos límite, redondeo, idempotencia y cambios de vigencia.
-- Boleta de prueba marcada SIMULACIÓN, sin emisión oficial ni pagos.
-- Validación de navegador y base aislada antes de integrar o desplegar producción.
+**No configurar esa variable en Vercel Production.** Esta bandera es un mecanismo de publicación, no una autorización suficiente para operar planillas reales.
 
-## Estado
-Documento de alcance, no implementación del motor ni certificación legal. Pendiente identificar entorno de pruebas aislado y ejecutar regresión de sprints 1 y 2.
+## Funciones implementadas y límites
+
+- Nómina mensual completa para personas cuyo historial laboral cubre todo el mes y cuyo régimen efectivo se conoce; rechaza meses parciales, cambios de régimen intramensuales, cobertura especial y asistencia incompleta.
+- Parámetros versionados **aprobados**, vigentes durante todo el mes y con fuente HTTPS; bloquea valores ausentes o ambiguos.
+- Cálculos de ONP/AFP, salud declarada, horas extra, tardanzas, feriados y quinta con importes enteros en céntimos; **pendiente validación contable y fiscal de escenarios reales**.
+- Simulador, lote, beneficios, liquidación y boleta PDF rotulada como documento **NO OFICIAL**.
+- Borradores de entradas declaradas (propuesta SQL no aplicada a Supabase principal), con RLS, control MFA cuando el usuario lo configuró, auditoría de quién guardó y revisiones inmutables.
+- Los reintentos de guardar exactamente la **misma última entrada** devuelven su revisión sin duplicarla. Guardados distintos crean una nueva revisión; un bloqueo transaccional evita que dos solicitudes paralelas reutilicen el mismo número.
+- Las fechas de incidencias deben existir y pertenecer al **mismo año y mes** del cálculo. Se rechazan días fuera del calendario, otro año y duplicados.
+
+## QA automatizada
+
+`.github/workflows/mype-pilot-tests.yml` ejecuta:
+1. Tests Node de cálculos puros y entradas inválidas, incluidas fechas y topes.
+2. PostgreSQL 16 desechable: propuestas de tablas y parámetros (en estado PENDIENTE), RLS/roles/MFA, revisiones secuenciales e inmutables.
+3. `db/tests/mype_piloto_concurrencia.sh`: 10 envíos paralelos idénticos producen **una** revisión; luego 10 envíos diferentes generan revisiones 2–11 sin pérdidas.
+
+Los scripts de CI utilizan únicamente UUID y correos ficticios. No prueban el envío de correos ni el cierre contable de una nómina de producción.
+
+## Pendiente antes de habilitar cálculo a usuarios
+
+1. **Validación normativa peruana:** tasas aprobadas y casos completos de beneficios, cese, obligaciones y boletas con fuentes oficiales, vigencias y responsable; no inventar parámetros.
+2. **Trazabilidad de datos:** reemplazar capturas manuales por asistencia, retenciones, feriados, licencias, gratificaciones y subsidios conciliados con registros del sistema.
+3. **Borradores completos:** persistir resultado calculado como snapshot reproducible y controlar empresas, trabajadores, fechas y revisión de entrada; no permitir cambios de datos después de aprobar.
+4. **Cierre y reportes:** flujo borrador → revisión → aprobación → cierre, reintentos y rollback seguro, reportes por trabajador y empresa; validación contable y cálculo por periodo.
+5. **Seguridad integral:** restauración limpia de migraciones, E2E con dos empresas y roles, revocación de acceso, archivos privados, logs, Vercel protegido.
+6. **Revisión humana:** contador responsable debe validar la normativa y una cuenta empresarial de pruebas debe recorrer el flujo en navegador antes de activar la bandera.
+
+## Estado de Supabase y migraciones
+
+`db/proposals/mype_borradores_inmutables.sql` y `db/proposals/mype_parametros_*.sql` son **propuestas**, no migraciones aprobadas. No se ejecutaron en Supabase principal. La base principal conserva sus datos históricos; este piloto se prueba solo en PostgreSQL desechable de GitHub Actions.
+
+Referencias: [PR #22](https://github.com/trabajorequisitos4-source/planillafacil-peru/pull/22), [issue #27](https://github.com/trabajorequisitos4-source/planillafacil-peru/issues/27).
