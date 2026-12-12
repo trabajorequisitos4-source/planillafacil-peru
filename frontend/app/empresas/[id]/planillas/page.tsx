@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {pilotoHabilitado} from "../../../../lib/mype/publicacion";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Simulador from "./simulador";
@@ -22,7 +23,7 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
  const supabase = await createClient();
  const {data:{user},error:authError} = await supabase.auth.getUser();
  if (authError || !user) redirect("/login");
- if (process.env.MYPE_PILOTO_ENABLED !== "true") {
+ if (!pilotoHabilitado()) {
    return <main className="mx-auto max-w-3xl space-y-4 px-4 py-12">
      <h1 className="text-2xl font-bold">Piloto de nóminas en preparación</h1>
      <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
