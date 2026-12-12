@@ -3,7 +3,7 @@ import {createClient} from "../../../../lib/supabase/server";
 import {pilotoHabilitado} from "../../../../lib/mype/publicacion";
 import {UUID} from "../../../../lib/mensajes-sprint2";
 import {limitesMes,seleccionarVigencia,type Vigencia} from "../../../../lib/mype/periodo";
-import {parametroVigente,type Parametro} from "../../../../lib/mype/parametros";
+import {seleccionarParametroVigente,type Parametro} from "../../../../lib/mype/parametros";
 import {nomina,type NominaEntrada} from "../../../../lib/mype/nomina";
 type Resultado={error?:string;resultado?:ReturnType<typeof nomina>;versiones?:string[];revision?:number;aviso?:string;documento?:{periodo:string;empresa:string;trabajador:string}};
 type Historial=Vigencia & {id_historial:string;sueldo_basico:number;regimen_trabajador:NominaEntrada["regimen"];sistema_pension:string;codigo_afp:string|null;tipo_comision:string|null};
@@ -33,7 +33,7 @@ export async function calcularNominaEmpresarial(_prev:Resultado,f:FormData):Prom
  const {data:tasas,error}=await supabase.from("parametros_laborales_versiones").select("id_version,codigo,alcance,estado,valor,vigencia_desde,vigencia_hasta,fuente_url,parametros_laborales!inner(activo)").eq("parametros_laborales.activo",true).eq("estado","APROBADO").in("codigo",codigos).lte("vigencia_desde",lim.fin).or("vigencia_hasta.is.null,vigencia_hasta.gt."+lim.inicio);
  if(error)return {error:"No se pudieron consultar los parámetros aprobados"};
  const versiones:string[]=[];
- const valor=(codigo:string,alcance="GENERAL")=>{const filas=(tasas??[]) as Version[];const v=parametroVigente(filas,codigo,alcance,lim.inicio,lim.fin);const fila=filas.find(p=>p.codigo===codigo&&p.alcance===alcance&&p.vigencia_desde<=lim.inicio&&(!p.vigencia_hasta||p.vigencia_hasta>lim.fin));if(!fila)throw Error("Versión no encontrada");versiones.push(fila.id_version);return v;};
+ const valor=(codigo:string,alcance="GENERAL")=>{const {parametro,valor}=seleccionarParametroVigente((tasas??[]) as Version[],codigo,alcance,lim.inicio,lim.fin);if(!UUID.test(parametro.id_version))throw Error("Versión no encontrada");versiones.push(parametro.id_version);return valor;};
  const bp=(c:string,a="GENERAL")=>Math.round(valor(c,a)*100);
  let pension:NominaEntrada["pension"];
  if(h.sistema_pension==="ONP")pension={sistema:"ONP",tasa:bp("ONP_TASA")};
