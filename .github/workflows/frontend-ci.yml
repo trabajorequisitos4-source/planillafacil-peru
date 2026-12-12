@@ -45,6 +45,8 @@ jobs:
         run: npm ci
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+      - name: Test registration validation
+        run: npm run test:demo
       - name: Lint
         run: npm run lint
       - name: Build
