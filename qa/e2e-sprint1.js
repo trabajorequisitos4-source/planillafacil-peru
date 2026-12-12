@@ -8,17 +8,30 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const crypto = require('crypto');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
+const path = require('path');
 
 const B = process.env.BASE_URL || 'http://localhost:3000';
 const SB = process.env.SUPABASE_URL || 'http://localhost:54321';
 const ANON = process.env.SUPABASE_ANON_KEY || 'sb_publishable_local';
 const MAIL = process.env.MAIL_DIR || '/tmp/sb/mail';
 const CAP = process.env.CAPTURAS || 'capturas-sprint1';
+const PG = process.env.PG_URL || 'postgresql://postgres@localhost:5433/pfsb2';
+// Este test crea/cambia cuentas y roles. Por defecto solo se ejecuta contra
+// servicios locales y NUNCA contra una BD de producción por accidente.
+const loopback = (url) => ['localhost', '127.0.0.1', '::1'].includes(new URL(url).hostname);
+if (![B, SB, PG].every(loopback) && process.env.E2E_CONFIRMAR_BASE_DE_PRUEBAS !== 'CONFIRMO') {
+  throw new Error('E2E bloqueado: solo servicios locales. Para un entorno remoto AISLADO de pruebas, define E2E_CONFIRMAR_BASE_DE_PRUEBAS=CONFIRMO. No uses producción.');
+}
+// No aceptar borrado recursivo de carpetas arbitrarias desde CAPTURAS.
+const carpeta = path.resolve(CAP);
+if (!carpeta.startsWith(process.cwd() + path.sep)) {
+  throw new Error('CAPTURAS debe apuntar a una subcarpeta del directorio de trabajo.');
+}
 fs.rmSync(CAP, { recursive: true, force: true });
 fs.mkdirSync(CAP, { recursive: true });
 const resultados = [];
-const psql = (sql) => execSync(`psql "${process.env.PG_URL || 'postgresql://postgres@localhost:5433/pfsb2'}" -At -v ON_ERROR_STOP=1`, { input: sql }).toString().trim();
+const psql = (sql) => execFileSync('psql', ['--dbname', PG, '-At', '-v', 'ON_ERROR_STOP=1'], { input: sql }).toString().trim();
 
 function totp(secreto) {
   const alf = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
