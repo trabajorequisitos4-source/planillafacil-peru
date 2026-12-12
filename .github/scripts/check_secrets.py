@@ -26,6 +26,11 @@ def git(*args: str) -> bytes:
 
 
 def looks_sensitive(line: str) -> bool:
+    # Única excepción: contraseña ficticia e inservible del servicio postgres
+    # desechable utilizado por CI. Se compara TODA la línea para no permitir
+    # ignorar un secreto real por mencionar "fixture" en su entorno.
+    if re.fullmatch(r"\s*POSTGRES_PASSWORD:\s*fixture-local-sin-secretos\s*", line):
+        return False
     return any(pattern.search(line) for pattern in PATTERNS)
 
 
