@@ -41,3 +41,9 @@ Los scripts de CI utilizan únicamente UUID y correos ficticios. No prueban el e
 `db/proposals/mype_borradores_inmutables.sql` y `db/proposals/mype_parametros_*.sql` son **propuestas**, no migraciones aprobadas. No se ejecutaron en Supabase principal. La base principal conserva sus datos históricos; este piloto se prueba solo en PostgreSQL desechable de GitHub Actions.
 
 Referencias: [PR #22](https://github.com/trabajorequisitos4-source/planillafacil-peru/pull/22), [issue #27](https://github.com/trabajorequisitos4-source/planillafacil-peru/issues/27).
+
+## Refuerzo de publicación y trazabilidad
+
+- La bandera del piloto sólo habilita un Vercel Preview identificado o un entorno local con NODE_ENV=development. Un despliegue productivo sin VERCEL_ENV, o un entorno desconocido, queda bloqueado.
+- El motor obtiene el valor y el identificador de la misma versión normativa seleccionada; no realiza una segunda búsqueda independiente. Rechaza valores nulos, booleanos y fuentes HTTPS malformadas. Esto no sustituye la aprobación de la fuente ni una revisión contable.
+- Se agregan regresiones unitarias. No se modifican tasas, tablas ni datos de producción.
