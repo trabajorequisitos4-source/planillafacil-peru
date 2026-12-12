@@ -36,7 +36,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/login" className="rounded-xl bg-[#4a55db] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_25px_rgba(74,85,219,.2)] transition hover:bg-[#3943bf]">Comenzar demostración</Link>
-            <a href="#demostracion" className="rounded-xl border border-[#d8dbe4] bg-white px-7 py-4 text-sm font-semibold text-[#343949] transition hover:border-[#4a55db]">Conocer la plataforma</a>
+            <Link href="/laboratorio-contable" className="rounded-xl border border-[#d8dbe4] bg-white px-7 py-4 text-sm font-semibold text-[#343949] transition hover:border-[#4a55db]">Laboratorio para contadores</Link>
           </div>
           <p className="mt-3 text-xs text-[#8b8e9c]">Acceso con cuenta autorizada · Sin pagos laborales reales</p>
 
