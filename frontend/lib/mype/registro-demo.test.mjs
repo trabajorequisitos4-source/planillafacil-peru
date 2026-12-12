@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {fechaIngresoValida,sueldoDemoValido,claveDemo} from "./registro-demo.ts";
+test("rechaza Edad Media, futuro, fecha inexistente y formato",()=>{for(const f of ["1155-03-12","1949-12-31","2026-12-06","2026-02-30","2026-2-01",""])assert.equal(fechaIngresoValida(f,"2026-12-05"),false);});
+test("acepta fechas históricas razonables y bisiesto",()=>{for(const f of ["1950-01-01","2011-11-11","2024-02-29","2026-12-05"])assert.equal(fechaIngresoValida(f,"2026-12-05"),true);});
+test("sueldo estrictamente positivo y hasta dos decimales",()=>{for(const s of ["0","-1","1.234","NaN","1e3","1000001",""])assert.equal(sueldoDemoValido(s),false);assert.equal(sueldoDemoValido("477"),true);assert.equal(sueldoDemoValido("1500.25"),true);});
+test("misma ficha ignorando mayúsculas y espacios",()=>{const a={nombres:"Pepe",apellidos:"Pérez",cargo:"Profesor",sueldo:1100,fecha_ingreso:"2011-11-11"};assert.equal(claveDemo(a),claveDemo({...a,nombres:"  PEPE ",sueldo:"1100.00"}));assert.notEqual(claveDemo(a),claveDemo({...a,cargo:"Auxiliar"}));});
