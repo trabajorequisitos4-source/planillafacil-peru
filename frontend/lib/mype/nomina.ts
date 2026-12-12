@@ -1,7 +1,9 @@
 import {calcularPension} from "./pension.ts";
+import {limitesMes} from "./periodo.ts";
 import {quinta,proyectarQuinta,type QuintaEntrada,type QuintaProyeccion} from "./quinta.ts";
 type Pension=Parameters<typeof calcularPension>[0] extends infer T?T extends {bruto:number}?Omit<T,"bruto">:never:never;
 export type NominaEntrada={
+ periodo:string; // AAAA-MM, mismo año/mes que todas las incidencias y la quinta categoría.
  regimen:"MICRO_REMYPE"|"PEQUENA_REMYPE"|"GENERAL_728";remypeValidado:boolean;derechosRevisados:boolean;
  sueldo:number;rmv:number;jornadaMinutos:number;mesCompleto:boolean;asistenciaRevisada:boolean;
  dias: {fecha:string;extraMin:number;tardanzaMin:number}[];
@@ -12,6 +14,8 @@ export type NominaEntrada={
 };
 export function nomina(e:NominaEntrada){
  const valido=(n:number,max=1e9)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+ const limites=limitesMes(e.periodo);
+ if(!limites||Number(e.periodo.slice(5))!==e.tributacion.mes||!Array.isArray(e.dias))throw Error("Periodo y asistencia incompatibles");
  if(!["MICRO_REMYPE","PEQUENA_REMYPE","GENERAL_728"].includes(e.regimen)||!e.derechosRevisados||e.regimen!=="GENERAL_728"&&!e.remypeValidado||!e.mesCompleto||!e.asistenciaRevisada)throw Error("Falta validar régimen, derechos o asistencia; mes parcial requiere revisión");
  if(![e.sueldo,e.rmv,e.asignacionFamiliar,e.otrasRemuneraciones,e.sisAporte,e.otrosDescuentos].every(n=>valido(n))||e.rmv<=0||e.sueldo<e.rmv||!valido(e.jornadaMinutos,480)||e.jornadaMinutos<240||!valido(e.extra1Bp,10000)||e.extra1Bp<2500||!valido(e.extra2Bp,10000)||e.extra2Bp<3500||!valido(e.essaludBp,10000)||!valido(e.feriadosSinDescanso,31))throw Error("Bases o tasas inválidas");
  if(e.regimen!=="GENERAL_728"&&e.asignacionFamiliar!==0)throw Error("Asignación familiar especial requiere revisar derecho individual");
@@ -20,9 +24,9 @@ export function nomina(e:NominaEntrada){
  const base=e.sueldo+e.asignacionFamiliar;
  const porMinuto=base/30/e.jornadaMinutos;
  const fechas=new Set<string>();let extra=0,tardanza=0;
- if(e.dias.length>31)throw Error("Asistencia excede mes");
+ if(e.dias.length>Number(limites.fin.slice(-2)))throw Error("Asistencia excede días reales del mes");
  for(const d of e.dias){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)||Number(d.fecha.slice(5,7))!==e.tributacion.mes||fechas.has(d.fecha)||!valido(d.extraMin,960)||!valido(d.tardanzaMin,e.jornadaMinutos))throw Error("Incidencia inválida o duplicada");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)||d.fecha<limites.inicio||d.fecha>limites.fin||fechas.has(d.fecha)||!valido(d.extraMin,960)||!valido(d.tardanzaMin,e.jornadaMinutos))throw Error("Incidencia inválida o duplicada");
   fechas.add(d.fecha);
   extra+=porMinuto*(Math.min(d.extraMin,120)*(10000+e.extra1Bp)+Math.max(0,d.extraMin-120)*(10000+e.extra2Bp))/10000;
   tardanza+=porMinuto*d.tardanzaMin;
