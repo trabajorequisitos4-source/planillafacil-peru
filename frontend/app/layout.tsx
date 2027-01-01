@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Familjen_Grotesk, Figtree, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AppNavigation from "../components/app-navigation";
 import ThemeToggle from "../components/theme-toggle";
 
-const appSans = Plus_Jakarta_Sans({
+const display = Familjen_Grotesk({
+  variable: "--font-title",
+  subsets: ["latin"],
+});
+
+const appSans = Figtree({
   variable: "--font-app",
   subsets: ["latin"],
 });
@@ -25,7 +30,7 @@ const temaInicial = `try{var t=localStorage.getItem("tema")||(matchMedia("(prefe
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" suppressHydrationWarning className={`${appSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="es" suppressHydrationWarning className={`${appSans.variable} ${display.variable} ${geistMono.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
       </head>

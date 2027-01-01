@@ -87,33 +87,20 @@ export default function LoginPage() {
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[24px] border border-line bg-surface shadow-[0_22px_70px_rgba(39,49,94,.08)]">
         <header className="flex items-center justify-between border-b border-line px-6 py-5 sm:px-10">
           <Link href="/" className="flex items-center gap-3 text-lg font-extrabold tracking-tight">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-xl italic text-white">P</span>
-            PlanillaFácil<span className="text-brand">.</span>
+            <span className="font-display text-xl font-bold">PlanillaFácil<span className="text-brand"> Perú</span></span>
           </Link>
           <Link href="/" className="text-sm font-semibold text-brand hover:underline">← Volver a la portada</Link>
         </header>
         <div className="grid min-h-[620px] lg:grid-cols-[1fr_1fr]">
-          <aside className="relative hidden overflow-hidden bg-brand-soft p-12 lg:flex lg:flex-col lg:justify-center">
-            <div aria-hidden="true" className="absolute -right-24 -top-20 h-72 w-72 rounded-full bg-brand-soft blur-3xl" />
-            <div className="relative">
-              <p className="text-xs font-extrabold uppercase tracking-[.17em] text-brand">Tu espacio de trabajo</p>
-              <h1 className="mt-5 text-[clamp(2.6rem,3.7vw,4rem)] font-extrabold leading-[1.13] tracking-[-.05em]">
-                Organiza tu equipo.<span className="block text-brand">Aprende sin complicarte.</span>
-              </h1>
-              <p className="mt-6 max-w-md text-base leading-7 text-muted">
-                Revisa trabajadores, asistencia y conceptos de planilla desde una sola plataforma de demostración.
-              </p>
-              <div className="mt-10 max-w-md rounded-2xl border border-line bg-surface p-6 shadow-sm">
-                <p className="text-sm font-bold">Tu próximo paso</p>
-                <p className="mt-2 text-sm text-muted">Inicia sesión y continúa donde dejaste tu demostración.</p>
-                <div className="mt-5 h-2 overflow-hidden rounded-full bg-brand-soft"><div className="h-full w-2/3 rounded-full bg-brand" /></div>
-                <p className="mt-3 text-[11px] text-muted">Vista ilustrativa · Sin datos reales</p>
-              </div>
+          <aside className="hidden bg-[#0b3d30] p-12 text-white lg:flex lg:flex-col lg:justify-center lg:gap-12">
+            <div>
+              <h1 className="text-[clamp(2.75rem,4.4vw,4.5rem)] font-bold leading-[1.05]">El mes no se cierra <span className="text-[#ffd447]">solo.</span></h1>
+              <p className="mt-6 max-w-md text-lg leading-8 text-[#d5e8e0]">Entra y continúa donde quedaste: novedades, planilla, boletas y archivos.</p>
             </div>
+            <p className="text-sm text-[#b9d3c8]">Proyecto educativo en desarrollo</p>
           </aside>
           <section className="flex items-center justify-center px-6 py-16 sm:px-12">
             <div className="w-full max-w-[410px]">
-              <div className="mb-7 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-2xl font-extrabold text-brand">↗</div>
               <h2 className="text-3xl font-extrabold tracking-[-.035em]">Bienvenido a PlanillaFácil</h2>
               <p className="mt-3 text-sm leading-6 text-muted">Ingresa para continuar con tu espacio de práctica.</p>
               {checking ? (
@@ -137,14 +124,13 @@ export default function LoginPage() {
                   <div>
                     <div className="flex justify-between gap-2">
                       <label htmlFor="clave" className="text-sm font-semibold">Contraseña</label>
-                      <span className="text-xs text-slate-400">Acceso seguro</span>
                     </div>
                     <div className="relative mt-2">
                       <input id="clave" name="password" type={visible?"text":"password"} required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Tu contraseña" className="w-full rounded-xl border border-line bg-surface p-3.5 pr-20 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"/>
                       <button type="button" onClick={()=>setVisible(v=>!v)} aria-label={visible?"Ocultar contraseña":"Mostrar contraseña"} className="absolute inset-y-0 right-3 text-xs font-bold text-brand">{visible?"Ocultar":"Mostrar"}</button>
                     </div>
                   </div>
-                  <button type="submit" disabled={loading} className="w-full rounded-xl bg-brand px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(74,85,219,.16)] hover:bg-brand-strong disabled:opacity-60">{loading?"Ingresando...":"Iniciar sesión →"}</button>
+                  <button type="submit" disabled={loading} className="w-full rounded-xl bg-brand px-6 py-4 text-sm font-bold text-white hover:bg-brand-strong disabled:opacity-60">{loading?"Ingresando...":"Iniciar sesión"}</button>
                   <p className="text-center text-sm">
                     <Link href="/recuperar" className="font-semibold text-brand hover:underline">¿Olvidaste tu contraseña?</Link>
                   </p>
