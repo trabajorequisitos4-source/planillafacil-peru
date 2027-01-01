@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/dashboard", label: "Inicio" },
   { href: "/empresas", label: "Mi empresa" },
+  { href: "/mi-portal", label: "Mi portal" },
   { href: "/demo/preparar-planilla", label: "Practicar" },
   { href: "/mis-invitaciones", label: "Invitaciones" },
   { href: "/ayuda", label: "Ayuda" },
@@ -14,6 +15,7 @@ const items = [
 
 // Dentro de una empresa: los pasos del mes, siempre a la vista.
 const pasos = [
+  { ruta: "panel", label: "Panel" },
   { ruta: "trabajadores", label: "Trabajadores" },
   { ruta: "novedades", label: "Novedades" },
   { ruta: "planillas", label: "Planillas" },
@@ -21,6 +23,7 @@ const pasos = [
   { ruta: "archivos", label: "Archivos" },
   { ruta: "beneficios", label: "Beneficios" },
   { ruta: "vacaciones", label: "Vacaciones" },
+  { ruta: "alertas", label: "Alertas" },
 ];
 
 const pestana = (activa: boolean) =>
@@ -28,7 +31,7 @@ const pestana = (activa: boolean) =>
 
 export default function AppNavigation() {
   const pathname = usePathname();
-  if (!pathname || !(pathname.startsWith("/dashboard") || pathname.startsWith("/demo/") || pathname.startsWith("/admin/") || pathname === "/ayuda" || pathname === "/mis-invitaciones" || pathname.startsWith("/empresa/") || pathname === "/empresas" || pathname.startsWith("/empresas/"))) {
+  if (!pathname || !(pathname.startsWith("/dashboard") || pathname.startsWith("/demo/") || pathname.startsWith("/admin/") || pathname === "/ayuda" || pathname === "/mis-invitaciones" || pathname.startsWith("/mi-portal") || pathname.startsWith("/empresa/") || pathname === "/empresas" || pathname.startsWith("/empresas/"))) {
     return null;
   }
   const empresa = pathname.match(/^\/empresas\/([0-9a-f-]{36})\//i)?.[1];

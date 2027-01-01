@@ -40,14 +40,23 @@ export function pdfBoleta(c: ContenidoBoleta, huella: string): Uint8Array<ArrayB
   texto("Huella SHA-256 del contenido (no es una firma digital con certificado):", 50, 8); salto(11);
   texto(huella, 50, 8);
 
-  const flujo = ops.join("\n");
+  return armarPdf([ops]);
+}
+
+// Arma el archivo PDF a partir de las instrucciones de dibujo de cada página.
+export function armarPdf(paginas: string[][]): Uint8Array<ArrayBuffer> {
   const objetos = [
     "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+    `<< /Type /Pages /Kids [${paginas.map((_, i) => `${5 + i * 2} 0 R`).join(" ")}] /Count ${paginas.length} >>`,
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
-    `<< /Length ${flujo.length} >>\nstream\n${flujo}\nendstream`,
+    ...paginas.flatMap((ops, i) => {
+      const flujo = ops.join("\n");
+      return [
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`,
+        `<< /Length ${flujo.length} >>\nstream\n${flujo}\nendstream`,
+      ];
+    }),
   ];
   let pdf = "%PDF-1.4\n";
   const posiciones = objetos.map((o, i) => { const p = pdf.length; pdf += `${i + 1} 0 obj\n${o}\nendobj\n`; return p; });
@@ -57,3 +66,6 @@ export function pdfBoleta(c: ContenidoBoleta, huella: string): Uint8Array<ArrayB
   // Cada carácter es un byte (latin1), así las posiciones de xref coinciden.
   return Uint8Array.from(pdf, ch => ch.charCodeAt(0));
 }
+
+export const textoPdf = (t: string, x: number, y: number, tam = 10, negrita = false) =>
+  `BT /${negrita ? "F2" : "F1"} ${tam} Tf ${x} ${y} Td (${literal(t)}) Tj ET`;

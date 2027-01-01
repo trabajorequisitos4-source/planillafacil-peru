@@ -56,11 +56,18 @@ const MENSAJES: Record<string, string> = {
   datos_pago_invalidos: "Revisa la cuenta, el CUSPP, el celular (9 dígitos) o el correo.",
   sin_datos: "No hay datos para ese archivo.",
   archivo_eliminado_ya: "Ese archivo ya fue eliminado.",
+  rol_alerta: "Solo el dueño o el contador configuran alertas.",
+  alerta_datos: "Completa la obligación, una fecha válida, el canal y entre 0 y 30 días de aviso.",
+  alerta_existe: "Esa alerta ya existe.",
+  alerta_cerrada: "Esa alerta ya no se puede cambiar.",
+  contacto_invalido: "El celular tiene 9 dígitos y empieza en 9.",
   sin_cese: "Primero registra el cese del trabajador.",
   liquidado: "Ese trabajador ya tiene una liquidación.",
 };
 
 const PATRONES: [RegExp, string][] = [
+  [/configuran alertas/, "rol_alerta"], [/días de aviso|fecha de vencimiento válida/, "alerta_datos"], [/alerta ya existe/, "alerta_existe"],
+  [/alerta pendiente|alerta ya fue/, "alerta_cerrada"], [/celular tiene/, "contacto_invalido"],
   [/emiten boletas|cambiar boletas|generan archivos|eliminan archivos|datos de pago/, "rol_boletas"], [/debe estar aprobada/, "sin_aprobar"],
   [/ya están emitidas/, "emitidas"], [/boleta está anulada/, "anulada"], [/Escriba el motivo/, "motivo"],
   [/Revise la cuenta/, "datos_pago_invalidos"], [/No hay datos para ese archivo/, "sin_datos"], [/archivo ya fue eliminado/, "archivo_eliminado_ya"],
