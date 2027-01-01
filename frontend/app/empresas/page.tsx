@@ -62,6 +62,7 @@ async function MisEmpresasPageContent({ searchParams }: Props) {
                 {e.estado_verificacion !== "VERIFICADA" && <p className="mt-2 text-xs text-amber-800">El acceso a nóminas reales permanece bloqueado hasta completar la verificación empresarial.</p>}
                 <div className="mt-3 flex flex-wrap gap-4 text-sm font-bold text-[#4a55db]">
                   {["DUENO", "RRHH", "CONTADOR"].includes(e.rol) && <Link href={`/empresas/${e.id_empresa}/trabajadores`} className="underline">Trabajadores</Link>}
+                  {["DUENO", "RRHH", "CONTADOR"].includes(e.rol) && <Link href={`/empresas/${e.id_empresa}/planillas`} className="underline">Planillas</Link>}
                   {e.rol === "DUENO" && <Link href={`/empresas/${e.id_empresa}/editar`} className="underline">Editar empresa</Link>}
                   {e.rol === "DUENO" && <Link href="/empresa/invitaciones" className="underline">Administrar invitaciones</Link>}
                 </div>

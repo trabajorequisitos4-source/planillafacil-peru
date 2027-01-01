@@ -1,0 +1,59 @@
+// Sprint 3 · Tipos de novedad, meses y mensajes de error del módulo de planillas.
+import { claveDeError as claveSprint2, textoDeMensaje as textoSprint2 } from "./mensajes-sprint2";
+
+export const TIPOS_NOVEDAD: Record<string, { nombre: string; unidad: "días" | "horas" | "minutos" | "soles" }> = {
+  FALTA: { nombre: "Falta injustificada", unidad: "días" },
+  TARDANZA: { nombre: "Tardanza", unidad: "minutos" },
+  HORA_EXTRA_25: { nombre: "Horas extra al 25 %", unidad: "horas" },
+  HORA_EXTRA_35: { nombre: "Horas extra al 35 %", unidad: "horas" },
+  LICENCIA_CON_GOCE: { nombre: "Licencia con goce", unidad: "días" },
+  LICENCIA_SIN_GOCE: { nombre: "Licencia sin goce", unidad: "días" },
+  DESCANSO_MEDICO: { nombre: "Descanso médico", unidad: "días" },
+  BONO: { nombre: "Bono", unidad: "soles" },
+  DESCUENTO: { nombre: "Descuento", unidad: "soles" },
+  INGRESO_ANTERIOR: { nombre: "Ingreso anterior al sistema (quinta)", unidad: "soles" },
+  RETENCION_ANTERIOR: { nombre: "Retención anterior de quinta", unidad: "soles" },
+};
+
+const MENSAJES: Record<string, string> = {
+  dias_superados: "Los días de ausencia superan los días que el trabajador laboró en el mes.",
+  no_laboro: "Ese trabajador no laboró en el mes elegido.",
+  descanso_tope: "El descanso médico pagado por el empleador llega a 20 días al año; el resto lo subsidia EsSalud.",
+  cantidad: "La cantidad o el importe no es válido.",
+  mes: "Elige un mes válido.",
+  mes_aprobado: "La planilla de ese mes está aprobada y sus novedades no se pueden cambiar.",
+  rol_novedad: "Solo el dueño o RR. HH. registran novedades.",
+  rol_calculo: "Solo el dueño o el contador calculan la planilla.",
+  rol_aprobar: "Solo el dueño puede eliminar o aprobar la planilla.",
+  mfa: "Confirma tu segundo factor de autenticación.",
+  existe: "La planilla de ese mes ya existe. Ábrela para recalcularla.",
+  aprobada: "La planilla está aprobada y no se puede modificar.",
+  desactualizada: "Hay cambios posteriores al cálculo: recalcula antes de aprobar.",
+  tasas: "Faltan tasas de pensión aprobadas para ese mes. Pide al administrador normativo que las apruebe.",
+  parametros: "Falta registrar un parámetro legal (RMV, UIT u otro) para ese mes.",
+  sin_trabajadores: "No hay trabajadores que laboraran en ese mes.",
+  descuentos: "Los descuentos de un trabajador superan sus ingresos. Revisa sus novedades.",
+  sin_condiciones: "Un trabajador no tiene condiciones laborales registradas para ese mes.",
+  novedad_eliminada: "La novedad ya fue eliminada.",
+};
+
+const PATRONES: [RegExp, string][] = [
+  [/superan los días/, "dias_superados"], [/no laboró/, "no_laboro"], [/20 días al año/, "descanso_tope"],
+  [/Cantidad o importe/, "cantidad"], [/mes válido/, "mes"], [/sus novedades no se pueden/, "mes_aprobado"],
+  [/registran novedades/, "rol_novedad"], [/contador calculan/, "rol_calculo"], [/eliminar o aprobar/, "rol_aprobar"],
+  [/segundo factor/, "mfa"], [/ya existe/, "existe"], [/recalcule antes/, "desactualizada"], [/está aprobada/, "aprobada"],
+  [/no aprobad[ao]/, "tasas"], [/Falta registrar el parámetro/, "parametros"], [/No hay trabajadores/, "sin_trabajadores"],
+  [/superan sus ingresos/, "descuentos"], [/condiciones laborales en el mes/, "sin_condiciones"], [/fue eliminada/, "novedad_eliminada"],
+];
+
+export const claveDeError = (mensaje?: string | null): string =>
+  PATRONES.find(([p]) => p.test(mensaje ?? ""))?.[1] ?? claveSprint2(mensaje);
+
+export const textoDeMensaje = (clave?: string | null) =>
+  clave ? MENSAJES[clave] ?? textoSprint2(clave) : null;
+
+export const MES = /^\d{4}-(0[1-9]|1[0-2])$/;
+export const mesActual = () =>
+  new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Lima", year: "numeric", month: "2-digit" }).format(new Date());
+export const nombreMes = (periodo: string) =>
+  new Intl.DateTimeFormat("es-PE", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${periodo.slice(0, 7)}-01T00:00:00Z`));
