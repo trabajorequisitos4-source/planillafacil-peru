@@ -64,13 +64,13 @@ export default function RegistroForm({ codigo }: { codigo: string }) {
           required minLength={12} maxLength={128} autoComplete="new-password"
           className="mt-2 w-full rounded-xl border p-3"/>
       </label>
-      <button type="submit" disabled={cargando} className="w-full rounded-xl bg-[#4a55db] px-5 py-3 font-bold text-white disabled:opacity-60">
+      <button type="submit" disabled={cargando} className="w-full rounded-xl bg-brand px-5 py-3 font-bold text-white disabled:opacity-60">
         {cargando?"Registrando…":"Crear cuenta"}
       </button>
       {error&&<p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       {mensaje&&<p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{mensaje}</p>}
       <p className="text-center text-xs text-slate-600">
-        ¿Ya estás registrado? <Link href={"/login?continuar="+encodeURIComponent("/invitacion/aceptar?codigo="+codigo)} className="font-bold text-[#4a55db] underline">Inicia sesión</Link>
+        ¿Ya estás registrado? <Link href={"/login?continuar="+encodeURIComponent("/invitacion/aceptar?codigo="+codigo)} className="font-bold text-brand underline">Inicia sesión</Link>
       </p>
     </form>
   );

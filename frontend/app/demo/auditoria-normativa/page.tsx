@@ -25,18 +25,18 @@ async function Contenido(){
 
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
-   <Link href="/demo/revision-normativa" className="text-blue-700 underline">
+   <Link href="/demo/revision-normativa" className="text-brand underline">
     Volver a la revisión normativa
    </Link>
    <header>
-    <p className="text-sm font-semibold text-blue-700">TRAZABILIDAD DE FUENTES</p>
+    <p className="text-sm font-semibold text-brand">TRAZABILIDAD DE FUENTES</p>
     <h1 className="mt-2 text-3xl font-bold">Auditoría de expedientes normativos</h1>
     <p className="mt-2 text-slate-600">
      Registra invitaciones, aceptación, revocación, presentación de evidencias
      y decisiones. Solo puede verla el propietario de la demostración.
     </p>
    </header>
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-lg font-bold">Últimos {eventos.length} eventos</h2>
     {eventos.length===0?<p className="mt-3 text-slate-600">
      Aún no hay eventos documentales registrados.

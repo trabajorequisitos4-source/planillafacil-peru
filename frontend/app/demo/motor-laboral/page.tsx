@@ -49,18 +49,18 @@ async function Contenido({searchParams}:Props){
  const tasas=(parametros.data??[]) as Parametro[];
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
-   <Link href="/demo/planillas" className="text-blue-700 underline">
+   <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas
    </Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">LABORATORIO LABORAL PERUANO · 2026</p>
+    <p className="text-sm font-bold text-brand">LABORATORIO LABORAL PERUANO · 2026</p>
     <h1 className="mt-2 text-3xl font-bold">Calculadora laboral de práctica</h1>
     <p className="mt-2 text-slate-600">
      Elige un trabajador y realiza cálculos educativos. Las opciones técnicas
      están ocultas para que solo veas lo que necesitas. No es un sistema de pago.
     </p>
    </header>
-   <section className="rounded-xl border border-rose-200 bg-white p-5">
+   <section className="rounded-xl border border-rose-200 bg-surface p-5">
     <h2 className="text-lg font-bold text-rose-900">No habilitado para pagar remuneraciones</h2>
     <p className="mt-2 text-sm text-slate-700">
      Las tasas de referencia y algunas fórmulas tienen respaldo oficial,
@@ -70,10 +70,10 @@ async function Contenido({searchParams}:Props){
      Ningún cálculo de este módulo se guarda en las planillas existentes.
     </p>
    </section>
-   {estado&&estados[estado]&&<p role="status" className="rounded-lg bg-blue-50 p-4 text-blue-950">
+   {estado&&estados[estado]&&<p role="status" className="rounded-lg bg-indigo-50 p-4 text-indigo-950">
     {estados[estado]}
    </p>}
-   <details className="rounded-xl border border-slate-200 bg-white">
+   <details className="rounded-xl border border-slate-200 bg-surface">
     <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
      ¿De dónde salen las tasas de referencia? (Opcional)
     </summary>
@@ -96,8 +96,8 @@ async function Contenido({searchParams}:Props){
    </section>
    </details>
    <Link href="/demo/auditoria-perfiles-laborales"
-    className="font-semibold text-blue-700 underline">Ver historial de cambios de régimen</Link>
-   <details className="rounded-xl border border-slate-200 bg-white">
+    className="font-semibold text-brand underline">Ver historial de cambios de régimen</Link>
+   <details className="rounded-xl border border-slate-200 bg-surface">
     <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
       Configurar régimen laboral de un trabajador (opcional)
     </summary>
@@ -146,7 +146,7 @@ async function Contenido({searchParams}:Props){
        className="rounded-lg border p-3"/>
      </label>
      <button disabled={lista.length===0}
-      className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white sm:col-span-2 disabled:opacity-50">
+      className="rounded-lg bg-brand px-5 py-3 font-semibold text-white sm:col-span-2 disabled:opacity-50">
       Guardar perfil de simulación
      </button>
     </form>
@@ -164,10 +164,10 @@ async function Contenido({searchParams}:Props){
    </section>
    </details>
    <Link href="/demo/preparar-planilla?paso=3"
-    className="inline-block font-semibold text-blue-700 underline">
+    className="inline-block font-semibold text-brand underline">
     Antes de calcular: ¿qué información laboral falta por trabajador?
    </Link>
-   <details className="rounded-xl bg-white shadow-sm" open>
+   <details className="rounded-xl bg-surface shadow-sm" open>
     <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
       1. Calcular conceptos de práctica
     </summary>
@@ -175,7 +175,7 @@ async function Contenido({searchParams}:Props){
       <SimuladorLaboral trabajadores={lista}/>
     </div>
    </details>
-   <details className="rounded-xl bg-white shadow-sm">
+   <details className="rounded-xl bg-surface shadow-sm">
     <summary className="cursor-pointer p-5 text-lg font-bold hover:bg-slate-50">
       2. Calcular impuesto de quinta categoría (opcional)
     </summary>

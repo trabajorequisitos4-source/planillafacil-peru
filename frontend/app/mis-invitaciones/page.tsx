@@ -44,16 +44,16 @@ async function BandejaContent({ searchParams }: Props) {
   const historial = (historialRes.data ?? []) as Historial[];
 
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-3xl space-y-5">
-        <Link href="/dashboard" className="text-sm font-bold text-[#4a55db]">← Volver al panel</Link>
+        <Link href="/dashboard" className="text-sm font-bold text-brand">← Volver al panel</Link>
         <header>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#4a55db]">Centro de notificaciones</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">Centro de notificaciones</p>
           <h1 className="mt-2 text-3xl font-extrabold">Mis invitaciones</h1>
           <p className="mt-2 text-sm text-slate-600">
             Aquí aparecen las invitaciones enviadas a tu cuenta. No necesitas recibir un correo para consultarlas.
           </p>
-          <p className="mt-3 text-sm font-semibold text-[#4a55db]">
+          <p className="mt-3 text-sm font-semibold text-brand">
             {total} invitación{total === 1 ? "" : "es"} pendiente{total === 1 ? "" : "s"}
           </p>
         </header>
@@ -68,13 +68,13 @@ async function BandejaContent({ searchParams }: Props) {
           </p>
         )}
         {total===0 && (
-          <section className="rounded-2xl border border-[#e5e8f3] bg-white p-6">
+          <section className="rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-lg font-bold">No tienes invitaciones pendientes</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               El dueño debe generar una invitación desde «Administrar invitaciones», seleccionando exactamente tu correo registrado.
               Las invitaciones no aparecen solo por crear una cuenta.
             </p>
-            <Link href="/empresas" className="mt-4 inline-block text-sm font-bold text-[#4a55db] underline">
+            <Link href="/empresas" className="mt-4 inline-block text-sm font-bold text-brand underline">
               Ver mis empresas
             </Link>
           </section>
@@ -83,14 +83,14 @@ async function BandejaContent({ searchParams }: Props) {
           <section className="space-y-3" aria-labelledby="empresas-invitan">
             <h2 id="empresas-invitan" className="text-lg font-bold">Invitaciones de empresas</h2>
             {invitacionesEmpresa.map(i=>(
-              <article key={i.id_invitacion} className="rounded-2xl border border-[#e5e8f3] bg-white p-5 shadow-sm">
+              <article key={i.id_invitacion} className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
                 <h3 className="text-base font-bold">{i.empresa}</h3>
                 <p className="mt-2 text-sm text-slate-600">Rol ofrecido: <strong>{i.rol}</strong></p>
                 <p className="mt-1 text-xs text-slate-500">Vence: {new Date(i.vence_en).toLocaleDateString("es-PE")}</p>
                 <div className="mt-4 flex flex-wrap items-start gap-3">
                   <form action={aceptarDesdeBandeja}>
                     <input type="hidden" name="id_invitacion" value={i.id_invitacion}/>
-                    <button type="submit" className="rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white hover:bg-[#3944bb]">
+                    <button type="submit" className="rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong">
                       Aceptar invitación
                     </button>
                   </form>
@@ -102,7 +102,7 @@ async function BandejaContent({ searchParams }: Props) {
                       className="mt-2 max-w-xs rounded-xl border border-red-200 bg-red-50 p-3">
                       <p className="text-xs text-red-900">¿Confirmas que no deseas unirte a {i.empresa}?</p>
                       <input type="hidden" name="id_invitacion" value={i.id_invitacion}/>
-                      <button type="submit" className="mt-2 rounded-lg bg-red-700 px-3 py-2 text-xs font-bold text-white">
+                      <button type="submit" className="mt-2 rounded-lg bg-danger px-3 py-2 text-xs font-bold text-white">
                         Confirmar rechazo
                       </button>
                     </form>
@@ -117,7 +117,7 @@ async function BandejaContent({ searchParams }: Props) {
           <section className="space-y-3" aria-labelledby="revisiones-invitan">
             <h2 id="revisiones-invitan" className="text-lg font-bold">Revisión de incidencias</h2>
             {invitacionesRevision.map(i=>(
-              <article key={i.id_demo} className="rounded-2xl border border-[#e5e8f3] bg-white p-5 shadow-sm">
+              <article key={i.id_demo} className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
                 <h3 className="text-base font-bold">Te invitaron a revisar incidencias</h3>
                 <p className="mt-2 text-sm text-slate-600">
                   Podrás aprobar, observar o rechazar incidencias de demostración asignadas.
@@ -126,11 +126,11 @@ async function BandejaContent({ searchParams }: Props) {
                 <form action={responderInvitacion} className="mt-4 flex flex-wrap gap-3">
                   <input type="hidden" name="id_demo" value={i.id_demo}/>
                   <button type="submit" name="respuesta" value="ACEPTAR"
-                    className="rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white">
+                    className="rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white">
                     Aceptar
                   </button>
                   <button type="submit" name="respuesta" value="RECHAZAR"
-                    className="rounded-xl border border-[#e5e8f3] px-5 py-3 text-sm font-bold text-slate-700">
+                    className="rounded-xl border border-line px-5 py-3 text-sm font-bold text-slate-700">
                     Rechazar
                   </button>
                 </form>
@@ -139,7 +139,7 @@ async function BandejaContent({ searchParams }: Props) {
           </section>
         )}
         {historial.length>0 && (
-          <details className="rounded-2xl border border-[#e5e8f3] bg-white p-5">
+          <details className="rounded-2xl border border-line bg-surface p-5">
             <summary className="cursor-pointer text-sm font-bold text-slate-700">
               Historial de invitaciones ({historial.length})
             </summary>
@@ -167,7 +167,7 @@ async function BandejaContent({ searchParams }: Props) {
 }
 export default function MisInvitacionesPage(props: Props) {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Consultando invitaciones…</main>}>
+    <Suspense fallback={<main className="min-h-screen bg-canvas p-8 text-sm text-slate-600">Consultando invitaciones…</main>}>
       <BandejaContent {...props}/>
     </Suspense>
   );

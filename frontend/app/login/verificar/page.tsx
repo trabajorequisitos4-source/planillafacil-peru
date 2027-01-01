@@ -55,9 +55,9 @@ export default function VerificarCodigoPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#eef0f4] px-4 py-8 text-[#1e2336]">
-      <div className="w-full max-w-md rounded-[24px] border border-[#e1e3ec] bg-white p-8 shadow-[0_22px_70px_rgba(39,49,94,.08)]">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#4a55db]">Verificación en dos pasos</p>
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8 text-ink">
+      <div className="w-full max-w-md rounded-[24px] border border-line bg-surface p-8 shadow-[0_22px_70px_rgba(39,49,94,.08)]">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand">Verificación en dos pasos</p>
         <h1 className="mt-2 text-2xl font-extrabold">Escribe tu código</h1>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Abre tu app autenticadora (Google Authenticator, Microsoft Authenticator u otra) y escribe
@@ -68,19 +68,19 @@ export default function VerificarCodigoPage() {
             <label htmlFor="codigo" className="text-sm font-semibold">Código de verificación</label>
             <input id="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required
               value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} placeholder="000000"
-              className="mt-2 w-full rounded-xl border border-[#d6d9e5] p-3.5 text-center text-2xl tracking-[0.5em] outline-none focus:border-[#4a55db] focus:ring-2 focus:ring-[#4a55db]/15" />
+              className="mt-2 w-full rounded-xl border border-line p-3.5 text-center text-2xl tracking-[0.5em] outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />
           </div>
           {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
           <button type="submit" disabled={loading || !idFactor}
-            className="w-full rounded-xl bg-[#4a55db] px-6 py-4 text-sm font-bold text-white hover:bg-[#3945c5] disabled:opacity-60">
+            className="w-full rounded-xl bg-brand px-6 py-4 text-sm font-bold text-white hover:bg-brand-strong disabled:opacity-60">
             {loading ? "Verificando..." : "Verificar →"}
           </button>
         </form>
         <button type="button" onClick={cancelar} className="mt-5 w-full text-center text-sm font-semibold text-slate-600 hover:underline">
           Cancelar e iniciar sesión con otra cuenta
         </button>
-        <p className="mt-6 border-t border-[#eef0f5] pt-4 text-xs text-slate-500">
-          ¿Perdiste tu celular? <Link href="/ayuda" className="font-semibold text-[#4a55db] hover:underline">Revisa la ayuda</Link>.
+        <p className="mt-6 border-t border-line pt-4 text-xs text-slate-500">
+          ¿Perdiste tu celular? <Link href="/ayuda" className="font-semibold text-brand hover:underline">Revisa la ayuda</Link>.
         </p>
       </div>
     </main>

@@ -41,17 +41,17 @@ async function Contenido({searchParams}:Props){
 
  return <main className="min-h-screen bg-slate-100 p-5 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
-   <Link href="/demo/planillas" className="text-blue-700 underline">
+   <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas
    </Link>
-   <Link href="/demo/revision-normativa" className="font-semibold text-blue-700 underline">
+   <Link href="/demo/revision-normativa" className="font-semibold text-brand underline">
     Presentar y revisar evidencias normativas
    </Link>
-   <Link href="/demo/cobertura-normativa" className="ml-4 font-semibold text-blue-700 underline">
+   <Link href="/demo/cobertura-normativa" className="ml-4 font-semibold text-brand underline">
     Ver cobertura de las 30 comprobaciones
    </Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">CONTROL DE NORMATIVA · PERÚ</p>
+    <p className="text-sm font-bold text-brand">CONTROL DE NORMATIVA · PERÚ</p>
     <h1 className="mt-2 text-3xl font-bold">
      Matriz de conceptos y bases de cálculo
     </h1>
@@ -62,14 +62,14 @@ async function Contenido({searchParams}:Props){
     </p>
    </header>
 
-   <section className="rounded-xl bg-white p-5 shadow-sm">
+   <section className="rounded-xl bg-surface p-5 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">
       Periodo de referencia
       <input type="month" name="periodo" defaultValue={periodo}
        required className="rounded-lg border p-3"/>
      </label>
-     <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Consultar vigencia
      </button>
     </form>
@@ -89,10 +89,10 @@ async function Contenido({searchParams}:Props){
 
    {error?<p role="alert" className="rounded-lg bg-amber-50 p-4 text-amber-900">
     No fue posible consultar la matriz para este periodo.
-   </p>:reglas.length===0?<p className="rounded-lg bg-white p-5">
+   </p>:reglas.length===0?<p className="rounded-lg bg-surface p-5">
     No existen reglas de referencia para el periodo seleccionado.
    </p>:(
-    <section className="overflow-x-auto rounded-xl bg-white shadow-sm">
+    <section className="overflow-x-auto rounded-xl bg-surface shadow-sm">
      <div className="p-5">
       <h2 className="text-xl font-bold">Tratamiento por base</h2>
       <p className="mt-1 text-sm text-slate-600">
@@ -129,7 +129,7 @@ async function Contenido({searchParams}:Props){
    )}
 
    {reglas.map(r=><section key={r.codigo}
-    className="rounded-xl bg-white p-5 shadow-sm">
+    className="rounded-xl bg-surface p-5 shadow-sm">
     <h2 className="text-lg font-bold">{r.nombre}</h2>
     <p className="mt-1 text-xs text-slate-500">
      {r.categoria.replaceAll("_"," ")} · Vigente en catálogo desde {r.vigente_desde}
@@ -137,12 +137,12 @@ async function Contenido({searchParams}:Props){
     </p>
     <p className="mt-3 text-sm text-slate-700">{r.criterio}</p>
     <a href={r.fundamento_url} target="_blank" rel="noopener noreferrer"
-      className="mt-3 inline-block font-semibold text-blue-700 underline">
+      className="mt-3 inline-block font-semibold text-brand underline">
       Consultar fuente oficial de referencia
     </a>
    </section>)}
 
-   <section className="rounded-xl border border-amber-200 bg-white p-5">
+   <section className="rounded-xl border border-amber-200 bg-surface p-5">
     <h2 className="text-lg font-bold">Condiciones antes de activar cálculos reales</h2>
     <p className="mt-2 text-sm text-slate-700">
      Debemos validar cada concepto por régimen laboral, periodicidad,

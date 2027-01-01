@@ -60,7 +60,7 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
    setMensaje("Ocurrió un error al consultar el motor de simulación.");
   }finally{setEnCurso(false);}
  }
- return <section className="rounded-xl bg-white p-6 shadow-sm">
+ return <section className="rounded-xl bg-surface p-6 shadow-sm">
   <h2 className="text-xl font-bold">Calculadora educativa por trabajador</h2>
   <p className="mt-2 text-sm text-slate-600">
    Los valores están basados en supuestos introducidos para practicar.
@@ -113,7 +113,7 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
      onChange={e=>setGratificacion(e.target.value)}
      className="rounded-lg border p-3"/>
    </label>
-   <button disabled={enCurso} className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50 sm:col-span-2">
+   <button disabled={enCurso} className="rounded-lg bg-brand px-5 py-3 font-semibold text-white disabled:opacity-50 sm:col-span-2">
     {enCurso?"Calculando...":"Simular los diez pendientes"}
    </button>
   </form>
@@ -135,7 +135,7 @@ export default function SimuladorLaboral({trabajadores}:{trabajadores:Trabajador
     </p>
     <p className="mt-2 text-sm text-slate-600">{r.explicacion}</p>
     {r.fuente_url&&<a href={r.fuente_url} rel="noopener noreferrer"
-      target="_blank" className="mt-2 inline-block text-sm text-blue-700 underline">
+      target="_blank" className="mt-2 inline-block text-sm text-brand underline">
       Consultar fuente de referencia
      </a>}
    </article>)}

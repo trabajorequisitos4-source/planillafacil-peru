@@ -75,9 +75,9 @@ async function Contenido({searchParams}:Props) {
 
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-4xl space-y-6">
-   <Link href="/demo/jornadas" className="text-blue-700 underline">Volver a jornadas</Link>
+   <Link href="/demo/jornadas" className="text-brand underline">Volver a jornadas</Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">CONTROL MENSUAL DE ASISTENCIA</p>
+    <p className="text-sm font-bold text-brand">CONTROL MENSUAL DE ASISTENCIA</p>
     <h1 className="mt-2 text-3xl font-bold">Estados de revisión y cierre</h1>
     <p className="mt-2 text-slate-600">
      El cierre corresponde solo al control de asistencias, no a una planilla
@@ -85,15 +85,15 @@ async function Contenido({searchParams}:Props) {
     </p>
    </header>
    {alerta&&mensajes[alerta]&&<p role={alerta==="guardado"?"status":"alert"}
-     className="rounded-xl bg-blue-50 p-4 text-blue-900">{mensajes[alerta]}</p>}
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+     className="rounded-xl bg-indigo-50 p-4 text-indigo-900">{mensajes[alerta]}</p>}
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">
       Mes
       <input type="month" name="periodo" defaultValue={periodo}
        className="rounded-lg border p-3" required/>
      </label>
-     <button type="submit" className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button type="submit" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Consultar periodo
      </button>
     </form>
@@ -116,7 +116,7 @@ async function Contenido({searchParams}:Props) {
       <input type="hidden" name="periodo" value={periodo}/>
       <input type="hidden" name="estado" value={proxima}/>
       <button type="submit"
-       className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+       className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
        {proxima==="BORRADOR"?"Iniciar control en borrador":
         proxima==="EN_REVISION"?"Pasar a revisión":"Intentar cerrar periodo"}
       </button>
@@ -128,15 +128,15 @@ async function Contenido({searchParams}:Props) {
        al menos una jornada programada y ninguna incidencia pendiente de revisión.
       </p>}
     <div className="mt-5 flex flex-wrap gap-4">
-     <Link href="/demo/revision-incidencias" className="text-blue-700 underline">
+     <Link href="/demo/revision-incidencias" className="text-brand underline">
       Revisar incidencias
      </Link>
-     <Link href="/demo/calendario-asistencia" className="text-blue-700 underline">
+     <Link href="/demo/calendario-asistencia" className="text-brand underline">
       Consultar calendario
      </Link>
     </div>
    </section>
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-lg font-bold">Periodos iniciados</h2>
     {!registros.length?<p className="mt-3 text-slate-600">No hay periodos iniciados.</p>:
      <div className="mt-4 space-y-2">{registros.map(p=>

@@ -31,7 +31,7 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
        beneficios y cierre mensual. No se pueden calcular ni guardar nóminas empresariales
        desde esta versión.
      </p>
-     <Link className="text-indigo-700 underline" href={`/empresas/${id}/trabajadores`}>Volver a trabajadores</Link>
+     <Link className="text-brand underline" href={`/empresas/${id}/trabajadores`}>Volver a trabajadores</Link>
    </main>;
  }
  const {data:rol,error:rolError} = await supabase.rpc("mi_rol_en_empresa",{p_id_empresa:id});
@@ -73,7 +73,7 @@ async function Contenido({params,searchParams}:{params:Promise<{id:string}>;sear
  <Link className="underline" href={`/empresas/${id}/trabajadores`}>Volver a trabajadores</Link>
  <h1 className="text-2xl font-bold">Preparar planilla · {empresa.razon_social}</h1>
  <p className="rounded-xl bg-amber-50 p-4 text-amber-900">Piloto MYPE: diagnóstico de datos, no genera pagos ni emite boletas oficiales.</p>
- <form className="flex flex-wrap gap-3 items-end"><label>Mes <input className="border rounded p-2" type="month" name="periodo" defaultValue={mes} required /></label><button className="rounded bg-slate-900 text-white p-2">Revisar personal</button></form>
+ <form className="flex flex-wrap gap-3 items-end"><label>Mes <input className="border rounded p-2" type="month" name="periodo" defaultValue={mes} required /></label><button className="rounded bg-ink text-surface p-2">Revisar personal</button></form>
  {!limites ? <p>Periodo inválido.</p> : !["MICRO","PEQUENA"].includes(empresa.regimen_empresa) ? <p>Empresa fuera del alcance del piloto MYPE.</p> : fallo ? <p>No se pudo revisar la lista completa. El piloto admite hasta 100 trabajadores por consulta.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th>Trabajador</th><th>Sueldo registrado</th><th>Régimen declarado</th><th>Pensión estimada (solo sueldo básico)</th><th>Diagnóstico</th></tr></thead><tbody>{lista.map(t=>{
  const h=seleccionarVigencia(t.historial_laboral,limites.inicio,limites.fin);
  const completo=t.fecha_ingreso<=limites.inicio && (!t.fecha_cese || t.fecha_cese>=limites.fin);

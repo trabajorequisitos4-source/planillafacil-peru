@@ -257,9 +257,9 @@ async function DashboardContent() {
       <div className="mx-auto max-w-5xl space-y-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-blue-700">PLANILLAFÁCIL PERÚ</p>
+            <p className="text-sm font-semibold text-brand">PLANILLAFÁCIL PERÚ</p>
             <h1 className="mt-1 text-3xl font-bold">¿Qué deseas hacer hoy?</h1>
-            <p className="mt-2 break-all text-xs font-medium text-[#4a55db]">Cuenta activa: {user.email}</p>
+            <p className="mt-2 break-all text-xs font-medium text-brand">Cuenta activa: {user.email}</p>
             <p className="mt-2 text-slate-600">
               Empieza por un paso. No necesitas conocer términos contables para explorar.
             </p>
@@ -267,7 +267,7 @@ async function DashboardContent() {
           <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:flex-nowrap">
             <Link href="/mis-invitaciones"
               aria-label={invitacionesPendientes ? `${invitacionesPendientes} invitaciones pendientes` : "Mis invitaciones"}
-              className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white px-3 py-2.5 text-sm font-bold text-[#4a55db] hover:bg-indigo-50">
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-surface px-3 py-2.5 text-sm font-bold text-brand hover:bg-indigo-50">
               <span aria-hidden="true">🔔</span>
               <span>Invitaciones</span>
               {invitacionesPendientes>0 && (
@@ -275,7 +275,7 @@ async function DashboardContent() {
               )}
             </Link>
             <Link href="/cuenta/seguridad"
-              className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white px-3 py-2.5 text-sm font-bold text-[#4a55db] hover:bg-indigo-50">
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-surface px-3 py-2.5 text-sm font-bold text-brand hover:bg-indigo-50">
               <span aria-hidden="true">🔒</span>
               <span>Seguridad</span>
             </Link>
@@ -285,14 +285,22 @@ async function DashboardContent() {
         </header>
 
 
+        <Link href="/empresas" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand p-6 text-white transition hover:bg-brand-strong sm:p-8">
+          <span>
+            <span className="block text-2xl font-extrabold">Pagar la planilla de mi empresa</span>
+            <span className="mt-1 block text-sm">Trabajadores, novedades del mes y cálculo, en ese orden.</span>
+          </span>
+          <span className="text-base font-bold">Empezar →</span>
+        </Link>
+
         <section className="grid gap-5 lg:grid-cols-[1.65fr_1fr]" aria-label="Tu resumen de demostración">
-          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm sm:p-8">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#4a55db]">Panel de trabajo</p>
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Panel de trabajo</p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight">¡Hola! Este es tu resumen</h2>
             <p className="mt-2 text-sm text-slate-500">Datos de práctica asociados exclusivamente a tu cuenta.</p>
             <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
               {[
-                { nombre: "Trabajadores", numero: cantidadPersonal, ruta: "/demo/trabajadores", tono: "bg-indigo-50 text-indigo-700" },
+                { nombre: "Trabajadores", numero: cantidadPersonal, ruta: "/demo/trabajadores", tono: "bg-indigo-50 text-brand" },
                 { nombre: "Planillas demo", numero: cantidadPlanillas, ruta: "/demo/planillas", tono: "bg-cyan-50 text-cyan-800" },
                 { nombre: "Incidencias", numero: cantidadIncidencias, ruta: "/demo/asistencias", tono: "bg-violet-50 text-violet-700" },
               ].map((item) => (
@@ -304,38 +312,38 @@ async function DashboardContent() {
               ))}
             </div>
           </div>
-          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
             <h2 className="text-lg font-extrabold">Tu siguiente paso</h2>
-            <p className="mt-3 text-xs font-semibold text-[#4a55db]">{avance} de 2 hitos completados</p>
+            <p className="mt-3 text-xs font-semibold text-brand">{avance} de 2 hitos completados</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-indigo-50">
-              <div className="h-full rounded-full bg-[#4a55db]" style={{ width: `${avance * 50}%` }} />
+              <div className="h-full rounded-full bg-brand" style={{ width: `${avance * 50}%` }} />
             </div>
             <h3 className="mt-7 text-base font-bold">{siguientePaso.titulo}</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">{siguientePaso.descripcion}</p>
-            <Link href={siguientePaso.ruta} className="mt-5 inline-block rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white hover:bg-[#3944bb]">{siguientePaso.boton} →</Link>
+            <Link href={siguientePaso.ruta} className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong">{siguientePaso.boton} →</Link>
           </div>
         </section>
         <section className="grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-lg font-extrabold">Personal reciente</h2>
-              <Link href="/demo/trabajadores" className="text-xs font-bold text-indigo-700 hover:underline">Ver todos →</Link>
+              <Link href="/demo/trabajadores" className="text-xs font-bold text-brand hover:underline">Ver todos →</Link>
             </div>
             {ultimosTrabajadores.length ? (
               <div className="mt-4 divide-y divide-slate-100">
                 {ultimosTrabajadores.map((persona, i) => (
                   <div key={i} className="flex items-center gap-3 py-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">{persona.nombres.slice(0,1)}{persona.apellidos.slice(0,1)}</span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-brand">{persona.nombres.slice(0,1)}{persona.apellidos.slice(0,1)}</span>
                     <div><p className="text-sm font-bold">{persona.nombres} {persona.apellidos}</p><p className="text-xs text-slate-500">{persona.cargo}</p></div>
                   </div>
                 ))}
               </div>
             ) : <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Aún no registras trabajadores ficticios. Puedes comenzar desde «Mi personal».</p>}
           </div>
-          <div className="rounded-3xl border border-[#e8eaf3] bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm">
             <h2 className="text-lg font-extrabold">Accesos rápidos</h2>
             <nav aria-label="Accesos rápidos" className="mt-4 grid gap-2">
-              <Link href="/demo/preparar-planilla" className="rounded-xl bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">▤ &nbsp; Preparar planilla paso a paso →</Link>
+              <Link href="/demo/preparar-planilla" className="rounded-xl bg-indigo-50 px-4 py-3 text-sm font-semibold text-brand hover:bg-indigo-100">▤ &nbsp; Preparar planilla paso a paso →</Link>
               <Link href="/demo/resumen-pensiones" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">◉ &nbsp; Conceptos ONP y AFP →</Link>
               <Link href="/ayuda" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">? &nbsp; Preguntas y ayuda →</Link>
             </nav>
@@ -343,10 +351,10 @@ async function DashboardContent() {
         </section>
 
 
-        <section id="pendientes" aria-labelledby="pendientes-titulo" className="rounded-3xl border border-[#e1e5f2] bg-white p-6 shadow-sm sm:p-8">
+        <section id="pendientes" aria-labelledby="pendientes-titulo" className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-widest text-[#4a55db]">Centro de avisos</p>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Centro de avisos</p>
               <h2 id="pendientes-titulo" className="mt-2 text-2xl font-extrabold tracking-tight">Notificaciones y tareas pendientes</h2>
               <p className="mt-2 text-sm text-slate-600">Se actualizan al abrir el panel según los datos de tu cuenta. No son correos ni alertas push.</p>
             </div>
@@ -357,16 +365,16 @@ async function DashboardContent() {
           {avisos.length ? (
             <ul className="mt-6 grid gap-3 md:grid-cols-2">
               {avisos.map(aviso => (
-                <li key={aviso.titulo} className={`rounded-2xl border p-5 ${aviso.nivel === "atencion" ? "border-amber-200 bg-amber-50/60" : "border-indigo-100 bg-[#f7f8ff]"}`}>
+                <li key={aviso.titulo} className={`rounded-2xl border p-5 ${aviso.nivel === "atencion" ? "border-amber-200 bg-amber-50/60" : "border-indigo-100 bg-brand-soft"}`}>
                   <p className="text-sm font-bold">{aviso.nivel === "atencion" ? "● " : "ⓘ "}{aviso.titulo}</p>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{aviso.descripcion}</p>
-                  <Link href={aviso.href} className="mt-3 inline-block text-sm font-semibold text-[#4a55db] hover:underline">Revisar ahora →</Link>
+                  <Link href={aviso.href} className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">Revisar ahora →</Link>
                 </li>
               ))}
             </ul>
           ) : <p className="mt-6 rounded-2xl bg-emerald-50 p-5 text-sm text-emerald-900">No hay nuevos avisos de configuración detectados. Esto no valida el cumplimiento legal de las planillas.</p>}
           {alertasLegales.length > 0 && (
-            <details className="mt-5 rounded-2xl border border-[#e7e9f2] p-4">
+            <details className="mt-5 rounded-2xl border border-line p-4">
               <summary className="cursor-pointer text-sm font-bold">Ver requisitos laborales que necesitan revisión</summary>
               <ul className="mt-4 space-y-3">
                 {alertasLegales.map((b, i) => <li key={`${b.tema}-${i}`} className="border-t border-slate-100 pt-3 text-sm"><strong>{b.tema}</strong><p className="mt-1 text-slate-600">{b.siguiente_paso}</p></li>)}
@@ -377,7 +385,7 @@ async function DashboardContent() {
         </section>
 
         {!prueba ? (
-          <section id="activar-demo" className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
+          <section id="activar-demo" className="rounded-2xl border border-indigo-200 bg-surface p-6 shadow-sm">
             <h2 className="text-xl font-bold">Activa tu demostración</h2>
             <p className="mt-2 text-slate-600">
               Usa datos ficticios para conocer el sistema durante 14 días.
@@ -395,70 +403,9 @@ async function DashboardContent() {
           </div>
         )}
 
-        <section className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
-          <h2 className="text-xl font-bold text-blue-950">¿Es la primera vez que usas PlanillaFácil?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-blue-900">
-            Te acompañamos para revisar trabajadores, asistencias y cálculos
-            de práctica, sin mostrarte herramientas difíciles.
-          </p>
-          <a href="/demo/preparar-planilla"
-            className="mt-4 inline-block rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800">
-            Comenzar la guía paso a paso
-          </a>
-        </section>
+        
 
-        <section aria-labelledby="pasos" className="space-y-4">
-          <div>
-            <h2 id="pasos" className="text-xl font-bold">Tus tres pasos principales</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Puedes regresar aquí cuando quieras. Todo lo que hagas en la demostración
-              es independiente de una planilla oficial.
-            </p>
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            <a href="/demo/trabajadores"
-              className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-              <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-800">
-                1
-              </span>
-              <h3 className="text-xl font-bold">Mi personal</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                Agrega trabajadores y revisa su sueldo y sistema de pensiones.
-              </p>
-              <span className="mt-5 text-sm font-semibold text-blue-700 group-hover:underline">
-                Ver trabajadores →
-              </span>
-            </a>
-            <a href="/demo/asistencias"
-              className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-              <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-800">
-                2
-              </span>
-              <h3 className="text-xl font-bold">Asistencias</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                Registra tardanzas, permisos y otros eventos, sin descontar sueldos automáticamente.
-              </p>
-              <span className="mt-5 text-sm font-semibold text-blue-700 group-hover:underline">
-                Revisar asistencias →
-              </span>
-            </a>
-            <a href="/demo/resumen-sueldo"
-              className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-              <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-800">
-                3
-              </span>
-              <h3 className="text-xl font-bold">Resumen de sueldos</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                Mira cuánto queda después de ONP o AFP, explicado sin tecnicismos.
-              </p>
-              <span className="mt-5 text-sm font-semibold text-blue-700 group-hover:underline">
-                Ver resumen de práctica →
-              </span>
-            </a>
-          </div>
-        </section>
-
-        <div className="text-sm font-semibold text-blue-700">
+        <div className="text-sm font-semibold text-brand">
           <a href="/ayuda" className="underline">¿Qué significan ONP, AFP, EsSalud y los demás términos?</a>
         </div>
 
@@ -470,7 +417,7 @@ async function DashboardContent() {
           </p>
         </section>
 
-        <details id="herramientas-avanzadas" className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <details id="herramientas-avanzadas" className="rounded-2xl border border-slate-200 bg-surface shadow-sm">
           <summary className="cursor-pointer rounded-2xl p-5 font-semibold hover:bg-slate-50">
             Herramientas avanzadas y configuración
             <span className="ml-2 text-sm font-normal text-slate-500">Opcional</span>
@@ -479,13 +426,13 @@ async function DashboardContent() {
             <div>
               <h3 className="font-bold">Calculadoras y controles</h3>
               <nav aria-label="Herramientas avanzadas" className="mt-3 grid gap-3 sm:grid-cols-2">
-                <a href="/demo/resumen-pensiones" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Resumen ONP y AFP</a>
-                <a href="/demo/planillas" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Historial y simulación de planillas</a>
-                <a href="/demo/motor-laboral" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Laboratorio de cálculos laborales</a>
-                <a href="/demo/control-calidad" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Control de calidad mensual</a>
-                <a href="/demo/conceptos-laborales" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Reglas laborales en revisión</a>
-                <a href="/demo/revision-incidencias" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Revisión de incidencias</a>
-                <a href="/demo/jornadas" className="rounded-lg border p-3 text-blue-700 hover:bg-slate-50">Configuración de horarios</a>
+                <a href="/demo/resumen-pensiones" className="rounded-lg border p-3 text-brand hover:bg-slate-50">Resumen ONP y AFP</a>
+                <a href="/demo/planillas" className="rounded-lg border p-3 text-brand hover:bg-slate-50">Historial y simulación de planillas</a>
+                <a href="/demo/motor-laboral" className="rounded-lg border p-3 text-brand hover:bg-slate-50">Laboratorio de cálculos laborales</a>
+                <a href="/demo/control-calidad" className="rounded-lg border p-3 text-brand hover:bg-slate-50">Control de calidad mensual</a>
+                <a href="/demo/conceptos-laborales" className="rounded-lg border p-3 text-brand hover:bg-slate-50">Reglas laborales en revisión</a>
+                <a href="/demo/revision-incidencias" className="rounded-lg border p-3 text-brand hover:bg-slate-50">Revisión de incidencias</a>
+                <a href="/demo/jornadas" className="rounded-lg border p-3 text-brand hover:bg-slate-50">Configuración de horarios</a>
               </nav>
             </div>
             <div className="border-t pt-4">
@@ -501,13 +448,13 @@ async function DashboardContent() {
                   <dd className="font-medium">{empresaVerificada ? "Verificada" : "Pendiente"}</dd></div>
               </dl>
               {totalEmpresas>1 && (
-                <p className="mt-3 text-sm text-indigo-800">
+                <p className="mt-3 text-sm text-brand">
                   Esta cuenta pertenece a {totalEmpresas} empresas. Aquí se muestra una de referencia; no cambia los datos de la demostración.
                   <Link href="/empresas" className="ml-1 font-bold underline">Ver todas y sus roles</Link>.
                 </p>
               )}
               {totalEmpresas===1 && (
-                <Link href="/empresas" className="mt-3 inline-block text-sm font-semibold text-indigo-700 underline">
+                <Link href="/empresas" className="mt-3 inline-block text-sm font-semibold text-brand underline">
                   Consultar mi empresa y permisos →
                 </Link>
               )}
@@ -520,7 +467,7 @@ async function DashboardContent() {
             </div>
             {esAdministrador === true && (
               <a href="/admin/parametros"
-                className="inline-block rounded-lg border border-blue-300 px-4 py-3 font-semibold text-blue-700">
+                className="inline-block rounded-lg border border-indigo-300 px-4 py-3 font-semibold text-brand">
                 Administración de tasas ONP y AFP
               </a>
             )}

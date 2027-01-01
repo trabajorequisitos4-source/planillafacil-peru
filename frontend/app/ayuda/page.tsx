@@ -15,18 +15,18 @@ const terminos=[
 export default function AyudaPage(){
  return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
   <div className="mx-auto max-w-4xl space-y-7">
-   <Link href="/dashboard" className="text-sm font-semibold text-blue-700 underline">
+   <Link href="/dashboard" className="text-sm font-semibold text-brand underline">
     Volver al inicio
    </Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">AYUDA PARA EMPEZAR</p>
+    <p className="text-sm font-bold text-brand">AYUDA PARA EMPEZAR</p>
     <h1 className="mt-2 text-3xl font-bold">PlanillaFácil explicado sin tecnicismos</h1>
     <p className="mt-3 text-slate-600">
      No necesitas ser contador para entender por dónde empezar.
      Cada término tiene una explicación breve.
     </p>
    </header>
-   <section className="rounded-2xl bg-white p-6 shadow-sm">
+   <section className="rounded-2xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">¿Cómo comienzo?</h2>
     <ol className="mt-4 list-inside list-decimal space-y-3 text-slate-700">
      <li>Comprueba que tus trabajadores estén registrados.</li>
@@ -35,13 +35,13 @@ export default function AyudaPage(){
      <li>Consulta la simulación, sin utilizarla todavía para pagar sueldos.</li>
     </ol>
     <Link href="/demo/preparar-planilla"
-     className="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">
+     className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 font-bold text-white">
      Seguir una guía paso a paso
     </Link>
    </section>
    <section className="space-y-3">
     <h2 className="text-xl font-bold">Palabras que aparecen en el sistema</h2>
-    {terminos.map(t=><details key={t.titulo} className="rounded-xl border bg-white">
+    {terminos.map(t=><details key={t.titulo} className="rounded-xl border bg-surface">
      <summary className="cursor-pointer p-4 font-semibold hover:bg-slate-50">
       ¿Qué significa {t.titulo}?
      </summary>

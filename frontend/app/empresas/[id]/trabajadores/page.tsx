@@ -56,13 +56,13 @@ async function Contenido({ params, searchParams }: Props) {
       {pilotoHabilitado() && ["DUENO", "CONTADOR"].includes(String(rol)) && <Link className={botonPrimario + " inline-block"} href={`/empresas/${id}/planillas`}>Ir a planillas</Link>}
       <form role="search" className="flex flex-wrap gap-2" action={`/empresas/${id}/trabajadores`}>
         <label htmlFor="q" className="sr-only">Buscar por DNI o nombre</label>
-        <input id="q" name="q" defaultValue={busqueda} placeholder="Buscar por DNI o nombre" className="w-full max-w-sm rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" />
-        <select name="ver" defaultValue={filtro} aria-label="Estado" className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+        <input id="q" name="q" defaultValue={busqueda} placeholder="Buscar por DNI o nombre" className="w-full max-w-sm rounded-xl border border-slate-300 bg-surface px-3 py-2.5 text-sm" />
+        <select name="ver" defaultValue={filtro} aria-label="Estado" className="rounded-xl border border-slate-300 bg-surface px-3 py-2.5 text-sm">
           <option value="activos">Activos</option><option value="baja">De baja</option><option value="todos">Todos</option>
         </select>
-        <button type="submit" className="rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold">Buscar</button>
+        <button type="submit" className="rounded-xl border border-slate-300 bg-surface px-4 text-sm font-semibold">Buscar</button>
       </form>
-      <div className="overflow-x-auto rounded-2xl border bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border bg-surface shadow-sm">
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-50 text-xs uppercase text-slate-500">
             <tr><th className="p-3">Trabajador</th><th className="p-3">Documento</th><th className="p-3">Cargo</th><th className="p-3 text-right">Sueldo</th><th className="p-3">Pensión</th><th className="p-3">Régimen</th><th className="p-3">Ingreso</th><th className="p-3"></th></tr>
@@ -80,7 +80,7 @@ async function Contenido({ params, searchParams }: Props) {
                   <td className="p-3">{h?.sistema_pension === "AFP" ? `AFP ${h.codigo_afp} (${h.tipo_comision === "FLUJO" ? "flujo" : "mixta"})` : "ONP"}</td>
                   <td className="p-3">{REGIMEN_TRABAJADOR[h?.regimen_trabajador ?? ""] ?? "—"}</td>
                   <td className="p-3">{fechaPe(t.fecha_ingreso)}</td>
-                  <td className="p-3"><Link href={`/empresas/${id}/trabajadores/${t.id_trabajador}`} className="font-bold text-[#4a55db] underline">Ver ficha</Link></td>
+                  <td className="p-3"><Link href={`/empresas/${id}/trabajadores/${t.id_trabajador}`} className="font-bold text-brand underline">Ver ficha</Link></td>
                 </tr>
               );
             })}
@@ -88,7 +88,7 @@ async function Contenido({ params, searchParams }: Props) {
         </table>
       </div>
       {puedeEditar && (
-        <details id="nuevo" open={Boolean(error)} className="rounded-2xl border bg-white p-6 shadow-sm">
+        <details id="nuevo" open={Boolean(error)} className="rounded-2xl border bg-surface p-6 shadow-sm">
           <summary className="cursor-pointer text-base font-bold">+ Registrar trabajador</summary>
           <form action={registrarTrabajador} className="mt-4 space-y-4">
             <input type="hidden" name="empresa" value={id} />
@@ -123,7 +123,7 @@ async function Contenido({ params, searchParams }: Props) {
 
 export default function TrabajadoresPage(props: Props) {
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-6xl space-y-5">
         <Migas items={[{ href: "/empresas", label: "← Mis empresas" }]} />
         <Suspense fallback={<p className="text-sm text-slate-500">Cargando trabajadores…</p>}><Contenido {...props} /></Suspense>

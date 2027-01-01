@@ -59,11 +59,11 @@ async function Contenido({searchParams}:Props){
 
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
-   <Link href="/demo/planillas" className="text-blue-700 underline">
+   <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas
    </Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">CONTROL DE CALIDAD · ENTORNO DE DEMOSTRACIÓN</p>
+    <p className="text-sm font-bold text-brand">CONTROL DE CALIDAD · ENTORNO DE DEMOSTRACIÓN</p>
     <h1 className="mt-2 text-3xl font-bold">Revisión integral antes del cálculo</h1>
     <p className="mt-2 text-slate-600">
      Diez controles de calidad de información. Distingue problemas técnicos,
@@ -72,17 +72,17 @@ async function Contenido({searchParams}:Props){
     </p>
    </header>
 
-   <section className="rounded-xl bg-white p-5 shadow-sm">
+   <section className="rounded-xl bg-surface p-5 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">Periodo
       <input name="periodo" type="month" defaultValue={periodo}
        required className="rounded-lg border p-3"/>
      </label>
-     <button type="submit" className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button type="submit" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Ejecutar diagnóstico
      </button>
     </form>
-    <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold text-blue-700">
+    <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold text-brand">
      <Link href={`/demo/control-calidad/exportar?periodo=${periodo}`} className="underline">
       Exportar diagnóstico CSV
      </Link>
@@ -98,7 +98,7 @@ async function Contenido({searchParams}:Props){
    {error?<p role="alert" className="rounded-xl bg-amber-50 p-5 text-amber-900">
     No fue posible ejecutar los controles. Comprueba que la demostración esté activa.
    </p>:<>
-    <section className="rounded-xl border border-blue-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-indigo-200 bg-surface p-5 shadow-sm">
      <h2 className="text-lg font-bold">Guardar esta revisión para compararla después</h2>
      <p className="mt-2 text-sm text-slate-600">
       La captura almacena el resultado de estos diez controles, con fecha,
@@ -112,12 +112,12 @@ async function Contenido({searchParams}:Props){
         defaultValue={`Control mensual ${periodo}`}
         className="rounded-lg border p-3"/>
       </label>
-      <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+      <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
        Guardar captura
       </button>
      </form>
      <Link href={`/demo/historial-control-calidad?periodo=${periodo}`}
-      className="mt-3 inline-block text-sm font-semibold text-blue-700 underline">
+      className="mt-3 inline-block text-sm font-semibold text-brand underline">
       Ver capturas históricas
      </Link>
     </section>
@@ -128,14 +128,14 @@ async function Contenido({searchParams}:Props){
       ["Necesitan revisión",pendientes],
       ["Condiciones bloqueantes",bloqueantes],
      ] as [string,number][]).map(([label,n])=>
-      <div key={label} className="rounded-xl bg-white p-5 shadow-sm">
+      <div key={label} className="rounded-xl bg-surface p-5 shadow-sm">
        <p className="text-sm text-slate-600">{label}</p>
        <p className="mt-2 text-2xl font-bold">{n}</p>
       </div>
      )}
     </div>
 
-    <section className="rounded-xl border border-rose-200 bg-white p-5">
+    <section className="rounded-xl border border-rose-200 bg-surface p-5">
      <h2 className="text-xl font-bold text-rose-900">No apto para nómina legal completa</h2>
      <p className="mt-2 text-sm text-slate-700">
       Las simulaciones ONP/AFP existentes no incluyen todos los conceptos,
@@ -148,7 +148,7 @@ async function Contenido({searchParams}:Props){
     {grupos.map(grupo=>{
      const lista=controles.filter(c=>c.grupo===grupo);
      if(lista.length===0)return null;
-     return <section key={grupo} className="rounded-xl bg-white p-6 shadow-sm">
+     return <section key={grupo} className="rounded-xl bg-surface p-6 shadow-sm">
       <h2 className="text-xl font-bold">{grupo.replaceAll("_"," ")}</h2>
       <div className="mt-4 space-y-3">
        {lista.map(c=>
@@ -164,7 +164,7 @@ async function Contenido({searchParams}:Props){
          </div>
          {enlaces[c.codigo]&&<Link
           href={`${enlaces[c.codigo].href}?periodo=${periodo}`}
-          className="mt-3 inline-block text-sm font-semibold text-blue-700 underline">
+          className="mt-3 inline-block text-sm font-semibold text-brand underline">
           {enlaces[c.codigo].texto}
          </Link>}
         </article>

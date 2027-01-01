@@ -49,14 +49,14 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
     return {empresa:e,items:(data??[]) as Invitacion[],miembros:(miembros??[]) as Miembro[]};
   }));
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-4xl space-y-5">
-        <nav className="flex flex-wrap gap-5 text-sm font-semibold text-[#4a55db]">
+        <nav className="flex flex-wrap gap-5 text-sm font-semibold text-brand">
           <Link href="/dashboard">← Volver al panel</Link>
           <Link href="/empresas">Mis empresas</Link>
         </nav>
         <header>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#4a55db]">Administración empresarial</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">Administración empresarial</p>
           <h1 className="mt-2 text-3xl font-extrabold">Invitaciones a tu empresa</h1>
           <p className="mt-2 text-sm text-slate-600">Invita por correo y define permisos sin compartir contraseñas.</p>
         </header>
@@ -67,14 +67,14 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
         {estado==="rol_cambiado" && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-emerald-900">Rol actualizado. El cambio quedó registrado en la auditoría.</p>}
         {(estado==="error_rol" || estado==="rol_invalido") && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-900">No se pudo cambiar el rol. Solo el dueño puede hacerlo y no aplica a propietarios.</p>}
         {empresas.length===0 ? (
-          <section className="rounded-2xl border bg-white p-6">
+          <section className="rounded-2xl border bg-surface p-6">
             <p className="font-semibold">No tienes una empresa donde seas propietario.</p>
             <p className="mt-2 text-sm text-slate-600">Solo los dueños pueden crear invitaciones. En la demostración puedes seguir revisando tus propios datos.</p>
           </section>
         ) : (
           <>
             <InvitarForm empresas={empresas}/>
-            <section className="space-y-3 rounded-2xl border bg-white p-5">
+            <section className="space-y-3 rounded-2xl border bg-surface p-5">
               <h2 className="text-lg font-bold">Estado de invitaciones</h2>
               {listas.every(g=>g.items.length===0) && <p className="text-sm text-slate-500">Todavía no hay invitaciones.</p>}
               {listas.flatMap(g=>g.items.map(i=> (
@@ -93,12 +93,12 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
                 </div>
               )))}
             </section>
-            <section className="space-y-4 rounded-2xl border bg-white p-5">
+            <section className="space-y-4 rounded-2xl border bg-surface p-5">
               <h2 className="text-lg font-bold">Colaboradores con acceso</h2>
               <p className="text-sm text-slate-600">Aquí puedes cambiar el rol de un colaborador o retirar su acceso. No se borra su cuenta ni el historial de las planillas.</p>
               {listas.map(grupo => (
                 <div key={grupo.empresa.id_empresa} className="space-y-2">
-                  <h3 className="text-sm font-extrabold text-[#4a55db]">{grupo.empresa.razon_social}</h3>
+                  <h3 className="text-sm font-extrabold text-brand">{grupo.empresa.razon_social}</h3>
                   {grupo.miembros.map(m=>(
                     <div key={m.id_usuario} className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 py-3">
                       <div>
@@ -112,12 +112,12 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
                           <input type="hidden" name="miembro" value={m.id_usuario}/>
                           <label className="sr-only" htmlFor={`rol-${grupo.empresa.id_empresa}-${m.id_usuario}`}>Rol de {m.correo}</label>
                           <select id={`rol-${grupo.empresa.id_empresa}-${m.id_usuario}`} name="rol" defaultValue={m.rol}
-                            className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold">
+                            className="rounded-lg border border-slate-200 bg-surface px-2 py-2 text-xs font-semibold">
                             <option value="REVISOR">Revisor</option>
                             <option value="CONTADOR">Contador</option>
                             <option value="RRHH">RRHH</option>
                           </select>
-                          <button type="submit" className="rounded-lg border border-indigo-200 px-3 py-2 text-xs font-bold text-[#4a55db] hover:bg-indigo-50">Cambiar rol</button>
+                          <button type="submit" className="rounded-lg border border-indigo-200 px-3 py-2 text-xs font-bold text-brand hover:bg-indigo-50">Cambiar rol</button>
                         </form>
                         <details className="min-w-[172px] text-sm">
                           <summary className="cursor-pointer rounded-lg border border-red-200 px-3 py-2 font-semibold text-red-700">Retirar acceso</summary>
@@ -126,7 +126,7 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
                             <form action={retirarMiembroEmpresa}>
                               <input type="hidden" name="empresa" value={grupo.empresa.id_empresa}/>
                               <input type="hidden" name="miembro" value={m.id_usuario}/>
-                              <button type="submit" className="rounded-lg bg-red-700 px-3 py-2 text-xs font-bold text-white">Sí, retirar acceso</button>
+                              <button type="submit" className="rounded-lg bg-danger px-3 py-2 text-xs font-bold text-white">Sí, retirar acceso</button>
                             </form>
                           </div>
                         </details>
@@ -147,7 +147,7 @@ async function InvitacionesEmpresaPageContent({ searchParams }: Props) {
 
 export default function InvitacionesEmpresaPage(props: Props) {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Cargando invitaciones…</main>}>
+    <Suspense fallback={<main className="min-h-screen bg-canvas p-8 text-sm text-slate-600">Cargando invitaciones…</main>}>
       <InvitacionesEmpresaPageContent {...props}/>
     </Suspense>
   );

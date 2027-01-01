@@ -73,14 +73,14 @@ async function Contenido({searchParams}:Props){
 
   return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
     <div className="mx-auto max-w-5xl space-y-6">
-      <Link href="/demo/asistencias" className="text-blue-700 underline">
+      <Link href="/demo/asistencias" className="text-brand underline">
         Volver a incidencias
       </Link>
-      <Link href="/demo/auditoria-sustentos" className="font-semibold text-blue-700 underline">
+      <Link href="/demo/auditoria-sustentos" className="font-semibold text-brand underline">
         Ver historial de enlaces emitidos
       </Link>
       <header>
-        <p className="text-sm font-bold text-blue-700">EXPEDIENTES · ENTORNO DE PRUEBA</p>
+        <p className="text-sm font-bold text-brand">EXPEDIENTES · ENTORNO DE PRUEBA</p>
         <h1 className="mt-2 text-3xl font-bold">Documentos de sustento</h1>
         <p className="mt-2 text-slate-600">
           Adjunta archivos ficticios para explicar las incidencias. El almacenamiento
@@ -89,7 +89,7 @@ async function Contenido({searchParams}:Props){
         </p>
       </header>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className="rounded-xl bg-surface p-6 shadow-sm">
         <form method="get" className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-2 text-sm">
             Periodo
@@ -102,7 +102,7 @@ async function Contenido({searchParams}:Props){
         </form>
       </section>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className="rounded-xl bg-surface p-6 shadow-sm">
         <h2 className="text-xl font-bold">Adjuntar sustento privado</h2>
         {activo!==true||!demo?
           <p className="mt-4 rounded-lg bg-amber-50 p-4 text-amber-900">
@@ -116,7 +116,7 @@ async function Contenido({searchParams}:Props){
         }
       </section>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className="rounded-xl bg-surface p-6 shadow-sm">
         <h2 className="text-xl font-bold">Documentos del mes</h2>
         {documentos.length===0?(
           <p className="mt-4 text-slate-600">No hay documentos vinculados en este periodo.</p>
@@ -133,7 +133,7 @@ async function Contenido({searchParams}:Props){
                   {(doc.tamano_bytes/1024).toFixed(1)} KB · {doc.tipo_mime}
                 </p>
                 <Link href={`/demo/sustentos/archivo/${doc.id_sustento}`}
-                  className="mt-3 inline-block font-semibold text-blue-700 underline">
+                  className="mt-3 inline-block font-semibold text-brand underline">
                   Abrir archivo autorizado
                 </Link>
               </article>

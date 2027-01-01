@@ -37,29 +37,29 @@ async function Contenido({ searchParams }: Props) {
     <>
       <Avisos estado={estado} error={error} />
       {!esAdmin && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Puedes consultar los parámetros. Solo el administrador normativo puede registrarlos o cambiarlos.</p>}
-      <form role="search" action="/admin/parametros-legales" className="flex flex-wrap items-end gap-3 rounded-2xl border bg-white p-4">
+      <form role="search" action="/admin/parametros-legales" className="flex flex-wrap items-end gap-3 rounded-2xl border bg-surface p-4">
         <label className={etiqueta}>Vigentes al<input type="date" name="fecha" defaultValue={fechaFiltro} className={campo} /></label>
         <label className={etiqueta}>Código<input name="codigo" defaultValue={codigoFiltro} placeholder="RMV, UIT…" className={campo} /></label>
-        <button type="submit" className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold">Buscar</button>
-        {(fechaFiltro || codigoFiltro) && <Link href="/admin/parametros-legales" className="pb-2.5 text-sm text-[#4a55db] underline">Ver todos</Link>}
+        <button type="submit" className="rounded-xl border border-slate-300 bg-surface px-4 py-2.5 text-sm font-semibold">Buscar</button>
+        {(fechaFiltro || codigoFiltro) && <Link href="/admin/parametros-legales" className="pb-2.5 text-sm text-brand underline">Ver todos</Link>}
       </form>
       <div className="space-y-3">
-        {lista.length === 0 && <p className="rounded-xl border bg-white p-4 text-sm text-slate-500">No hay parámetros para ese criterio.</p>}
+        {lista.length === 0 && <p className="rounded-xl border bg-surface p-4 text-sm text-slate-500">No hay parámetros para ese criterio.</p>}
         {lista.map(p => {
           const vigente = p.vigente_desde <= hoy && p.vigente_hasta > hoy;
           const futuro = p.vigente_desde > hoy;
           return (
-            <article key={`${p.codigo}-${p.vigente_desde}`} className="rounded-2xl border bg-white p-4 shadow-sm">
+            <article key={`${p.codigo}-${p.vigente_desde}`} className="rounded-2xl border bg-surface p-4 shadow-sm">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-bold">{p.codigo} <span className="ml-2 text-lg text-[#4a55db]">{valorTexto(p)}</span></h2>
+                <h2 className="font-bold">{p.codigo} <span className="ml-2 text-lg text-brand">{valorTexto(p)}</span></h2>
                 <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${vigente ? "bg-emerald-100 text-emerald-800" : futuro ? "bg-sky-100 text-sky-800" : "bg-slate-100 text-slate-600"}`}>{vigente ? "Vigente" : futuro ? "Futuro" : "Histórico"}</span>
               </div>
               <p className="mt-1 text-sm text-slate-600">Del {fechaPe(p.vigente_desde)} al {fechaPe(p.vigente_hasta)} (fin no incluido) · {p.descripcion}</p>
-              <a href={p.fuente_url} target="_blank" rel="noreferrer" className="mt-1 inline-block break-all text-xs text-[#4a55db] underline">{p.fuente_url}</a>
+              <a href={p.fuente_url} target="_blank" rel="noreferrer" className="mt-1 inline-block break-all text-xs text-brand underline">{p.fuente_url}</a>
               {esAdmin && (
                 <div className="mt-3 flex flex-wrap gap-3">
                   <details className="text-sm">
-                    <summary className="cursor-pointer font-semibold text-[#4a55db]">Modificar</summary>
+                    <summary className="cursor-pointer font-semibold text-brand">Modificar</summary>
                     <form action={modificarParametro} className="mt-2 grid gap-3 rounded-xl border p-3 sm:grid-cols-2">
                       <input type="hidden" name="codigo" value={p.codigo} /><input type="hidden" name="vigente_desde" value={p.vigente_desde} />
                       <label className={etiqueta}>Valor<input name="valor" type="number" step="0.0001" min={0} defaultValue={p.valor} readOnly={!futuro} className={campo + (futuro ? "" : " bg-slate-100")} /></label>
@@ -76,7 +76,7 @@ async function Contenido({ searchParams }: Props) {
                       <form action={eliminarParametro} className="mt-2 space-y-2 rounded-xl border border-red-200 p-3">
                         <input type="hidden" name="codigo" value={p.codigo} /><input type="hidden" name="vigente_desde" value={p.vigente_desde} />
                         <label className={etiqueta}>Motivo<input name="motivo" required minLength={5} placeholder="Registrado por error…" className={campo} /></label>
-                        <button type="submit" className="rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white">Confirmar eliminación</button>
+                        <button type="submit" className="rounded-xl bg-danger px-4 py-2 text-sm font-bold text-white">Confirmar eliminación</button>
                       </form>
                     </details>
                   )}
@@ -87,7 +87,7 @@ async function Contenido({ searchParams }: Props) {
         })}
       </div>
       {esAdmin && (
-        <details id="nuevo" open={Boolean(error)} className="rounded-2xl border bg-white p-5 shadow-sm">
+        <details id="nuevo" open={Boolean(error)} className="rounded-2xl border bg-surface p-5 shadow-sm">
           <summary className="cursor-pointer text-base font-bold">+ Registrar parámetro</summary>
           <form action={registrarParametro} className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className={etiqueta}>Código<input name="codigo" required placeholder="RMV" className={campo} /></label>
@@ -110,7 +110,7 @@ async function Contenido({ searchParams }: Props) {
 
 export default function ParametrosLegalesPage(props: Props) {
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-4xl space-y-5">
         <Migas items={[{ href: "/dashboard", label: "← Volver al panel" }, { href: "/admin/parametros", label: "Tasas de AFP y ONP" }]} />
         <Encabezado grupo="Administración normativa" titulo="Parámetros legales" texto="RMV, UIT, EsSalud, asignación familiar y recargos, cada uno con su vigencia y la norma que lo sustenta. Las tasas de AFP y ONP se aprueban en su propia pantalla." />

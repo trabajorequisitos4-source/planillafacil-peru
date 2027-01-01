@@ -38,7 +38,7 @@ async function Contenido({ params, searchParams }: Props) {
   </>);
 
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-3xl space-y-5">
         <Migas items={[{ href: "/empresas", label: "← Mis empresas" }, { href: `/empresas/${id}/planillas`, label: "Planillas" }]} />
         <Encabezado grupo={empresa.razon_social} titulo="Novedades del mes" texto={nombreMes(mes)} />
@@ -48,9 +48,9 @@ async function Contenido({ params, searchParams }: Props) {
           <label className={etiqueta}>Trabajador o DNI<input name="q" defaultValue={q ?? ""} className={campo} /></label>
           <button className={botonSecundario}>Buscar</button>
         </form>
-        {cerrado && <p className="rounded-xl border bg-white p-3 text-sm">La planilla de este mes está aprobada: las novedades solo se consultan.</p>}
+        {cerrado && <p className="rounded-xl border bg-surface p-3 text-sm">La planilla de este mes está aprobada: las novedades solo se consultan.</p>}
         {puedeEditar && !cerrado && (
-          <form action={registrarNovedad} className="grid gap-3 rounded-2xl border bg-white p-5 sm:grid-cols-2">
+          <form action={registrarNovedad} className="grid gap-3 rounded-2xl border bg-surface p-5 sm:grid-cols-2">
             {ocultos()}
             <label className={etiqueta}>Trabajador
               <select name="trabajador" required className={campo}>
@@ -62,17 +62,17 @@ async function Contenido({ params, searchParams }: Props) {
             <button className={`${botonPrimario} sm:col-span-2`}>Registrar novedad</button>
           </form>
         )}
-        {novedades.length === 0 && <p className="rounded-2xl border bg-white p-5 text-sm">No hay novedades para mostrar.</p>}
+        {novedades.length === 0 && <p className="rounded-2xl border bg-surface p-5 text-sm">No hay novedades para mostrar.</p>}
         {novedades.map(n => {
           const tipo = TIPOS_NOVEDAD[n.tipo];
           const soloDinero = n.monto !== null;
           return (
-            <article key={n.id_novedad} className="rounded-2xl border bg-white p-4 text-sm">
+            <article key={n.id_novedad} className="rounded-2xl border bg-surface p-4 text-sm">
               <p className="font-bold">{n.trabajadores.apellidos}, {n.trabajadores.nombres}</p>
               <p>{tipo?.nombre ?? n.tipo}: {soloDinero ? soles(n.monto!) : `${n.cantidad} ${tipo?.unidad}`}{n.observacion && ` · ${n.observacion}`}</p>
               {puedeEditar && !cerrado && (
                 <details className="mt-2">
-                  <summary className="cursor-pointer font-semibold text-[#4a55db]">Modificar o eliminar</summary>
+                  <summary className="cursor-pointer font-semibold text-brand">Modificar o eliminar</summary>
                   <form action={modificarNovedad} className="mt-2 flex flex-wrap items-end gap-2">
                     {ocultos(n.id_novedad)}
                     <label className={etiqueta}>{soloDinero ? "Importe (S/)" : `Cantidad (${tipo?.unidad})`}
@@ -90,7 +90,7 @@ async function Contenido({ params, searchParams }: Props) {
             </article>
           );
         })}
-        <Link href={`/empresas/${id}/planillas`} className="text-sm font-semibold text-[#4a55db] underline">Ir a calcular la planilla →</Link>
+        <Link href={`/empresas/${id}/planillas`} className="text-sm font-semibold text-brand underline">Ir a calcular la planilla →</Link>
       </div>
     </main>
   );

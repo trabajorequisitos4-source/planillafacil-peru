@@ -70,15 +70,15 @@ async function Contenido({searchParams}:Props){
 
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
-   <Link href="/demo/conceptos-laborales" className="text-blue-700 underline">
+   <Link href="/demo/conceptos-laborales" className="text-brand underline">
     Volver a la matriz laboral
    </Link>
    {demo&&<Link href="/demo/auditoria-normativa"
-     className="font-semibold text-blue-700 underline">Ver auditoría de invitaciones y decisiones</Link>}
+     className="font-semibold text-brand underline">Ver auditoría de invitaciones y decisiones</Link>}
    {demo&&<Link href="/demo/cobertura-normativa"
-     className="ml-4 font-semibold text-blue-700 underline">Ver cobertura documental</Link>}
+     className="ml-4 font-semibold text-brand underline">Ver cobertura documental</Link>}
    <header>
-    <p className="text-sm font-semibold text-blue-700">CONTROL DOCUMENTAL DE REGLAS · DEMO</p>
+    <p className="text-sm font-semibold text-brand">CONTROL DOCUMENTAL DE REGLAS · DEMO</p>
     <h1 className="mt-2 text-3xl font-bold">Revisión de evidencias normativas</h1>
     <p className="mt-2 text-slate-600">
      Presenta referencias normativas, solicita una revisión independiente
@@ -88,7 +88,7 @@ async function Contenido({searchParams}:Props){
    </header>
 
    {mensaje&&estados[mensaje]&&<p role={errores.includes(mensaje)?"alert":"status"}
-     className="rounded-xl bg-blue-50 p-4 text-blue-950">{estados[mensaje]}</p>}
+     className="rounded-xl bg-indigo-50 p-4 text-indigo-950">{estados[mensaje]}</p>}
 
    <section className="grid gap-3 sm:grid-cols-3">
     {([
@@ -96,14 +96,14 @@ async function Contenido({searchParams}:Props){
      ["Expedientes pendientes",pendientes],
      ["Evidencias revisadas",revisadas],
     ] as [string,number][]).map(([titulo,cantidad])=>
-     <div key={titulo} className="rounded-xl bg-white p-5 shadow-sm">
+     <div key={titulo} className="rounded-xl bg-surface p-5 shadow-sm">
       <p className="text-sm text-slate-600">{titulo}</p>
       <p className="mt-2 text-2xl font-bold">{cantidad}</p>
      </div>)}
    </section>
 
    {(invitaciones.data??[]).length>0&&(
-    <section className="rounded-xl border border-amber-200 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-amber-200 bg-surface p-6 shadow-sm">
      <h2 className="text-xl font-bold">Invitaciones por responder</h2>
      <p className="mt-2 text-sm text-slate-600">
       Aceptar permite consultar y revisar únicamente evidencias normativas
@@ -115,7 +115,7 @@ async function Contenido({searchParams}:Props){
        <input type="hidden" name="id_demo" value={i.id_demo}/>
        <span className="flex-1 text-xs text-slate-600">Entorno: {i.id_demo}</span>
        <button name="respuesta" value="ACEPTAR"
-        className="rounded-lg bg-blue-700 px-4 py-2 text-white">Aceptar</button>
+        className="rounded-lg bg-brand px-4 py-2 text-white">Aceptar</button>
        <button name="respuesta" value="RECHAZAR"
         className="rounded-lg border px-4 py-2">Rechazar</button>
       </form>)}
@@ -123,7 +123,7 @@ async function Contenido({searchParams}:Props){
    )}
 
    {demo&&<>
-    <section className="rounded-xl bg-white p-6 shadow-sm">
+    <section className="rounded-xl bg-surface p-6 shadow-sm">
      <h2 className="text-xl font-bold">1. Presentar una evidencia</h2>
      <p className="mt-2 text-sm text-slate-600">
       Utiliza una fuente verificable y explica su ámbito. El expediente se
@@ -156,13 +156,13 @@ async function Contenido({searchParams}:Props){
         rows={4} required className="rounded-lg border p-3"
         placeholder="Explica qué demuestra la fuente, el periodo y las condiciones de aplicación."/>
       </label>
-      <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white sm:col-span-2">
+      <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white sm:col-span-2">
        Presentar expediente pendiente
       </button>
      </form>
     </section>
 
-    <section className="rounded-xl bg-white p-6 shadow-sm">
+    <section className="rounded-xl bg-surface p-6 shadow-sm">
      <h2 className="text-xl font-bold">2. Invitar un revisor independiente</h2>
      <p className="mt-2 text-sm text-slate-600">
       Debe existir otra cuenta con correo confirmado. La invitación necesita
@@ -175,7 +175,7 @@ async function Contenido({searchParams}:Props){
         placeholder="revisor@ejemplo.com" className="rounded-lg border p-3"/>
       </label>
       <button name="operacion" value="INVITAR"
-       className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+       className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
        Invitar
       </button>
       <button name="operacion" value="REVOCAR"
@@ -184,14 +184,14 @@ async function Contenido({searchParams}:Props){
     </section>
    </>}
 
-   {cola.length>0&&<section className="rounded-xl bg-white p-6 shadow-sm">
+   {cola.length>0&&<section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">3. Mi cola de revisión ({cola.length})</h2>
     <div className="mt-5 space-y-4">
      {cola.map(e=><article key={e.id_expediente} className="rounded-lg border p-5">
       <h3 className="font-semibold">{e.nombre} · {e.ambito}</h3>
       <p className="mt-2 text-sm text-slate-700">{e.resumen}</p>
       <a href={e.url_evidencia} target="_blank" rel="noopener noreferrer"
-       className="mt-2 inline-block text-sm text-blue-700 underline">
+       className="mt-2 inline-block text-sm text-brand underline">
        Abrir evidencia externa (verifica la fuente)
       </a>
       <form action={revisarEvidencia} className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -207,7 +207,7 @@ async function Contenido({searchParams}:Props){
         <input name="comentario" maxLength={1000}
          className="rounded-lg border p-3"/>
        </label>
-       <button className="rounded-lg bg-blue-700 px-4 py-3 font-semibold text-white sm:col-span-2">
+       <button className="rounded-lg bg-brand px-4 py-3 font-semibold text-white sm:col-span-2">
         Registrar decisión auditada
        </button>
       </form>
@@ -215,7 +215,7 @@ async function Contenido({searchParams}:Props){
     </div>
    </section>}
 
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Historial documental ({expedientesLista.length})</h2>
     {expedientesLista.length===0?<p className="mt-3 text-slate-600">
      Todavía no hay expedientes visibles para tu cuenta.
@@ -233,7 +233,7 @@ async function Contenido({searchParams}:Props){
        Revisión: {e.comentario_revision}
       </p>}
       <a href={e.url_evidencia} target="_blank" rel="noopener noreferrer"
-       className="mt-2 inline-block text-sm text-blue-700 underline">
+       className="mt-2 inline-block text-sm text-brand underline">
        Consultar referencia aportada
       </a>
      </article>)}

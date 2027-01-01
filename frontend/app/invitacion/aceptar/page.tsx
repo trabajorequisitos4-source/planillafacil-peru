@@ -23,11 +23,11 @@ async function AceptarInvitacionPageContent({ searchParams }: Props) {
     vista = Array.isArray(data) && data.length===1 ? data[0] as Vista : null;
   }
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#eef0f5] px-4 py-10 text-slate-900">
-      <section className="w-full max-w-lg space-y-5 rounded-3xl border bg-white p-7 shadow-lg sm:p-9">
-        <Link href="/" className="text-sm font-bold text-[#4a55db]">← PlanillaFácil Perú</Link>
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-10 text-slate-900">
+      <section className="w-full max-w-lg space-y-5 rounded-3xl border bg-surface p-7 shadow-lg sm:p-9">
+        <Link href="/" className="text-sm font-bold text-brand">← PlanillaFácil Perú</Link>
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-[#4a55db]">Acceso por invitación</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-brand">Acceso por invitación</p>
           <h1 className="mt-3 text-3xl font-extrabold">Unirte a una empresa</h1>
         </div>
         {!valido ? (
@@ -38,12 +38,12 @@ async function AceptarInvitacionPageContent({ searchParams }: Props) {
           <div className="space-y-4">
             <p className="text-sm leading-6 text-slate-600">Debes iniciar sesión con <strong>exactamente el correo que recibió la invitación</strong>. El enlace solo no otorga acceso.</p>
             <Link href={"/login?continuar="+encodeURIComponent(continuar)}
-              className="block rounded-xl bg-[#4a55db] px-5 py-3 text-center font-bold text-white">
+              className="block rounded-xl bg-brand px-5 py-3 text-center font-bold text-white">
               Ya tengo cuenta · Iniciar sesión
             </Link>
             {nuevoRegistroHabilitado ? (
               <Link href={"/registro?codigo="+codigo}
-                className="block rounded-xl border border-[#4a55db] px-5 py-3 text-center font-bold text-[#4a55db]">
+                className="block rounded-xl border border-brand px-5 py-3 text-center font-bold text-brand">
                 No tengo cuenta · Registrarme
               </Link>
             ) : (
@@ -59,12 +59,12 @@ async function AceptarInvitacionPageContent({ searchParams }: Props) {
               No hay una invitación vigente para este correo. Puede estar vencida, utilizada o destinada a otra cuenta. Verifica también que tu correo esté confirmado.
             </p>
             <Link href={"/login?continuar="+encodeURIComponent(continuar)}
-              className="block text-sm font-bold text-[#4a55db] underline">Cambiar de cuenta</Link>
+              className="block text-sm font-bold text-brand underline">Cambiar de cuenta</Link>
           </div>
         ) : (
           <div className="space-y-3">
             <p className="text-sm text-slate-600">Sesión confirmada: <strong>{user.email}</strong></p>
-            <div className="rounded-2xl border bg-[#f5f6ff] p-5">
+            <div className="rounded-2xl border bg-brand-soft p-5">
               <p className="text-xs font-bold uppercase text-slate-500">Empresa que te invita</p>
               <p className="mt-2 text-lg font-extrabold">{vista.empresa}</p>
               <p className="mt-2 text-sm text-slate-700">Rol: <strong>{vista.rol}</strong></p>
@@ -81,7 +81,7 @@ async function AceptarInvitacionPageContent({ searchParams }: Props) {
 
 export default function AceptarInvitacionPage(props: Props) {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Comprobando invitación…</main>}>
+    <Suspense fallback={<main className="min-h-screen bg-canvas p-8 text-sm text-slate-600">Comprobando invitación…</main>}>
       <AceptarInvitacionPageContent {...props}/>
     </Suspense>
   );

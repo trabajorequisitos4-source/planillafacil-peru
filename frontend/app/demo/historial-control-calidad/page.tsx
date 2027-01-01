@@ -41,34 +41,34 @@ async function Contenido({searchParams}:Props){
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
    <Link href={`/demo/control-calidad?periodo=${periodo}`}
-    className="text-blue-700 underline">
+    className="text-brand underline">
     Volver al control mensual
    </Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">TRAZABILIDAD DE CONTROL INTERNO</p>
+    <p className="text-sm font-bold text-brand">TRAZABILIDAD DE CONTROL INTERNO</p>
     <h1 className="mt-2 text-3xl font-bold">Historial del control de calidad</h1>
     <p className="mt-2 text-slate-600">
      Guarda y consulta los hallazgos de un mes en distintos momentos.
      El historial no modifica ni reemplaza las planillas emitidas.
     </p>
    </header>
-   {estado==="guardado"&&<p role="status" className="rounded-xl bg-blue-50 p-4 text-blue-900">
+   {estado==="guardado"&&<p role="status" className="rounded-xl bg-indigo-50 p-4 text-indigo-900">
     La captura se guardó con una huella de integridad.
    </p>}
-   <section className="rounded-xl bg-white p-5 shadow-sm">
+   <section className="rounded-xl bg-surface p-5 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">Periodo
       <input type="month" name="periodo" defaultValue={periodo}
        className="rounded-lg border p-3" required/>
      </label>
-     <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Consultar historial
      </button>
     </form>
    </section>
    {error?<p role="alert" className="rounded-xl bg-amber-50 p-5 text-amber-900">
     No fue posible consultar las capturas guardadas.
-   </p>:<section className="rounded-xl bg-white p-6 shadow-sm">
+   </p>:<section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Capturas del periodo ({capturas.length})</h2>
     {capturas.length===0?<p className="mt-3 text-slate-600">
      Todavía no hay capturas históricas para este mes.
@@ -87,7 +87,7 @@ async function Contenido({searchParams}:Props){
         {c.cantidad_bloqueos} bloqueos
        </span>
       </div>
-      <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
+      <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-brand">
        <Link href={`?periodo=${periodo}&captura=${c.id_captura}`}
         className="underline">Ver diez controles guardados</Link>
        <Link href={`/demo/historial-control-calidad/exportar/${c.id_captura}`}
@@ -96,7 +96,7 @@ async function Contenido({searchParams}:Props){
      </article>)}
     </div>}
    </section>}
-   {seleccionado&&<section className="rounded-xl bg-white p-6 shadow-sm">
+   {seleccionado&&<section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Resultados: {seleccionado.etiqueta}</h2>
     <p className="mt-3 break-all font-mono text-xs text-slate-600">
      SHA-256: {seleccionado.hash_sha256}

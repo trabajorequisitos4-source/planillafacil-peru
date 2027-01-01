@@ -22,7 +22,7 @@ const estilos = {
   ASISTENCIA: "bg-emerald-100 text-emerald-950",
   INASISTENCIA: "bg-rose-100 text-rose-950",
   TARDANZA: "bg-amber-100 text-amber-950",
-  PERMISO: "bg-blue-100 text-blue-900",
+  PERMISO: "bg-indigo-100 text-indigo-900",
   DESCANSO_MEDICO: "bg-violet-100 text-violet-950",
   VACACIONES: "bg-indigo-100 text-indigo-950",
   PENDIENTE: "bg-orange-50 text-orange-700",
@@ -78,28 +78,28 @@ async function Contenido({ searchParams }: Props) {
 
   return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
     <div className="mx-auto max-w-7xl space-y-6">
-      <Link href="/demo/jornadas" className="text-blue-700 underline">
+      <Link href="/demo/jornadas" className="text-brand underline">
         Volver a jornadas
       </Link>
       <header>
-        <p className="text-sm font-bold text-blue-700">CONTROL MENSUAL</p>
+        <p className="text-sm font-bold text-brand">CONTROL MENSUAL</p>
         <h1 className="mt-2 text-3xl font-bold">Calendario de asistencias</h1>
         <p className="mt-2 text-slate-600">
           Visualización diaria de registros y jornadas vigentes, sin aplicar descuentos.
           Los días vacíos de registro no equivalen a inasistencias.
         </p>
       </header>
-      <form method="get" className="flex flex-wrap items-end gap-3 rounded-xl bg-white p-5 shadow-sm">
+      <form method="get" className="flex flex-wrap items-end gap-3 rounded-xl bg-surface p-5 shadow-sm">
         <label className="flex flex-col gap-2 text-sm">
           Periodo
           <input type="month" name="periodo" defaultValue={mes}
             className="rounded-lg border p-3" required/>
         </label>
-        <button type="submit" className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+        <button type="submit" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
           Consultar calendario
         </button>
         <Link href="/demo/asistencias"
-          className="rounded-lg border border-blue-300 px-5 py-3 font-semibold text-blue-700">
+          className="rounded-lg border border-indigo-300 px-5 py-3 font-semibold text-brand">
           Registrar incidencia
         </Link>
       </form>
@@ -113,13 +113,13 @@ async function Contenido({ searchParams }: Props) {
             ["Días con registro",String(contadores.registrados)],
             ["Jornadas sin registro",String(contadores.pendientes)],
           ] as [string,string][]).map(([nombre,valor])=>
-            <div key={nombre} className="rounded-xl bg-white p-5 shadow-sm">
+            <div key={nombre} className="rounded-xl bg-surface p-5 shadow-sm">
               <p className="text-sm text-slate-500">{nombre}</p>
               <p className="mt-2 text-2xl font-bold">{valor}</p>
             </div>)}
         </div>
 
-        <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-xl bg-surface shadow-sm">
           <table className="w-full min-w-[1200px] border-collapse text-center text-xs">
             <thead className="bg-slate-50">
               <tr>
@@ -132,7 +132,7 @@ async function Contenido({ searchParams }: Props) {
             <tbody>
               {Array.from(personas.entries()).map(([id,p])=>
                 <tr key={id} className="border-t">
-                  <th scope="row" className="sticky left-0 z-10 bg-white p-3 text-left font-semibold">
+                  <th scope="row" className="sticky left-0 z-10 bg-surface p-3 text-left font-semibold">
                     {p.nombre}
                   </th>
                   {fechas.map(f=>{
@@ -155,7 +155,7 @@ async function Contenido({ searchParams }: Props) {
           </table>
         </div>
 
-        <section className="rounded-xl bg-white p-5">
+        <section className="rounded-xl bg-surface p-5">
           <h2 className="font-bold">Leyenda</h2>
           <div className="mt-3 flex flex-wrap gap-3 text-sm">
             {Object.entries(abreviaturas).map(([k,v])=>

@@ -57,7 +57,7 @@ export default function QuintaMensual({trabajadores}:{trabajadores:Trabajador[]}
   }finally{setCargando(false);}
  }
  const mesNumero=Number(mes.slice(5,7));
- return <section className="rounded-xl bg-white p-6 shadow-sm">
+ return <section className="rounded-xl bg-surface p-6 shadow-sm">
   <h2 className="text-xl font-bold">Retención mensual referencial de quinta categoría</h2>
   <p className="mt-2 text-sm text-slate-600">
    Basado en el método de proyección de SUNAT. Introduce datos ficticios
@@ -99,7 +99,7 @@ export default function QuintaMensual({trabajadores}:{trabajadores:Trabajador[]}
     montos de meses ya transcurridos, sin duplicar los proyectados.
    </p>
    <button disabled={cargando}
-    className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50 sm:col-span-2">
+    className="rounded-lg bg-brand px-5 py-3 font-semibold text-white disabled:opacity-50 sm:col-span-2">
     {cargando?"Calculando...":"Calcular retención hipotética"}
    </button>
   </form>
@@ -118,7 +118,7 @@ export default function QuintaMensual({trabajadores}:{trabajadores:Trabajador[]}
    </div>
    <p className="mt-4 text-sm text-slate-600">{resultado.advertencia}</p>
   </div>}
-  <a className="mt-4 inline-block text-sm font-semibold text-blue-700 underline"
+  <a className="mt-4 inline-block text-sm font-semibold text-brand underline"
    target="_blank" rel="noopener noreferrer"
    href="https://personas.sunat.gob.pe/trabajador-dependiente/como-me-deben-hacer-retencion-impuesto">
    Consultar método oficial SUNAT

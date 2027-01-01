@@ -24,13 +24,13 @@ async function Contenido({ params, searchParams }: Props) {
   if (fallo) throw new Error("No se pudieron consultar las planillas.");
 
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-3xl space-y-5">
         <Migas items={[{ href: "/empresas", label: "← Mis empresas" }, { href: `/empresas/${id}/novedades`, label: "Novedades del mes" }]} />
         <Encabezado grupo={empresa.razon_social} titulo="Planillas" />
         <AvisosPlanilla estado={estado} error={error} />
         {(rol === "DUENO" || rol === "CONTADOR") && (
-          <form action={calcularPlanilla} className="flex flex-wrap items-end gap-3 rounded-2xl border bg-white p-5">
+          <form action={calcularPlanilla} className="flex flex-wrap items-end gap-3 rounded-2xl border bg-surface p-5">
             <input type="hidden" name="empresa" value={id} />
             <label className={etiqueta}>Mes a calcular<input type="month" name="mes" defaultValue={mesActual()} required className={campo} /></label>
             <button className={botonPrimario}>Calcular planilla</button>
@@ -41,9 +41,9 @@ async function Contenido({ params, searchParams }: Props) {
           <button className={botonSecundario}>Buscar</button>
           {buscado && <Link href={`/empresas/${id}/planillas`} className="text-sm underline">Ver todas</Link>}
         </form>
-        {(data ?? []).length === 0 && <p className="rounded-2xl border bg-white p-5 text-sm">No hay planillas para mostrar.</p>}
+        {(data ?? []).length === 0 && <p className="rounded-2xl border bg-surface p-5 text-sm">No hay planillas para mostrar.</p>}
         {(data ?? []).map(p => (
-          <Link key={p.id_planilla} href={`/empresas/${id}/planillas/${p.id_planilla}`} className="block rounded-2xl border bg-white p-4 text-sm hover:border-[#4a55db]">
+          <Link key={p.id_planilla} href={`/empresas/${id}/planillas/${p.id_planilla}`} className="block rounded-2xl border bg-surface p-4 text-sm hover:border-brand">
             <span className="text-base font-bold capitalize">{nombreMes(p.periodo)}</span> · {p.estado}
             <span className="block text-slate-600">Neto {soles(p.total_neto)} · Aportes del empleador {soles(p.total_aportes)}</span>
           </Link>

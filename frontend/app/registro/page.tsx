@@ -10,9 +10,9 @@ async function RegistroPageContent({ searchParams }: Props) {
   const token = typeof codigo==="string" ? codigo : "";
   const nuevoRegistroHabilitado = process.env.INVITED_SIGNUP_ENABLED === "true";
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#eef0f5] px-4 py-10 text-slate-900">
-      <section className="w-full max-w-md rounded-3xl border bg-white p-7 shadow-lg sm:p-9">
-        <Link href="/" className="text-sm font-bold text-[#4a55db]">← PlanillaFácil Perú</Link>
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-10 text-slate-900">
+      <section className="w-full max-w-md rounded-3xl border bg-surface p-7 shadow-lg sm:p-9">
+        <Link href="/" className="text-sm font-bold text-brand">← PlanillaFácil Perú</Link>
         <h1 className="mt-5 text-3xl font-extrabold">Crear cuenta invitada</h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">
           Solo podrás unirte a la empresa si verificas el mismo correo al que se envió la invitación.
@@ -23,7 +23,7 @@ async function RegistroPageContent({ searchParams }: Props) {
             ? <div className="mt-5 space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
                 <p className="font-bold">Registro de cuentas nuevas pausado</p>
                 <p>Por ahora puedes aceptar invitaciones si ya tienes una cuenta con correo verificado. Los correos de confirmación para usuarios nuevos todavía no están configurados.</p>
-                <Link className="inline-block font-bold text-[#4a55db] underline" href={"/login?continuar="+encodeURIComponent("/invitacion/aceptar?codigo="+token)}>
+                <Link className="inline-block font-bold text-brand underline" href={"/login?continuar="+encodeURIComponent("/invitacion/aceptar?codigo="+token)}>
                   Ya tengo cuenta · Iniciar sesión
                 </Link>
               </div>
@@ -35,7 +35,7 @@ async function RegistroPageContent({ searchParams }: Props) {
 
 export default function RegistroPage(props: Props) {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Preparando registro…</main>}>
+    <Suspense fallback={<main className="min-h-screen bg-canvas p-8 text-sm text-slate-600">Preparando registro…</main>}>
       <RegistroPageContent {...props}/>
     </Suspense>
   );

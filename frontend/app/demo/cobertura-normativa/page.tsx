@@ -49,24 +49,24 @@ async function Contenido({searchParams}:Props){
 
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
-   <Link href="/demo/conceptos-laborales" className="text-blue-700 underline">
+   <Link href="/demo/conceptos-laborales" className="text-brand underline">
     Volver a conceptos laborales
    </Link>
    <header>
-    <p className="text-sm font-semibold text-blue-700">COBERTURA DE EVIDENCIAS</p>
+    <p className="text-sm font-semibold text-brand">COBERTURA DE EVIDENCIAS</p>
     <h1 className="mt-2 text-3xl font-bold">Mapa de revisión por concepto y base</h1>
     <p className="mt-2 text-slate-600">
      Cada casilla representa una combinación de concepto laboral y base.
      Un documento examinado no implica que la base esté legalmente aprobada.
     </p>
    </header>
-   <section className="rounded-xl bg-white p-5 shadow-sm">
+   <section className="rounded-xl bg-surface p-5 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">Periodo
       <input type="month" name="periodo" defaultValue={periodo}
        required className="rounded-lg border p-3"/>
      </label>
-     <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Consultar cobertura
      </button>
     </form>
@@ -86,7 +86,7 @@ async function Contenido({searchParams}:Props){
    {error?<p role="alert" className="rounded-xl bg-amber-50 p-5 text-amber-900">
     No se pudo cargar la matriz. Verifica que tu demostración siga activa.
    </p>:(
-    <section className="overflow-x-auto rounded-xl bg-white shadow-sm">
+    <section className="overflow-x-auto rounded-xl bg-surface shadow-sm">
      <table className="w-full min-w-[1120px] border-collapse text-left text-sm">
       <thead className="bg-slate-50">
        <tr>
@@ -121,7 +121,7 @@ async function Contenido({searchParams}:Props){
      </p>}
     </section>
    )}
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-lg font-bold">Cómo completar la revisión documental</h2>
     <p className="mt-2 text-sm text-slate-600">
      Presenta una fuente oficial verificable para cada base relevante,
@@ -130,7 +130,7 @@ async function Contenido({searchParams}:Props){
      para pago sin una aprobación contable y legal independiente.
     </p>
     <Link href="/demo/revision-normativa"
-      className="mt-4 inline-block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+      className="mt-4 inline-block rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Gestionar expedientes
     </Link>
    </section>

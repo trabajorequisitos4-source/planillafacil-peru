@@ -28,13 +28,13 @@ async function Contenido({ params, searchParams }: Props) {
   return (
     <>
       <Avisos error={error} />
-      <form action={modificarEmpresa} className="space-y-4 rounded-2xl border bg-white p-6 shadow-sm">
+      <form action={modificarEmpresa} className="space-y-4 rounded-2xl border bg-surface p-6 shadow-sm">
         <input type="hidden" name="empresa" value={e.id_empresa} />
         <p className="text-sm text-slate-600">RUC <strong>{e.ruc}</strong> (el RUC no se modifica)</p>
         <CamposEmpresa razon={e.razon_social} regimen={e.regimen_empresa} fecha={e.fecha_remype ?? ""} />
         <button type="submit" className={botonPrimario}>Guardar cambios</button>
       </form>
-      <details className="rounded-2xl border border-red-200 bg-white p-5">
+      <details className="rounded-2xl border border-red-200 bg-surface p-5">
         <summary className="cursor-pointer text-sm font-bold text-red-700">Eliminar empresa</summary>
         <form action={eliminarEmpresa} className="mt-3 space-y-3">
           <input type="hidden" name="empresa" value={e.id_empresa} />
@@ -42,7 +42,7 @@ async function Contenido({ params, searchParams }: Props) {
           <label className={etiqueta}>RUC de la empresa
             <input name="ruc_confirmacion" required inputMode="numeric" maxLength={11} className={campo} />
           </label>
-          <button type="submit" className="rounded-xl bg-red-700 px-4 py-2.5 text-sm font-bold text-white">Sí, eliminar empresa</button>
+          <button type="submit" className="rounded-xl bg-danger px-4 py-2.5 text-sm font-bold text-white">Sí, eliminar empresa</button>
         </form>
       </details>
     </>
@@ -51,7 +51,7 @@ async function Contenido({ params, searchParams }: Props) {
 
 export default function EditarEmpresaPage(props: Props) {
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-2xl space-y-5">
         <Migas items={[{ href: "/empresas", label: "← Mis empresas" }]} />
         <Encabezado grupo="Empresa y trabajadores" titulo="Editar empresa" />

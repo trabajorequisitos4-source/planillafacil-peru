@@ -40,23 +40,23 @@ async function Contenido({ params, searchParams }: Props) {
   );
 
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-3xl space-y-5">
         <Migas items={[{ href: `/empresas/${id}/planillas`, label: "← Planillas" }, { href: `/empresas/${id}/novedades?mes=${p.periodo.slice(0, 7)}`, label: "Novedades del mes" }]} />
         <Encabezado grupo={empresa.razon_social} titulo={`Planilla de ${nombreMes(p.periodo)}`} texto={`Estado: ${p.estado}`} />
         <AvisosPlanilla estado={estado} error={error} />
         {vieja && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Hay cambios posteriores al cálculo: recalcula antes de aprobar.</p>}
-        <dl className="grid grid-cols-2 gap-3 rounded-2xl border bg-white p-5 text-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 rounded-2xl border bg-surface p-5 text-sm sm:grid-cols-4">
           {([["Ingresos", p.total_ingresos], ["Descuentos", p.total_descuentos], ["Neto a pagar", p.total_neto], ["Aportes empleador", p.total_aportes]] as const).map(([t, v]) =>
             <div key={t}><dt className="text-slate-500">{t}</dt><dd className="text-lg font-bold">{soles(v)}</dd></div>)}
         </dl>
         {detalle.map(d => (
-          <article key={d.id_detalle} className="rounded-2xl border bg-white p-4 text-sm">
+          <article key={d.id_detalle} className="rounded-2xl border bg-surface p-4 text-sm">
             <p className="font-bold">{d.trabajadores.apellidos}, {d.trabajadores.nombres}</p>
             <p>{d.dias_laborados} días · Neto <strong>{soles(d.neto_a_pagar)}</strong></p>
             {d.aviso && <p className="mt-1 text-amber-800">{d.aviso}</p>}
             <details className="mt-2">
-              <summary className="cursor-pointer font-semibold text-[#4a55db]">Ver cómo se calculó</summary>
+              <summary className="cursor-pointer font-semibold text-brand">Ver cómo se calculó</summary>
               <div className="overflow-x-auto">
                 <table className="mt-2 w-full text-left">
                   <thead><tr><th>Código</th><th>Concepto</th><th>Base</th><th>Tasa</th><th className="text-right">Monto</th></tr></thead>
@@ -80,11 +80,11 @@ async function Contenido({ params, searchParams }: Props) {
           <form action={recalcularPlanilla}>{ocultos}<button className={botonSecundario}>Recalcular</button></form>
         )}
         {borrador && rol === "DUENO" && (<>
-          <form action={aprobarPlanilla} className="space-y-2 rounded-2xl border bg-white p-4">
+          <form action={aprobarPlanilla} className="space-y-2 rounded-2xl border bg-surface p-4">
             {ocultos}{confirmar("Revisé los importes; al aprobar ya no se podrá modificar.")}
             <button className={botonPrimario}>Aprobar planilla</button>
           </form>
-          <form action={eliminarPlanilla} className="space-y-2 rounded-2xl border border-red-200 bg-white p-4">
+          <form action={eliminarPlanilla} className="space-y-2 rounded-2xl border border-red-200 bg-surface p-4">
             {ocultos}{confirmar("Quiero eliminar este borrador. Las novedades se conservan.")}
             <button className="text-sm font-semibold text-red-700 underline">Eliminar borrador</button>
           </form>

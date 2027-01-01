@@ -42,15 +42,15 @@ export default function RestablecerPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#eef0f4] px-4 py-8 text-[#1e2336]">
-      <div className="w-full max-w-md rounded-[24px] border border-[#e1e3ec] bg-white p-8 shadow-[0_22px_70px_rgba(39,49,94,.08)]">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#4a55db]">Acceso a tu cuenta</p>
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8 text-ink">
+      <div className="w-full max-w-md rounded-[24px] border border-line bg-surface p-8 shadow-[0_22px_70px_rgba(39,49,94,.08)]">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand">Acceso a tu cuenta</p>
         <h1 className="mt-2 text-2xl font-extrabold">Crear nueva contraseña</h1>
         {listo ? (
           <div role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-6 text-emerald-950">
             <p className="font-bold">Contraseña actualizada</p>
             <p>Cerramos tus sesiones abiertas. Inicia sesión con tu nueva contraseña.</p>
-            <Link href="/login" className="mt-2 inline-block font-bold text-[#4a55db] hover:underline">Ir a iniciar sesión →</Link>
+            <Link href="/login" className="mt-2 inline-block font-bold text-brand hover:underline">Ir a iniciar sesión →</Link>
           </div>
         ) : (
           <form onSubmit={guardar} className="mt-6 space-y-5">
@@ -58,18 +58,18 @@ export default function RestablecerPage() {
               <label htmlFor="clave" className="text-sm font-semibold">Nueva contraseña</label>
               <input id="clave" type="password" required minLength={12} maxLength={128} autoComplete="new-password"
                 value={clave} onChange={(e) => setClave(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#d6d9e5] p-3.5 outline-none focus:border-[#4a55db] focus:ring-2 focus:ring-[#4a55db]/15" />
+                className="mt-2 w-full rounded-xl border border-line p-3.5 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />
               <p className="mt-1 text-xs text-slate-500">Mínimo 12 caracteres.</p>
             </div>
             <div>
               <label htmlFor="confirmar" className="text-sm font-semibold">Repite la contraseña</label>
               <input id="confirmar" type="password" required minLength={12} maxLength={128} autoComplete="new-password"
                 value={confirmar} onChange={(e) => setConfirmar(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#d6d9e5] p-3.5 outline-none focus:border-[#4a55db] focus:ring-2 focus:ring-[#4a55db]/15" />
+                className="mt-2 w-full rounded-xl border border-line p-3.5 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />
             </div>
             {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
             <button type="submit" disabled={loading}
-              className="w-full rounded-xl bg-[#4a55db] px-6 py-4 text-sm font-bold text-white hover:bg-[#3945c5] disabled:opacity-60">
+              className="w-full rounded-xl bg-brand px-6 py-4 text-sm font-bold text-white hover:bg-brand-strong disabled:opacity-60">
               {loading ? "Guardando..." : "Guardar contraseña →"}
             </button>
           </form>

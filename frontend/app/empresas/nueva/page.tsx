@@ -18,7 +18,7 @@ async function Contenido({ searchParams }: Props) {
   return (
     <>
       <Avisos error={error} />
-      <form action={registrarEmpresa} className="space-y-4 rounded-2xl border bg-white p-6 shadow-sm">
+      <form action={registrarEmpresa} className="space-y-4 rounded-2xl border bg-surface p-6 shadow-sm">
         <label className={etiqueta}>RUC
           <input name="ruc" required inputMode="numeric" pattern="\d{11}" maxLength={11} placeholder="20604872112" className={campo} />
           <span className="mt-1 block text-xs font-normal text-slate-500">11 dígitos. El sistema comprueba el dígito verificador.</span>
@@ -37,7 +37,7 @@ async function Contenido({ searchParams }: Props) {
 
 export default function NuevaEmpresaPage(props: Props) {
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-2xl space-y-5">
         <Migas items={[{ href: "/empresas", label: "← Mis empresas" }]} />
         <Encabezado grupo="Empresa y trabajadores" titulo="Registrar empresa" texto="Registra tu bodega, minimarket o negocio con su RUC." />

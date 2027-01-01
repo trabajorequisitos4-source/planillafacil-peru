@@ -34,7 +34,7 @@ export default function InvitarForm({ empresas }: { empresas: Empresa[] }) {
     ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(resultado.correo ?? "")}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`
     : "";
   return (
-    <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="space-y-4 rounded-2xl border border-slate-200 bg-surface p-5 shadow-sm">
       <h2 className="text-lg font-bold">Invitar colaborador</h2>
       <p className="text-sm text-slate-600">
         Un enlace solo no da acceso. La persona deberá confirmar el mismo correo y aceptar. Para las pruebas actuales, invita a alguien que ya tenga una cuenta verificada; las cuentas nuevas necesitan el envío de confirmación por SMTP.
@@ -61,7 +61,7 @@ export default function InvitarForm({ empresas }: { empresas: Empresa[] }) {
             placeholder="colaborador@ejemplo.com"
             className="mt-2 w-full rounded-xl border p-3"/>
         </label>
-        <button disabled={cargando} type="submit" className="rounded-xl bg-[#4a55db] px-5 py-3 font-bold text-white disabled:opacity-50 sm:col-span-2">
+        <button disabled={cargando} type="submit" className="rounded-xl bg-brand px-5 py-3 font-bold text-white disabled:opacity-50 sm:col-span-2">
           {cargando ? "Creando invitación…" : "Generar invitación segura"}
         </button>
       </form>
@@ -71,14 +71,14 @@ export default function InvitarForm({ empresas }: { empresas: Empresa[] }) {
           <p className="font-bold text-emerald-950">Invitación creada para {resultado.correo}</p>
           <p className="text-xs text-emerald-900">El enlace se muestra una sola vez. Cópialo ahora y compártelo únicamente con la persona invitada. El sistema no lo envía automáticamente.</p>
           <input readOnly aria-label="Enlace de invitación" value={resultado.enlace}
-            onFocus={e=>e.currentTarget.select()} className="w-full rounded-lg border border-emerald-200 bg-white p-3 text-xs"/>
+            onFocus={e=>e.currentTarget.select()} className="w-full rounded-lg border border-emerald-200 bg-surface p-3 text-xs"/>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={()=>navigator.clipboard.writeText(resultado.enlace!)}
-              className="rounded-lg border border-emerald-400 bg-white px-4 py-2 text-sm font-bold text-emerald-900">
+              className="rounded-lg border border-emerald-400 bg-surface px-4 py-2 text-sm font-bold text-emerald-900">
               Copiar enlace
             </button>
             <a href={gmail} target="_blank" rel="noreferrer"
-              className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-bold text-white">
+              className="rounded-lg bg-ok px-4 py-2 text-sm font-bold text-white">
               Preparar correo en Gmail ↗
             </a>
           </div>

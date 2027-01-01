@@ -68,9 +68,9 @@ async function Contenido({searchParams}:Props){
  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
    <Link href={`/demo/escenarios-planilla?periodo=${periodo}`}
-    className="text-blue-700 underline">Volver al simulador</Link>
+    className="text-brand underline">Volver al simulador</Link>
    <header>
-    <p className="text-sm font-semibold text-blue-700">TRAZABILIDAD · SIMULACIÓN</p>
+    <p className="text-sm font-semibold text-brand">TRAZABILIDAD · SIMULACIÓN</p>
     <h1 className="mt-2 text-3xl font-bold">Historial de escenarios</h1>
     <p className="mt-2 text-slate-600">
      Compara las capturas guardadas y consulta los ajustes que se activaron o
@@ -78,23 +78,23 @@ async function Contenido({searchParams}:Props){
     </p>
    </header>
    {estado==="captura_guardada"&&<p role="status"
-    className="rounded-lg bg-blue-50 p-4 text-blue-900">
+    className="rounded-lg bg-indigo-50 p-4 text-indigo-900">
     Captura de simulación guardada sin alterar las planillas históricas.
    </p>}
-   <section className="rounded-xl bg-white p-5 shadow-sm">
+   <section className="rounded-xl bg-surface p-5 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">
       Periodo
       <input type="month" name="periodo" defaultValue={periodo}
        required className="rounded-lg border p-3"/>
      </label>
-     <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Consultar
      </button>
     </form>
    </section>
 
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Capturas guardadas ({capturas.length})</h2>
     {capturas.length===0?<p className="mt-3 text-slate-600">
      No hay capturas guardadas para este mes.
@@ -119,7 +119,7 @@ async function Contenido({searchParams}:Props){
       {s.requiere_revision&&<p className="mt-2 text-xs font-bold text-amber-800">
        La captura contiene ajustes que requieren revisión.
       </p>}
-      <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
+      <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-brand">
        <Link href={`?periodo=${periodo}&captura=${s.id_captura}`} className="underline">
         {seleccionado?.id_captura===s.id_captura?"Detalles mostrados":"Ver desglose guardado"}
        </Link>
@@ -131,7 +131,7 @@ async function Contenido({searchParams}:Props){
      </article>)}</div>}
    </section>
 
-   {seleccionado&&<section className="rounded-xl bg-white p-6 shadow-sm">
+   {seleccionado&&<section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Detalle inmutable: {seleccionado.etiqueta}</h2>
     <p className="mt-2 break-all font-mono text-xs text-slate-600">
      SHA-256 del contenido: {seleccionado.digest_sha256}
@@ -159,7 +159,7 @@ async function Contenido({searchParams}:Props){
     </div>
    </section>}
 
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Historial de ajustes del periodo</h2>
     {filas.length===0?<p className="mt-3 text-slate-600">
      Aún no existen ajustes para este periodo.
@@ -178,7 +178,7 @@ async function Contenido({searchParams}:Props){
      </div>)}</div>}
    </section>
 
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Eventos de auditoría ({historia.length})</h2>
     {historia.length===0?<p className="mt-3 text-slate-600">
      No hay eventos para los ajustes consultados.

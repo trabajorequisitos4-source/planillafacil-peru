@@ -37,7 +37,7 @@ async function Contenido({ params, searchParams }: Props) {
       <Encabezado grupo="Ficha del trabajador" titulo={`${t.apellidos}, ${t.nombres}`} texto={`${t.tipo_documento} ${t.numero_documento} · Ingreso ${fechaPe(t.fecha_ingreso)}${t.tiene_hijos ? " · Con asignación familiar" : ""}`} />
       {t.estado === "BAJA" && <p className="rounded-xl border border-slate-300 bg-slate-100 p-3 text-sm">De baja desde el {fechaPe(t.fecha_cese)} ({MOTIVOS_CESE[t.motivo_cese ?? ""] ?? t.motivo_cese}). Ya no se incluirá en las planillas siguientes.</p>}
       <Avisos estado={estado} error={error} />
-      <section className="rounded-2xl border bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border bg-surface p-5 shadow-sm">
         <h2 className="text-lg font-bold">Historial de condiciones</h2>
         <p className="mt-1 text-sm text-slate-600">Cada cambio crea una versión nueva desde una fecha; las anteriores no se modifican, así las planillas pasadas no cambian.</p>
         <div className="mt-3 overflow-x-auto">
@@ -60,7 +60,7 @@ async function Contenido({ params, searchParams }: Props) {
       </section>
       {puedeEditar && h && (
         <>
-          <details open={Boolean(error)} className="rounded-2xl border bg-white p-5 shadow-sm">
+          <details open={Boolean(error)} className="rounded-2xl border bg-surface p-5 shadow-sm">
             <summary className="cursor-pointer text-base font-bold">Modificar sueldo, cargo o pensión</summary>
             <form action={modificarCondiciones} className="mt-4 space-y-4">
               <input type="hidden" name="empresa" value={id} /><input type="hidden" name="trabajador" value={t.id_trabajador} />
@@ -71,7 +71,7 @@ async function Contenido({ params, searchParams }: Props) {
               <button type="submit" className={botonPrimario}>Guardar cambio</button>
             </form>
           </details>
-          <details className="rounded-2xl border border-red-200 bg-white p-5">
+          <details className="rounded-2xl border border-red-200 bg-surface p-5">
             <summary className="cursor-pointer text-base font-bold text-red-700">Dar de baja</summary>
             <form action={darBajaTrabajador} className="mt-4 space-y-4">
               <input type="hidden" name="empresa" value={id} /><input type="hidden" name="trabajador" value={t.id_trabajador} />
@@ -84,7 +84,7 @@ async function Contenido({ params, searchParams }: Props) {
                 </label>
               </div>
               <p className="text-xs text-slate-500">El trabajador no se borra: queda «de baja» con todo su historial, como exige la conservación de la planilla.</p>
-              <button type="submit" className="rounded-xl bg-red-700 px-4 py-2.5 text-sm font-bold text-white">Confirmar baja</button>
+              <button type="submit" className="rounded-xl bg-danger px-4 py-2.5 text-sm font-bold text-white">Confirmar baja</button>
             </form>
           </details>
         </>
@@ -95,7 +95,7 @@ async function Contenido({ params, searchParams }: Props) {
 
 export default function FichaTrabajadorPage(props: Props) {
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-4xl space-y-5">
         <Suspense fallback={<p className="text-sm text-slate-500">Cargando…</p>}>
           {props.params.then(({ id }) => <Migas items={[{ href: `/empresas/${id}/trabajadores`, label: "← Trabajadores" }]} />)}

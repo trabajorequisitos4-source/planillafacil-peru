@@ -136,7 +136,7 @@ async function TrabajadoresContent({
         {/* CABECERA */}
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-blue-700">
+            <p className="text-sm font-semibold text-brand">
               PLANILLAFÁCIL PERÚ · DEMOSTRACIÓN
             </p>
 
@@ -153,28 +153,28 @@ async function TrabajadoresContent({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/demo/planillas"
-              className="rounded-xl bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800"
+              className="rounded-xl bg-brand px-5 py-3 font-medium text-white hover:bg-brand-strong"
             >
               Ir a planillas
             </Link>
 
             <Link
               href="/dashboard"
-              className="rounded-xl border border-slate-300 bg-white px-5 py-3 font-medium hover:bg-slate-50"
+              className="rounded-xl border border-slate-300 bg-surface px-5 py-3 font-medium hover:bg-slate-50"
             >
               Volver al dashboard
             </Link>
           </div>
         </header>
 
-        <Link href="/ayuda" className="inline-block text-sm font-semibold text-blue-700 underline">
+        <Link href="/ayuda" className="inline-block text-sm font-semibold text-brand underline">
           ¿Qué es ONP o AFP? Consultar ayuda
         </Link>
 
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Trabajadores registrados
             </p>
@@ -184,7 +184,7 @@ async function TrabajadoresContent({
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Afiliados a ONP
             </p>
@@ -196,7 +196,7 @@ async function TrabajadoresContent({
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Estado de prueba
             </p>
@@ -217,7 +217,7 @@ async function TrabajadoresContent({
         {estado && mensajes[estado] && !pruebaActiva && (
           <div
             role="status"
-            className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900"
+            className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-indigo-900"
           >
             {mensajes[estado]}
           </div>
@@ -245,11 +245,11 @@ async function TrabajadoresContent({
           </div>
         )}
 
-        <section className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
-          <p className="text-sm font-semibold text-blue-950">
+        <section className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+          <p className="text-sm font-semibold text-indigo-950">
             Paso 1: registra al trabajador. Paso 2: elige ONP o AFP.
           </p>
-          <p className="mt-1 text-sm text-blue-900">
+          <p className="mt-1 text-sm text-indigo-900">
             Si no sabes cuál corresponde, consulta la afiliación antes de elegir.
             La información es ficticia y no genera pagos.
           </p>
@@ -257,7 +257,7 @@ async function TrabajadoresContent({
 
         {/* REGISTRAR TRABAJADOR */}
         {pruebaActiva && (
-          <section id="registro" className="scroll-mt-4 rounded-2xl bg-white p-6 shadow-sm">
+          <section id="registro" className="scroll-mt-4 rounded-2xl bg-surface p-6 shadow-sm">
             <h2 className="text-xl font-bold">
               Registrar trabajador ficticio
             </h2>
@@ -353,7 +353,7 @@ async function TrabajadoresContent({
         )}
 
         {/* LISTADO DE TRABAJADORES */}
-        <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl bg-surface shadow-sm">
           <div className="border-b border-slate-200 p-6">
             <h2 className="text-xl font-bold">
               Trabajadores de demostración
@@ -418,8 +418,8 @@ async function TrabajadoresContent({
 
                       <td className="p-4">
                         {pruebaActiva ? (
-                          <details className="rounded-xl border border-slate-200 bg-white">
-                            <summary className="cursor-pointer p-3 font-semibold text-blue-800 hover:bg-blue-50">
+                          <details className="rounded-xl border border-slate-200 bg-surface">
+                            <summary className="cursor-pointer p-3 font-semibold text-brand hover:bg-indigo-50">
                               {trabajador.sistema_pension === "SIN_ASIGNAR" ?
                                 "Elegir ONP o AFP" :
                                 `Pensión: ${trabajador.sistema_pension} · Cambiar`}

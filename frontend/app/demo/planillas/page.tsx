@@ -230,7 +230,7 @@ async function PlanillasContent({ searchParams }: Props) {
         {/* CABECERA */}
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-blue-700">
+            <p className="text-sm font-semibold text-brand">
               PLANILLAFÁCIL PERÚ · DEMOSTRACIÓN
             </p>
 
@@ -245,13 +245,13 @@ async function PlanillasContent({ searchParams }: Props) {
 
           <Link
             href="/dashboard"
-            className="rounded-xl border border-slate-300 bg-white px-5 py-3 font-medium hover:bg-slate-50"
+            className="rounded-xl border border-slate-300 bg-surface px-5 py-3 font-medium hover:bg-slate-50"
           >
             Volver al dashboard
           </Link>
         </header>
 
-        <section className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-indigo-200 bg-surface p-5 shadow-sm">
           <h2 className="text-xl font-bold">Tu planilla, sin complicaciones</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Aquí puedes consultar simulaciones mensuales de tu equipo.
@@ -260,21 +260,21 @@ async function PlanillasContent({ searchParams }: Props) {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
            <Link href="/demo/preparar-planilla"
-            className="inline-block rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800">
+            className="inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong">
             Prefiero una guía paso a paso
            </Link>
            <Link href="/demo/resumen-sueldo"
-            className="inline-block rounded-xl border border-blue-200 px-5 py-3 text-sm font-bold text-blue-800">
+            className="inline-block rounded-xl border border-indigo-200 px-5 py-3 text-sm font-bold text-brand">
             Ver resumen sencillo
            </Link>
           </div>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/demo/trabajadores"
-              className="rounded-xl border border-blue-200 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">
+              className="rounded-xl border border-indigo-200 px-4 py-3 text-sm font-semibold text-brand hover:bg-indigo-50">
               1. Revisar personal
             </Link>
             <a href="#simulacion"
-              className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800">
+              className="rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-brand-strong">
               2. Preparar simulación
             </a>
             <a href="#historial"
@@ -284,22 +284,22 @@ async function PlanillasContent({ searchParams }: Props) {
           </div>
         </section>
 
-        <details className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <details className="rounded-2xl border border-slate-200 bg-surface shadow-sm">
           <summary className="cursor-pointer p-5 font-semibold text-slate-900 hover:bg-slate-50">
             Más herramientas de planillas
             <span className="ml-2 text-sm font-normal text-slate-500">Opcional · nivel avanzado</span>
           </summary>
           <div className="space-y-4 border-t border-slate-100 p-4">
 
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-5">
-          <h2 className="font-semibold text-blue-950">
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-5">
+          <h2 className="font-semibold text-indigo-950">
             Compara los descuentos del equipo completo
           </h2>
-          <p className="mt-1 text-sm text-blue-900">
+          <p className="mt-1 text-sm text-indigo-900">
             Simula todos los trabajadores con ONP/AFP sin modificar la planilla histórica.
           </p>
           <Link href="/demo/resumen-pensiones"
-            className="mt-3 inline-block rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800">
+            className="mt-3 inline-block rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-strong">
             Ver resumen pensionario del equipo
           </Link>
         </div>
@@ -311,12 +311,12 @@ async function PlanillasContent({ searchParams }: Props) {
             trabajadores que ingresaron durante el periodo, sin cambiar planillas.
           </p>
           <Link href="/demo/ingresos-parciales"
-            className="mt-3 inline-block rounded-lg border border-amber-300 bg-white px-4 py-2 font-semibold text-amber-950 hover:bg-amber-100">
+            className="mt-3 inline-block rounded-lg border border-amber-300 bg-surface px-4 py-2 font-semibold text-amber-950 hover:bg-amber-100">
             Ver cálculo de ingreso parcial
           </Link>
         </div>
 
-        <div className="rounded-xl border border-slate-300 bg-white p-5">
+        <div className="rounded-xl border border-slate-300 bg-surface p-5">
           <h2 className="font-semibold text-slate-900">
             Asistencias e incidencias del personal
           </h2>
@@ -325,7 +325,7 @@ async function PlanillasContent({ searchParams }: Props) {
             El registro es informativo y no modifica la planilla ni sus descuentos.
           </p>
           <Link href="/demo/asistencias"
-            className="mt-3 inline-block rounded-lg bg-slate-800 px-4 py-2 font-semibold text-white hover:bg-slate-900">
+            className="mt-3 inline-block rounded-lg bg-ink px-4 py-2 font-semibold text-surface hover:bg-ink">
             Registrar incidencias
           </Link>
         </div>
@@ -353,7 +353,7 @@ async function PlanillasContent({ searchParams }: Props) {
             No altera remuneraciones, tributos ni planillas históricas.
           </p>
           <Link href="/demo/escenarios-planilla"
-            className="mt-3 inline-block rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">
+            className="mt-3 inline-block rounded-lg bg-brand px-4 py-2 font-semibold text-white">
             Simular conceptos y ajustes
           </Link>
         </div>
@@ -402,18 +402,18 @@ async function PlanillasContent({ searchParams }: Props) {
           </Link>
         </div>
 
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-5">
-          <h2 className="font-semibold text-blue-950">
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-5">
+          <h2 className="font-semibold text-indigo-950">
             Nuevo laboratorio de los diez conceptos laborales
           </h2>
-          <p className="mt-1 text-sm text-blue-900">
+          <p className="mt-1 text-sm text-indigo-900">
             Referencias oficiales de 2026, regímenes explícitos y simulación
             separada de EsSalud, quinta, familia, horas extra, CTS,
             gratificaciones, vacaciones y casos bloqueados.
             No genera planillas oficiales.
           </p>
           <Link href="/demo/motor-laboral"
-            className="mt-3 inline-block rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">
+            className="mt-3 inline-block rounded-lg bg-brand px-4 py-2 font-semibold text-white">
             Abrir motor laboral educativo
           </Link>
         </div>
@@ -421,13 +421,13 @@ async function PlanillasContent({ searchParams }: Props) {
           </div>
         </details>
 
-        <Link href="/ayuda" className="inline-block text-sm font-semibold text-blue-700 underline">
+        <Link href="/ayuda" className="inline-block text-sm font-semibold text-brand underline">
           No entiendo estos términos. Ver explicaciones sencillas
         </Link>
 
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Simulaciones guardadas
             </p>
@@ -437,7 +437,7 @@ async function PlanillasContent({ searchParams }: Props) {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Último periodo
             </p>
@@ -449,7 +449,7 @@ async function PlanillasContent({ searchParams }: Props) {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Estado de prueba
             </p>
@@ -470,14 +470,14 @@ async function PlanillasContent({ searchParams }: Props) {
         {estado && mensajes[estado] && (
           <div
             role="status"
-            className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900"
+            className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-indigo-900"
           >
             {mensajes[estado]}
           </div>
         )}
 
         {/* GENERAR PLANILLA */}
-        <section id="simulacion" className="scroll-mt-6 rounded-2xl bg-white p-6 shadow-sm">
+        <section id="simulacion" className="scroll-mt-6 rounded-2xl bg-surface p-6 shadow-sm">
           <h2 className="text-xl font-bold">
             Nueva simulación mensual
           </h2>
@@ -499,7 +499,7 @@ async function PlanillasContent({ searchParams }: Props) {
                   type="month"
                   name="periodo"
                   required
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-3"
+                  className="rounded-xl border border-slate-300 bg-surface px-4 py-3"
                 />
               </label>
 
@@ -510,7 +510,7 @@ async function PlanillasContent({ searchParams }: Props) {
                 descuentos ni autoriza pagar sueldos.
               </label>
               <button type="submit"
-                className="rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800">
+                className="rounded-xl bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-strong">
                 Guardar simulación básica
               </button>
             </form>
@@ -523,7 +523,7 @@ async function PlanillasContent({ searchParams }: Props) {
 
           <Link
             href="/demo/trabajadores"
-            className="mt-5 inline-block text-sm font-semibold text-blue-700 underline"
+            className="mt-5 inline-block text-sm font-semibold text-brand underline"
           >
             Gestionar trabajadores ficticios
           </Link>
@@ -535,11 +535,11 @@ async function PlanillasContent({ searchParams }: Props) {
           </p>
         </section>
 
-        <details className="rounded-2xl border border-blue-200 bg-white shadow-sm">
-         <summary className="cursor-pointer p-5 text-lg font-bold text-blue-900 hover:bg-blue-50">
+        <details className="rounded-2xl border border-indigo-200 bg-surface shadow-sm">
+         <summary className="cursor-pointer p-5 text-lg font-bold text-indigo-900 hover:bg-indigo-50">
            Opcional: simular descuentos ONP / AFP
          </summary>
-        <section className="border-t border-blue-100 p-5">
+        <section className="border-t border-indigo-100 p-5">
           <h2 className="text-xl font-bold">
             Planilla con descuentos ONP / AFP
           </h2>
@@ -580,7 +580,7 @@ async function PlanillasContent({ searchParams }: Props) {
                   EsSalud, quinta categoría ni otros beneficios.
                 </label>
                 <button type="submit"
-                  className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+                  className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
                   Guardar simulación ONP / AFP
                 </button>
               </form>
@@ -599,7 +599,7 @@ async function PlanillasContent({ searchParams }: Props) {
 
         <div id="historial" className="scroll-mt-6" />
         {/* HISTORIAL */}
-        <section className="rounded-2xl bg-white p-6 shadow-sm">
+        <section className="rounded-2xl bg-surface p-6 shadow-sm">
           <h2 className="text-xl font-bold">
             Historial de simulaciones
           </h2>
@@ -632,28 +632,28 @@ async function PlanillasContent({ searchParams }: Props) {
                         Total bruto simulado
                       </p>
 
-                      <p className="text-2xl font-bold text-blue-800">
+                      <p className="text-2xl font-bold text-brand">
                         {moneda.format(planilla.total)}
                       </p>
                     </div>
                   </div>
 
                   {planilla.pensionCompleta && (
-                    <div className="border-b border-slate-100 bg-blue-50 px-5 py-4">
-                      <p className="font-semibold text-blue-900">
+                    <div className="border-b border-slate-100 bg-indigo-50 px-5 py-4">
+                      <p className="font-semibold text-indigo-900">
                         Descuentos pensionarios: {moneda.format(planilla.totalDescuentos)}
                       </p>
-                      <p className="font-semibold text-blue-900">
+                      <p className="font-semibold text-indigo-900">
                         Neto estimado: {moneda.format(planilla.totalNeto)}
                       </p>
-                      <p className="text-xs text-blue-800">
+                      <p className="text-xs text-brand">
                         Resultado histórico guardado. No incluye otros descuentos.
                       </p>
                     </div>
                   )}
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-white text-slate-500">
+                      <thead className="bg-surface text-slate-500">
                         <tr>
                           <th className="p-4">
                             Trabajador

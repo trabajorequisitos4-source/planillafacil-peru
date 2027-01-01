@@ -9,7 +9,7 @@ export default function NominaIntegrada({empresa,periodo,trabajadores,persistenc
  const [salud,S]=useState("ESSALUD");
  const mes=Number(periodo.slice(5));
  const retenciones=Array.from({length:Math.max(0,mes-1)},()=> "0").join(",");
- return <section className="space-y-4 rounded-2xl border bg-white p-5">
+ return <section className="space-y-4 rounded-2xl border bg-surface p-5">
  <h2 className="text-xl font-bold">Nómina integrada del trabajador</h2>
  <p className="text-sm text-slate-700">Borrador mensual con sueldo e historial reales y tasas aprobadas de Supabase. No permite cerrar ni pagar una planilla oficial. No contempla ingresos parciales, subsidios, EPS, cese ni gratificaciones pagadas en esta misma nómina. Para esos casos se requiere revisión especializada.</p>
  {trabajadores.length===0?<p>No hay trabajadores en el periodo seleccionado.</p>:<form action={accion} onSubmit={()=>M(false)} onChange={()=>M(true)} className="space-y-4">
@@ -37,7 +37,7 @@ export default function NominaIntegrada({empresa,periodo,trabajadores,persistenc
  <label><input type="checkbox" name="remype"/> Verifiqué REMYPE cuando corresponde al trabajador.</label>
  <label><input type="checkbox" name="derechos" required/> Revisé derechos adquiridos, asignación familiar, historial tributario y que el periodo no contiene pagos extraordinarios por liquidar.</label>
  <label><input type="checkbox" name="asistencia" required/> Verifiqué jornada, asistencia y que no hay ausencias, subsidios, compensaciones u otras incidencias sin registrar.</label></fieldset>
- <div className="flex flex-wrap gap-2"><button name="accion" value="calcular" disabled={pendiente} className="rounded bg-slate-900 px-4 py-2 text-white disabled:opacity-50">{pendiente?"Calculando...":"Calcular borrador integrado"}</button>{persistencia&&<button name="accion" value="guardar" disabled={pendiente} className="rounded border px-4 py-2">Guardar entrada revisada</button>}</div>{!persistencia&&<p className="text-xs text-slate-600">Almacenamiento de borradores todavía no habilitado en esta base de datos.</p>}
+ <div className="flex flex-wrap gap-2"><button name="accion" value="calcular" disabled={pendiente} className="rounded bg-ink px-4 py-2 text-surface disabled:opacity-50">{pendiente?"Calculando...":"Calcular borrador integrado"}</button>{persistencia&&<button name="accion" value="guardar" disabled={pendiente} className="rounded border px-4 py-2">Guardar entrada revisada</button>}</div>{!persistencia&&<p className="text-xs text-slate-600">Almacenamiento de borradores todavía no habilitado en esta base de datos.</p>}
  </form>}
  {!modificado&&estado.error&&<p role="alert" className="rounded bg-amber-50 p-3 text-amber-900">{estado.error}</p>}
  {!modificado&&!pendiente&&estado.resultado&&<div className="space-y-2 rounded bg-slate-50 p-4"><h3 className="font-semibold">Resultado del cálculo en servidor (no oficial)</h3><dl>

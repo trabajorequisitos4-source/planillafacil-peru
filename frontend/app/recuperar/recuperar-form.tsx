@@ -38,10 +38,10 @@ export function RecuperarForm() {
         <label htmlFor="correo" className="text-sm font-semibold">Correo electrónico</label>
         <input id="correo" type="email" required autoComplete="email" maxLength={254} value={email}
           onChange={(e) => setEmail(e.target.value)} placeholder="correo@ejemplo.com"
-          className="mt-2 w-full rounded-xl border border-[#d6d9e5] p-3.5 outline-none focus:border-[#4a55db] focus:ring-2 focus:ring-[#4a55db]/15" />
+          className="mt-2 w-full rounded-xl border border-line p-3.5 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />
       </div>
       <button type="submit" disabled={loading}
-        className="w-full rounded-xl bg-[#4a55db] px-6 py-4 text-sm font-bold text-white hover:bg-[#3945c5] disabled:opacity-60">
+        className="w-full rounded-xl bg-brand px-6 py-4 text-sm font-bold text-white hover:bg-brand-strong disabled:opacity-60">
         {loading ? "Enviando..." : "Enviar enlace →"}
       </button>
     </form>

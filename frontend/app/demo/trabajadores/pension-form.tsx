@@ -19,7 +19,7 @@ function BotonGuardar() {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+      className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong disabled:opacity-50"
     >
       {pending ? "Guardando..." : "Guardar cambios"}
     </button>
@@ -70,7 +70,7 @@ function PensionFormEditor({
         <button
           type="button"
           onClick={() => setEditando(true)}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           Editar
         </button>
@@ -100,7 +100,7 @@ function PensionFormEditor({
             setAfp("");
             setComision("");
           }}
-          className="rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-900"
+          className="rounded-lg border border-slate-300 bg-surface p-2 text-sm text-slate-900"
         >
           <option value="SIN_ASIGNAR">Sin asignar</option>
           <option value="ONP">ONP</option>
@@ -118,7 +118,7 @@ function PensionFormEditor({
               value={afp}
               onChange={(e) => setAfp(e.target.value)}
               required
-              className="rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-900"
+              className="rounded-lg border border-slate-300 bg-surface p-2 text-sm text-slate-900"
             >
               <option value="">Selecciona AFP</option>
               <option value="HABITAT">Hábitat</option>
@@ -136,7 +136,7 @@ function PensionFormEditor({
               value={comision}
               onChange={(e) => setComision(e.target.value)}
               required
-              className="rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-900"
+              className="rounded-lg border border-slate-300 bg-surface p-2 text-sm text-slate-900"
             >
               <option value="">Selecciona comisión</option>
               <option value="FLUJO">Flujo</option>
@@ -152,7 +152,7 @@ function PensionFormEditor({
         <button
           type="button"
           onClick={cancelar}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="rounded-lg border border-slate-300 bg-surface px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           Cancelar
         </button>

@@ -45,13 +45,13 @@ async function Contenido({ searchParams }: Props) {
   if (esAdmin !== true) {
     return (
       <main className="min-h-screen bg-slate-100 p-8 text-slate-900">
-        <div className="mx-auto max-w-3xl rounded-xl bg-white p-8 shadow">
+        <div className="mx-auto max-w-3xl rounded-xl bg-surface p-8 shadow">
           <h1 className="text-2xl font-bold">Administración laboral</h1>
           <p className="mt-4 text-slate-700">
             Acceso reservado a administradores laborales designados.
             Tu cuenta todavía no tiene autorización para aprobar tasas.
           </p>
-          <Link href="/dashboard" className="mt-5 inline-block text-blue-700 underline">
+          <Link href="/dashboard" className="mt-5 inline-block text-brand underline">
             Volver al panel
           </Link>
         </div>
@@ -66,8 +66,8 @@ async function Contenido({ searchParams }: Props) {
   return (
     <main className="min-h-screen bg-slate-100 p-6 text-slate-900">
       <div className="mx-auto max-w-5xl">
-        <Link href="/dashboard" className="text-blue-700 underline">Volver al panel</Link>
-        <Link href="/admin/parametros-legales" className="ml-5 text-blue-700 underline">Parámetros legales (RMV, UIT)</Link>
+        <Link href="/dashboard" className="text-brand underline">Volver al panel</Link>
+        <Link href="/admin/parametros-legales" className="ml-5 text-brand underline">Parámetros legales (RMV, UIT)</Link>
         <h1 className="mt-6 text-3xl font-bold">Revisión de tasas laborales</h1>
         <p className="mt-2 text-slate-600">
           Antes de aprobar, comprueba el documento oficial, el valor y su unidad,
@@ -84,14 +84,14 @@ async function Contenido({ searchParams }: Props) {
           </p>
         )}
         {pendientes.length === 0 ? (
-          <p className="mt-6 rounded-xl bg-white p-5">No hay tasas pendientes.</p>
+          <p className="mt-6 rounded-xl bg-surface p-5">No hay tasas pendientes.</p>
         ) : (
           <div className="mt-6 grid gap-4">
             {pendientes.map((p) => {
               const fuente = enlaceFuente(p.fuente_url);
               return (
                 <article key={p.id_version}
-                  className="rounded-xl border bg-white p-5 shadow-sm">
+                  className="rounded-xl border bg-surface p-5 shadow-sm">
                   <div className="flex flex-wrap justify-between gap-3">
                     <div>
                       <h2 className="font-bold">{p.codigo}</h2>
@@ -110,7 +110,7 @@ async function Contenido({ searchParams }: Props) {
                       </p>
                       {fuente && (
                         <a href={fuente} target="_blank" rel="noopener noreferrer"
-                          className="mt-2 inline-block text-sm text-blue-700 underline">
+                          className="mt-2 inline-block text-sm text-brand underline">
                           Consultar fuente oficial
                         </a>
                       )}
@@ -118,7 +118,7 @@ async function Contenido({ searchParams }: Props) {
                     <form action={aprobarTasa}>
                       <input type="hidden" name="id_version" value={p.id_version}/>
                       <button type="submit"
-                        className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800">
+                        className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-strong">
                         Aprobar versión
                       </button>
                     </form>

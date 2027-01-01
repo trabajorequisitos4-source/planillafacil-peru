@@ -48,11 +48,11 @@ async function Contenido() {
 
   return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
     <div className="mx-auto max-w-5xl space-y-6">
-      <Link href="/demo/sustentos" className="text-blue-700 underline">
+      <Link href="/demo/sustentos" className="text-brand underline">
         Volver a los documentos
       </Link>
       <header>
-        <p className="text-sm font-bold text-blue-700">CONTROL DOCUMENTAL · DEMOSTRACIÓN</p>
+        <p className="text-sm font-bold text-brand">CONTROL DOCUMENTAL · DEMOSTRACIÓN</p>
         <h1 className="mt-2 text-3xl font-bold">Auditoría de enlaces privados</h1>
         <p className="mt-2 text-slate-600">
           Consulta qué cuenta solicitó un enlace temporal para un sustento
@@ -60,7 +60,7 @@ async function Contenido() {
           se haya descargado o abierto.
         </p>
       </header>
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className="rounded-xl bg-surface p-6 shadow-sm">
         <h2 className="text-xl font-bold">Últimas emisiones de enlaces</h2>
         <p className="mt-1 text-sm text-slate-500">
           Máximo 100 eventos del entorno propietario.

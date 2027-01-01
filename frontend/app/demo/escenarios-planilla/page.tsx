@@ -80,11 +80,11 @@ async function Contenido({searchParams}:Props){
 
  return <main className="min-h-screen bg-slate-100 p-5 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
-   <Link href="/demo/planillas" className="text-blue-700 underline">
+   <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas
    </Link>
    <header>
-    <p className="text-sm font-semibold text-blue-700">LABORATORIO DE ESCENARIOS</p>
+    <p className="text-sm font-semibold text-brand">LABORATORIO DE ESCENARIOS</p>
     <h1 className="mt-2 text-3xl font-bold">Conceptos y ajustes de planilla</h1>
     <p className="mt-2 text-slate-600">
      Simula importes adicionales o reducciones hipotéticas sin alterar el sueldo,
@@ -92,15 +92,15 @@ async function Contenido({searchParams}:Props){
     </p>
    </header>
    {estado&&nombres[estado]&&<p role={["creado","desactivado"].includes(estado)?"status":"alert"}
-    className="rounded-xl bg-blue-50 p-4 text-blue-900">{nombres[estado]}</p>}
+    className="rounded-xl bg-indigo-50 p-4 text-indigo-900">{nombres[estado]}</p>}
 
-   <section className="rounded-xl bg-white p-5 shadow-sm">
+   <section className="rounded-xl bg-surface p-5 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">Periodo
       <input name="periodo" type="month" defaultValue={periodo} required
        className="rounded-lg border p-3"/>
      </label>
-     <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Consultar escenario
      </button>
     </form>
@@ -111,7 +111,7 @@ async function Contenido({searchParams}:Props){
    </p>}
 
    {!errorCalculo&&resumen.length>0&&<>
-    <section className="rounded-xl border border-indigo-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-indigo-200 bg-surface p-5 shadow-sm">
       <h2 className="text-lg font-bold">Guardar una copia del escenario</h2>
       <p className="mt-2 text-sm text-slate-600">
         Guarda una fotografía inmutable de los importes actuales. No genera ni
@@ -125,11 +125,11 @@ async function Contenido({searchParams}:Props){
             defaultValue={`Escenario educativo ${periodo}`}
             className="rounded-lg border p-3"/>
         </label>
-        <button className="rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white">
+        <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
           Guardar captura
         </button>
       </form>
-      <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
+      <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-brand">
         <Link href={`/demo/historial-escenarios?periodo=${periodo}`} className="underline">
           Consultar historial
         </Link>
@@ -146,13 +146,13 @@ async function Contenido({searchParams}:Props){
       ["Reducciones hipotéticas",totales.descuentos],
       ["Neto del escenario",totales.neto],
      ] as [string,number][]).map(([label,valor])=>
-      <div key={label} className="rounded-xl bg-white p-4 shadow-sm">
+      <div key={label} className="rounded-xl bg-surface p-4 shadow-sm">
        <p className="text-xs text-slate-600">{label}</p>
        <p className="mt-2 text-xl font-bold">{soles(valor)}</p>
       </div>
      )}
     </div>
-    <section className="overflow-x-auto rounded-xl bg-white shadow-sm">
+    <section className="overflow-x-auto rounded-xl bg-surface shadow-sm">
      <table className="w-full min-w-[1050px] text-left text-sm">
       <thead className="bg-slate-50">
        <tr>
@@ -182,7 +182,7 @@ async function Contenido({searchParams}:Props){
     </section>
    </>}
 
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Agregar ajuste de simulación</h2>
     <p className="mt-2 text-sm text-slate-600">
      Estos conceptos no son bonificaciones ni descuentos laborales reconocidos.
@@ -215,13 +215,13 @@ async function Contenido({searchParams}:Props){
       <input name="nota" maxLength={300} placeholder="Caso hipotético"
        className="rounded-lg border p-3"/>
      </label>
-     <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white sm:col-span-2">
+     <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white sm:col-span-2">
       Agregar al escenario
      </button>
     </form>}
    </section>
 
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Ajustes activos del escenario</h2>
     {activo.length===0?<p className="mt-3 text-slate-600">
      Aún no hay ajustes de simulación para este mes.
