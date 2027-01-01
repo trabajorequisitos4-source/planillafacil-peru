@@ -48,11 +48,22 @@ const MENSAJES: Record<string, string> = {
   vac_fechas: "Las fechas están fuera del tiempo de trabajo.",
   vac_cruce: "Ya tiene vacaciones en esas fechas.",
   vac_saldo: "El saldo no alcanza. Marca «adelanto» si lo acordaron por escrito.",
+  rol_boletas: "Tu rol no permite emitir ni cambiar boletas o archivos.",
+  sin_aprobar: "Primero aprueba la planilla.",
+  emitidas: "Todas las boletas de esa planilla ya están emitidas.",
+  anulada: "La boleta está anulada.",
+  motivo: "Escribe el motivo (mínimo 5 letras).",
+  datos_pago_invalidos: "Revisa la cuenta, el CUSPP, el celular (9 dígitos) o el correo.",
+  sin_datos: "No hay datos para ese archivo.",
+  archivo_eliminado_ya: "Ese archivo ya fue eliminado.",
   sin_cese: "Primero registra el cese del trabajador.",
   liquidado: "Ese trabajador ya tiene una liquidación.",
 };
 
 const PATRONES: [RegExp, string][] = [
+  [/emiten boletas|cambiar boletas|generan archivos|eliminan archivos|datos de pago/, "rol_boletas"], [/debe estar aprobada/, "sin_aprobar"],
+  [/ya están emitidas/, "emitidas"], [/boleta está anulada/, "anulada"], [/Escriba el motivo/, "motivo"],
+  [/Revise la cuenta/, "datos_pago_invalidos"], [/No hay datos para ese archivo/, "sin_datos"], [/archivo ya fue eliminado/, "archivo_eliminado_ya"],
   [/calculan los beneficios|cambiar este beneficio/, "rol_beneficio"], [/registran vacaciones/, "rol_vacaciones"],
   [/periodo válido|todavía no empieza/, "periodo"], [/derecho pendiente/, "sin_derecho"], [/ya está pagado/, "pagado"],
   [/beneficio fue eliminado/, "beneficio_eliminado"], [/días computables/, "dias_beneficio"], [/fecha de pago/, "fecha_pago"],
