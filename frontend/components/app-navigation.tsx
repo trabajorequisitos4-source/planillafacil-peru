@@ -17,6 +17,8 @@ const pasos = [
   { ruta: "trabajadores", label: "Trabajadores" },
   { ruta: "novedades", label: "Novedades" },
   { ruta: "planillas", label: "Planillas" },
+  { ruta: "beneficios", label: "Beneficios" },
+  { ruta: "vacaciones", label: "Vacaciones" },
 ];
 
 const pestana = (activa: boolean) =>

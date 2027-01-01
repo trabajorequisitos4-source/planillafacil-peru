@@ -11,6 +11,13 @@ const EXITO: Record<string, string> = {
   recalculada: "Planilla recalculada.",
   planilla_eliminada: "Borrador eliminado. Las novedades se conservan.",
   aprobada: "Planilla aprobada. Ya no se puede modificar.",
+  beneficios_calculados: "Beneficios calculados. Revísalos antes de pagar.",
+  beneficio_modificado: "Beneficio actualizado. El cambio quedó en la auditoría.",
+  beneficio_eliminado: "Beneficio eliminado. Se conserva en la auditoría.",
+  beneficio_pagado: "Marcado como pagado. Ya no se puede modificar.",
+  vacaciones_guardadas: "Vacaciones guardadas.",
+  vacaciones_eliminadas: "Vacaciones eliminadas.",
+  liquidado: "Liquidación calculada. Revísala con tu contador antes de pagar.",
 };
 
 export function AvisosPlanilla({ estado, error }: { estado?: string; error?: string }) {
