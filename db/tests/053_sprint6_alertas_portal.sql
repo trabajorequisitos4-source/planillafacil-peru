@@ -28,7 +28,7 @@ DECLARE c text; v uuid; v_emp uuid; v_base text := '2060000000'; v_ruc text;
 BEGIN
   FOREACH c IN ARRAY ARRAY['rosa','ana','pedro','luis','otro'] LOOP
     v := gen_random_uuid();
-    INSERT INTO auth.users(id,email) VALUES (v, c||'.qa053@prueba.invalid');
+    INSERT INTO auth.users(id,email,email_confirmed_at) VALUES (v, c||'.qa053@prueba.invalid', now());
     INSERT INTO public.usuarios(id_usuario,email) VALUES (v, c||'.qa053@prueba.invalid') ON CONFLICT DO NOTHING;
     PERFORM set_config('qa.'||c, v::text, true);
   END LOOP;
@@ -90,7 +90,10 @@ BEGIN
   INSERT INTO resultado VALUES ('PF-063','El costo total es la suma de ingresos y aportes del empleador');
   INSERT INTO resultado VALUES ('PF-064','El costo por trabajador suma al costo total');
 
+  UPDATE auth.users SET email_confirmed_at = NULL WHERE id = current_setting('qa.luis')::uuid;
   PERFORM pg_temp.como('luis');
+  PERFORM pg_temp.igual('PF-066','sin correo confirmado no entra',jsonb_array_length(public.mi_portal()),0);
+  UPDATE auth.users SET email_confirmed_at = now() WHERE id = current_setting('qa.luis')::uuid;
   r := public.mi_portal();
   PERFORM pg_temp.igual('PF-066','una ficha',jsonb_array_length(r),1);
   PERFORM pg_temp.igual('PF-066','solo su boleta',jsonb_array_length(r->0->'boletas'),1);
