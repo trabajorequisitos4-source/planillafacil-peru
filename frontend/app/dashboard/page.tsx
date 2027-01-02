@@ -278,13 +278,25 @@ async function DashboardContent() {
         </header>
 
 
-        <Link href="/empresas" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand p-6 text-white transition hover:bg-brand-strong sm:p-8">
-          <span>
-            <span className="block text-2xl font-extrabold">Pagar la planilla de mi empresa</span>
-            <span className="mt-1 block text-sm">Trabajadores, novedades del mes y cálculo, en ese orden.</span>
-          </span>
-          <span className="text-base font-bold">Empezar →</span>
-        </Link>
+        <section aria-labelledby="mes-titulo" className="sube overflow-hidden rounded-3xl border border-line bg-surface shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-brand p-6 text-white sm:p-8">
+            <div>
+              <h2 id="mes-titulo" className="text-2xl font-extrabold">La planilla de mi empresa</h2>
+              <p className="mt-1 text-sm">Sigue los pasos en orden.</p>
+            </div>
+            <Link href="/empresas" className="brillo rounded-xl bg-surface px-6 py-3 text-sm font-extrabold text-brand transition hover:scale-105">Empezar →</Link>
+          </div>
+          <ol className="pasos grid gap-4 p-6 sm:grid-cols-5">
+            {[["trabajadores", "Trabajadores"], ["novedades", "Novedades"], ["planillas", "Planillas"], ["boletas", "Boletas"], ["archivos", "Archivos"]].map(([ruta, texto], i) => (
+              <li key={ruta} className="entra relative" style={{ animationDelay: `${i * 0.12}s` }}>
+                <Link href={asignacion ? `/empresas/${asignacion.id_empresa}/${ruta}` : "/empresas"} className="group flex items-center gap-3 rounded-xl sm:flex-col sm:text-center">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-surface font-extrabold text-brand transition group-hover:scale-125 group-hover:bg-brand group-hover:text-white">{i + 1}</span>
+                  <span className="text-sm font-bold">{texto}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section className="grid gap-5 lg:grid-cols-[1.65fr_1fr]" aria-label="Tu resumen de demostración">
           <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
@@ -334,8 +346,8 @@ async function DashboardContent() {
             ) : <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Aún no registras trabajadores ficticios. Puedes comenzar desde «Mi personal».</p>}
           </div>
           <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm">
-            <h2 className="text-lg font-extrabold">Accesos rápidos</h2>
-            <nav aria-label="Accesos rápidos" className="mt-4 grid gap-2">
+            <h2 className="text-lg font-extrabold">También puedes</h2>
+            <nav aria-label="También puedes" className="mt-4 grid gap-2">
               <Link href="/demo/preparar-planilla" className="rounded-xl bg-indigo-50 px-4 py-3 text-sm font-semibold text-brand hover:bg-indigo-100">▤ &nbsp; Preparar planilla paso a paso →</Link>
               <Link href="/demo/resumen-pensiones" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">◉ &nbsp; Conceptos ONP y AFP →</Link>
               <Link href="/ayuda" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">? &nbsp; Preguntas y ayuda →</Link>
