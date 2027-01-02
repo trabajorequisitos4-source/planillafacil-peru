@@ -4,19 +4,22 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --color-canvas: oklch(0.968 0.006 265);
-  --color-surface: oklch(1 0 0);
-  --color-ink: oklch(0.21 0.04 268);
-  --color-muted: oklch(0.47 0.03 265);
-  --color-line: oklch(0.9 0.012 265);
-  --color-brand: #4a55db;
-  --color-brand-strong: #3c46c4;
-  --color-brand-soft: oklch(0.945 0.03 268);
-  --color-on-brand: oklch(1 0 0);
-  --color-danger: oklch(0.51 0.19 27);
+  --color-canvas: oklch(98.4% .006 273);
+  --color-surface: oklch(100% 0 0);
+  --color-ink: oklch(23% .06 275);
+  --color-muted: oklch(47% .045 273);
+  --color-line: oklch(90.5% .018 273);
+  --color-brand: oklch(52.26% .202 273.5);
+  --color-brand-strong: oklch(45% .19 273.5);
+  --color-brand-soft: oklch(94.5% .026 273);
+  --color-on-brand: oklch(100% 0 0);
+  --color-danger: oklch(52% .19 27);
   --color-ok: oklch(0.5 0.12 160);
-  --color-rose-600: #be123c;
-  --color-emerald-600: #047857;
+  --color-tinta: oklch(47% .19 273.5);
+  --color-portada: oklch(52.26% .202 273.5);
+  --color-portada-suave: oklch(96% .02 273);
+  --color-alerta: oklch(47% .15 32);
+  --color-alerta-fondo: oklch(95.5% .025 40);
 }
 
 @theme inline {
@@ -28,15 +31,19 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-canvas: oklch(0.16 0.025 268);
-  --color-surface: oklch(0.215 0.03 268);
-  --color-ink: oklch(0.96 0.008 265);
-  --color-muted: oklch(0.76 0.025 265);
-  --color-line: oklch(0.33 0.035 268);
-  --color-brand: oklch(0.76 0.13 272);
-  --color-brand-strong: oklch(0.84 0.09 272);
-  --color-brand-soft: oklch(0.29 0.07 270);
-  --color-on-brand: oklch(0.17 0.04 268);
+  --color-tinta: oklch(80% .1 273);
+  --color-portada: oklch(34% .15 273.5);
+  --color-alerta: oklch(83% .09 45);
+  --color-alerta-fondo: oklch(30% .06 35);
+  --color-canvas: oklch(18.5% .04 275);
+  --color-surface: oklch(23.2% .048 275);
+  --color-ink: oklch(96% .01 273);
+  --color-muted: oklch(77.5% .035 273);
+  --color-line: oklch(34.5% .055 275);
+  --color-brand: oklch(52.26% .202 273.5);
+  --color-brand-strong: oklch(46% .19 273.5);
+  --color-brand-soft: oklch(32% .085 275);
+  --color-on-brand: oklch(100% 0 0);
   --color-danger: oklch(0.55 0.19 27);
   --color-ok: oklch(0.55 0.12 160);
 
@@ -74,9 +81,9 @@
   button:disabled { opacity: 0.55; cursor: not-allowed; }
 }
 
-/* Texto sobre el color principal: blanco en claro, oscuro en modo oscuro. */
-[data-theme="dark"] :is(.bg-brand, .bg-brand-strong) { color: var(--color-on-brand); }
-[data-theme="dark"] :is(.bg-brand, .bg-brand-strong) .text-white { color: var(--color-on-brand); }
+/* En oscuro, el texto de color usa una tinta clara para que se lea. */
+[data-theme="dark"] :is(.text-brand, .hover\:text-brand:hover) { color: var(--color-tinta); }
+[data-theme="dark"] .bg-surface.text-brand { color: var(--color-tinta); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -142,3 +149,7 @@
 @keyframes boleta { from { translate: 0 -100%; opacity: 0; } }
 [data-quieta] * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .boleta-sale { animation: none; } }
+
+.troquel { --diente: 10px; padding-bottom: calc(var(--diente) * 2);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--diente) * 2) var(--diente) repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - var(--diente)) no-repeat; }
+.zona-indigo :focus-visible { outline-color: #fff; }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NEGOCIO } from "../lib/negocio";
+import Logo from "./logo";
 
 const columnas = [
   { titulo: "Practica", enlaces: [["/dashboard", "Panel"], ["/empresas", "Mi empresa"], ["/mi-portal", "Portal del trabajador"], ["/ayuda", "Ayuda"]] },
@@ -9,10 +9,10 @@ const columnas = [
 export default function PieDePagina() {
   return (
     <footer className="border-t border-line bg-surface px-4 py-10 text-sm text-muted print:hidden">
-      <div className="mx-auto grid max-w-5xl gap-8 pr-14 sm:grid-cols-[2fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-0 sm:px-2 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
-          <p className="text-base font-extrabold text-ink">{NEGOCIO.nombre}</p>
-          <p className="mt-2 max-w-xs">Proyecto académico para practicar. No paga sueldos ni emite boletas oficiales.</p>
+          <Logo />
+          <p className="mt-2 max-w-xs">Proyecto académico para practicar. No paga sueldos ni emite boletas oficiales. Los ejemplos de la portada son ficticios.</p>
         </div>
         {columnas.map(c => (
           <nav key={c.titulo} aria-label={c.titulo}>

@@ -2,64 +2,53 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import Logo from "./logo";
+import PasosMes from "./pasos-mes";
+import ThemeToggle from "./theme-toggle";
 
-// Navegación consistente sin filtrar datos ni permisos: cada página comprueba Auth y RLS.
-const items = [
-  { href: "/dashboard", label: "Panel" },
-  { href: "/empresas", label: "Mi empresa" },
-  { href: "/mi-portal", label: "Mi portal" },
-  { href: "/demo/preparar-planilla", label: "Practicar" },
-  { href: "/mis-invitaciones", label: "Invitaciones" },
-  { href: "/ayuda", label: "Ayuda" },
-];
-
-// Dentro de una empresa: los pasos del mes, siempre a la vista.
-const pasos = [
-  { ruta: "panel", label: "Panel" },
-  { ruta: "trabajadores", label: "Trabajadores" },
-  { ruta: "novedades", label: "Novedades" },
-  { ruta: "planillas", label: "Planillas" },
-  { ruta: "boletas", label: "Boletas" },
-  { ruta: "archivos", label: "Archivos" },
-  { ruta: "beneficios", label: "Beneficios" },
-  { ruta: "vacaciones", label: "Vacaciones" },
-  { ruta: "alertas", label: "Alertas" },
-];
-
-const pestana = (activa: boolean) =>
-  `whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition ${activa ? "bg-brand text-white" : "text-muted hover:bg-brand-soft hover:text-ink"}`;
-
+// Navegación sin filtrar datos ni permisos: cada página comprueba Auth y RLS.
 export default function AppNavigation() {
-  const pathname = usePathname();
-  if (!pathname || !(pathname.startsWith("/dashboard") || pathname.startsWith("/demo/") || pathname.startsWith("/admin/") || pathname === "/ayuda" || pathname === "/mis-invitaciones" || pathname.startsWith("/mi-portal") || pathname.startsWith("/empresa/") || pathname === "/empresas" || pathname.startsWith("/empresas/"))) {
-    return null;
-  }
-  const empresa = pathname.match(/^\/empresas\/([0-9a-f-]{36})\//i)?.[1];
-  const activa = (href: string) =>
-    href === "/empresas" ? pathname.startsWith("/empresa") : href.startsWith("/demo") ? pathname.startsWith("/demo") : pathname === href;
+  const pathname = usePathname() ?? "/";
+  const [abiertoEn, setAbiertoEn] = useState<string | null>(null);
+  const abierto = abiertoEn === pathname;
+  if (pathname.startsWith("/boleta/")) return null;
+  const [, empresa, seccion] = pathname.match(/^\/empresas\/([0-9a-f-]{36})\/([a-z-]+)/i) ?? [];
+  const principal = [
+    ["/dashboard", "Panel"],
+    [empresa ? `/empresas/${empresa}/planillas` : "/empresas", "Mi mes"],
+    [empresa ? `/empresas/${empresa}/beneficios` : "/empresas", "Beneficios"],
+    [empresa ? `/empresas/${empresa}/alertas` : "/dashboard#pendientes", "Avisos"],
+    ["/mi-portal", "Portal del trabajador"],
+  ];
+  const extra = [["/demo/preparar-planilla", "Practicar"], ["/mis-invitaciones", "Invitaciones"], ["/ayuda", "Ayuda"], ["/login", "Ingresar"]];
+  const enlace = "flex h-10 items-center rounded-lg px-3 text-sm font-semibold transition-colors hover:bg-brand-soft aria-[current=page]:text-tinta";
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface text-ink" aria-label="Navegación de PlanillaFácil">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-        <Link href="/dashboard" className="flex items-center gap-2 text-base font-extrabold">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-lg text-white">P</span>
-          PlanillaFácil
-        </Link>
-        <nav aria-label="Secciones principales" className="flex max-w-full gap-1 overflow-x-auto">
-          {items.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={activa(href) ? "page" : undefined} className={pestana(activa(href))}>{label}</Link>
-          ))}
-        </nav>
-      </div>
+    <div className="print:hidden">
+      <header className="sticky top-0 z-40 border-b border-line bg-canvas text-ink">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6">
+          <Link href="/" aria-label="PlanillaFácil Perú, ir a la portada" className="mr-auto rounded-lg lg:mr-6"><Logo /></Link>
+          <nav aria-label="Principal" className="mr-auto hidden gap-1 lg:flex">
+            {principal.map(([href, texto]) => <Link key={texto} href={href} aria-current={pathname === href ? "page" : undefined} className={`${enlace} text-muted`}>{texto}</Link>)}
+          </nav>
+          <ThemeToggle />
+          <Link href="/login" className="hidden h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-strong sm:inline-flex">Ingresar</Link>
+          <button type="button" aria-expanded={abierto} aria-controls="menu-movil" aria-label="Abrir menú" onClick={() => setAbiertoEn(abierto ? null : pathname)} className="grid size-11 place-items-center rounded-xl border border-line bg-surface text-xl">☰</button>
+        </div>
+        {abierto && (
+          <nav id="menu-movil" aria-label="Menú" className="entra border-t border-line bg-surface px-4 py-3" onKeyDown={e => { if (e.key === "Escape") setAbiertoEn(null); }}>
+            <div className="mx-auto grid max-w-6xl gap-1 sm:grid-cols-3">
+              {[...principal, ...extra].map(([href, texto]) => <Link key={texto} href={href} onClick={() => setAbiertoEn(null)} className={enlace}>{texto}</Link>)}
+            </div>
+          </nav>
+        )}
+      </header>
       {empresa && (
-        <nav aria-label="Pasos del mes" className="border-t border-line">
-          <div className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 py-2">
-            {pasos.map(p => {
-              const href = `/empresas/${empresa}/${p.ruta}`;
-              return <Link key={p.ruta} href={href} aria-current={pathname.startsWith(href) ? "page" : undefined} className={pestana(pathname.startsWith(href))}>{p.label}</Link>;
-            })}
-          </div>
-        </nav>
+        <div className="border-b border-line bg-surface">
+          <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6"><PasosMes empresa={empresa} actual={seccion} /></div>
+        </div>
       )}
-    </header>
+    </div>
   );
 }

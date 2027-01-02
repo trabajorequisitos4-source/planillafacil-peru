@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import BoletaAnimada from "../components/boleta-animada";
 import Calculadora from "../components/calculadora";
@@ -23,22 +24,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
       <div aria-hidden="true" className="progreso" />
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
-          <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold">
-            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white">✓</span>
-            PlanillaFácil <span className="font-medium text-muted">Perú</span>
-          </Link>
-          <nav aria-label="Menú principal" className="order-last flex w-full gap-6 overflow-x-auto text-sm font-semibold text-muted md:order-none md:w-auto">
-            {[["/dashboard", "Panel"], ["/empresas", "Mi mes"], ["/empresas", "Beneficios"], ["/dashboard#pendientes", "Avisos"], ["/mi-portal", "Portal del trabajador"]].map(([href, texto]) => (
-              <Link key={texto} href={href} className="whitespace-nowrap hover:text-brand">{texto}</Link>
-            ))}
-          </nav>
-          <Link href="/login" className={`${boton} bg-brand text-white hover:bg-brand-strong`}>Ingresar</Link>
-        </div>
-      </header>
-
-      <section aria-labelledby="portada-titulo" className="relative isolate overflow-hidden bg-[#4a55db] px-5 pb-28 pt-16 text-white">
+      <section aria-labelledby="portada-titulo" className="zona-indigo troquel relative isolate overflow-hidden bg-portada px-4 pt-16 text-white sm:px-6 lg:pb-24 lg:pt-20">
         <div aria-hidden="true" className="flota pointer-events-none absolute -left-24 -top-10 -z-10 h-96 w-96 rounded-full bg-fuchsia-500/35 blur-3xl" />
         <div aria-hidden="true" className="flota pointer-events-none absolute -right-20 bottom-0 -z-10 h-96 w-96 rounded-full bg-sky-400/35 blur-3xl [animation-direction:alternate-reverse]" />
         <div aria-hidden="true" className="rejilla pointer-events-none absolute inset-0 -z-10" />
@@ -47,14 +33,14 @@ export default function Home() {
             <h1 id="portada-titulo" className="entra max-w-xl text-[clamp(2.6rem,5vw,4.2rem)] font-extrabold leading-[1.08] tracking-[-0.045em]">Aprende a hacer tu planilla, paso a paso</h1>
             <p className="entra mt-6 max-w-md text-lg leading-8 [animation-delay:.12s]">Practica con una empresa de ejemplo antes de hacerlo en la tuya. Sin palabras difíciles y sin riesgo.</p>
             <div className="entra mt-8 flex flex-wrap gap-3 [animation-delay:.24s]">
-              <Link href="/login" className={`${boton} brillo bg-white text-[#3c46c4] shadow-xl hover:scale-105`}>Empezar a practicar →</Link>
+              <Link href="/login" className={`${boton} brillo bg-white text-[#3f46b8] shadow-xl hover:scale-105`}>Empezar a practicar →</Link>
               <a href="#calculadora" className={`${boton} border border-white/60 hover:bg-white/10`}>Calcular un sueldo</a>
             </div>
             <p className="mt-6 max-w-md text-xs">Proyecto académico con datos ficticios. No paga sueldos ni emite boletas oficiales.</p>
           </div>
           <div className="sube"><BoletaAnimada /></div>
         </div>
-        <div aria-hidden="true" className="zigzag" />
+        <div className="h-12" />
       </section>
 
       <div className="mx-auto max-w-6xl space-y-20 px-5 py-20">
@@ -65,12 +51,9 @@ export default function Home() {
         </section>
 
         <section aria-label="Vencimiento de la declaración" className="aparece grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-          <div className="relative flex min-h-72 items-end justify-center overflow-hidden rounded-3xl bg-brand-soft" role="img" aria-label="Ilustración de una panadería: panes en un estante y una computadora sobre el mostrador">
-            <div aria-hidden="true" className="absolute inset-x-6 top-8 flex justify-around border-b-4 border-brand/40 text-6xl">
-              {["🍞", "🥖", "🥐", "🍞"].map((p, i) => <span key={i} className="flota" style={{ animationDuration: `${5 + i}s` }}>{p}</span>)}
-            </div>
-            <span aria-hidden="true" className="burbuja left-8 top-36 text-sm font-bold text-[#252b7a]">¡Planilla lista!</span>
-            <div aria-hidden="true" className="mb-6 text-center text-8xl">👩🏽‍🍳💻</div>
+          <div className="group relative min-h-72 overflow-hidden rounded-3xl">
+            <Image src="/duena.webp" alt="Dueña de una panadería usa su computadora en el mostrador, con pan recién hecho detrás" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover object-top transition duration-700 group-hover:scale-105" />
+            <span aria-hidden="true" className="burbuja right-5 top-5 text-sm font-bold text-[#252b7a]">¡Planilla lista!</span>
           </div>
           <ProximoVencimiento />
         </section>

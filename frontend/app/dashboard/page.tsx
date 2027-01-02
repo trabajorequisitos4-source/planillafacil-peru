@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { createClient } from "../../lib/supabase/server";
+import PasosMes from "../../components/pasos-mes";
 import LogoutButton from "./logout-button";
 import DashboardQuickActions from "./quick-actions";
 import StartTrialButton from "./start-trial-button";
@@ -247,11 +248,10 @@ async function DashboardContent() {
 
   return (
     <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
-      <div className="mx-auto max-w-5xl space-y-8">
+      <div className="mx-auto max-w-6xl space-y-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-brand">PLANILLAFÁCIL PERÚ</p>
-            <h1 className="mt-1 text-3xl font-bold">¿Qué deseas hacer hoy?</h1>
+                        <h1 className="mt-1 text-3xl font-bold">¿Qué deseas hacer hoy?</h1>
             <p className="mt-2 break-all text-xs font-medium text-brand">Cuenta activa: {user.email}</p>
             <p className="mt-2 text-slate-600">
               Empieza por un paso. No necesitas conocer términos contables para explorar.
@@ -278,26 +278,18 @@ async function DashboardContent() {
         </header>
 
 
-        <section aria-labelledby="mes-titulo" className="sube overflow-hidden rounded-3xl border border-line bg-surface shadow-lg">
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-brand p-6 text-white sm:p-8">
+        <section aria-labelledby="mes-titulo" className="sube overflow-hidden rounded-2xl border border-line bg-surface">
+          <div className="zona-indigo flex flex-col gap-5 bg-portada p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div>
-              <h2 id="mes-titulo" className="text-2xl font-extrabold">La planilla de mi empresa</h2>
-              <p className="mt-1 text-sm">Sigue los pasos en orden.</p>
+              <p className="font-medium text-portada-suave">La planilla de mi empresa</p>
+              <h2 id="mes-titulo" className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{asignacion ? "Anota las novedades del mes" : "Registra o elige tu empresa"}</h2>
             </div>
-            <Link href="/empresas" className="brillo rounded-xl bg-surface px-6 py-3 text-sm font-extrabold text-brand transition hover:scale-105">Empezar →</Link>
+            <Link href={asignacion ? `/empresas/${asignacion.id_empresa}/novedades` : "/empresas"} className="brillo self-start rounded-xl bg-white px-7 py-3.5 font-semibold text-[#3f46b8] transition hover:scale-105 sm:self-auto">Continuar →</Link>
           </div>
-          <ol className="pasos grid gap-4 p-6 sm:grid-cols-5">
-            {[["trabajadores", "Trabajadores"], ["novedades", "Novedades"], ["planillas", "Planillas"], ["boletas", "Boletas"], ["archivos", "Archivos"]].map(([ruta, texto], i) => (
-              <li key={ruta} className="entra relative" style={{ animationDelay: `${i * 0.12}s` }}>
-                <Link href={asignacion ? `/empresas/${asignacion.id_empresa}/${ruta}` : "/empresas"} className="group flex items-center gap-3 rounded-xl sm:flex-col sm:text-center">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-surface font-extrabold text-brand transition group-hover:scale-125 group-hover:bg-brand group-hover:text-white">{i + 1}</span>
-                  <span className="text-sm font-bold">{texto}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <div className="px-1 py-5 sm:p-7"><PasosMes empresa={asignacion?.id_empresa} /></div>
         </section>
 
+        <div className="grid items-start gap-8 lg:grid-cols-[1.5fr_1fr]">
         <section aria-labelledby="tambien-titulo">
           <h2 id="tambien-titulo" className="mb-3 text-lg font-extrabold">También puedes</h2>
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
@@ -312,6 +304,37 @@ async function DashboardContent() {
           </ul>
         </section>
 
+        <section className="grid content-start gap-5" aria-label="Tu resumen de demostración">
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Panel de trabajo</p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight">¡Hola! Este es tu resumen</h2>
+            <p className="mt-2 text-sm text-slate-500">Datos de práctica asociados exclusivamente a tu cuenta.</p>
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+              {[
+                { nombre: "Trabajadores", numero: cantidadPersonal, ruta: "/demo/trabajadores", tono: "bg-indigo-50 text-brand" },
+                { nombre: "Planillas demo", numero: cantidadPlanillas, ruta: "/demo/planillas", tono: "bg-cyan-50 text-cyan-800" },
+                { nombre: "Incidencias", numero: cantidadIncidencias, ruta: "/demo/asistencias", tono: "bg-violet-50 text-violet-700" },
+              ].map((item) => (
+                <Link key={item.nombre} href={item.ruta} className={`rounded-2xl p-3 transition hover:shadow-sm sm:p-5 ${item.tono}`}>
+                  <p className="text-[11px] font-semibold sm:text-sm">{item.nombre}</p>
+                  <p className="mt-3 text-3xl font-extrabold">{item.numero}</p>
+                  <p className="mt-2 text-xs font-medium">Explorar →</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+            <h2 className="text-lg font-extrabold">Tu siguiente paso</h2>
+            <p className="mt-3 text-xs font-semibold text-brand">{avance} de 2 hitos completados</p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-indigo-50">
+              <div className="h-full rounded-full bg-brand" style={{ width: `${avance * 50}%` }} />
+            </div>
+            <h3 className="mt-7 text-base font-bold">{siguientePaso.titulo}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{siguientePaso.descripcion}</p>
+            <Link href={siguientePaso.ruta} className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong">{siguientePaso.boton} →</Link>
+          </div>
+        </section>
+        </div>
         <section id="pendientes" aria-labelledby="pendientes-titulo" className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -345,36 +368,6 @@ async function DashboardContent() {
           <p className="mt-5 text-xs text-slate-500">Avisos informativos: no aplican descuentos ni generan pagos automáticamente. Para justificar una incidencia, consulta el flujo de revisión y sustento.</p>
         </section>
 
-        <section className="grid gap-5 lg:grid-cols-[1.65fr_1fr]" aria-label="Tu resumen de demostración">
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Panel de trabajo</p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight">¡Hola! Este es tu resumen</h2>
-            <p className="mt-2 text-sm text-slate-500">Datos de práctica asociados exclusivamente a tu cuenta.</p>
-            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
-              {[
-                { nombre: "Trabajadores", numero: cantidadPersonal, ruta: "/demo/trabajadores", tono: "bg-indigo-50 text-brand" },
-                { nombre: "Planillas demo", numero: cantidadPlanillas, ruta: "/demo/planillas", tono: "bg-cyan-50 text-cyan-800" },
-                { nombre: "Incidencias", numero: cantidadIncidencias, ruta: "/demo/asistencias", tono: "bg-violet-50 text-violet-700" },
-              ].map((item) => (
-                <Link key={item.nombre} href={item.ruta} className={`rounded-2xl p-3 transition hover:shadow-sm sm:p-5 ${item.tono}`}>
-                  <p className="text-[11px] font-semibold sm:text-sm">{item.nombre}</p>
-                  <p className="mt-3 text-3xl font-extrabold">{item.numero}</p>
-                  <p className="mt-2 text-xs font-medium">Explorar →</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-            <h2 className="text-lg font-extrabold">Tu siguiente paso</h2>
-            <p className="mt-3 text-xs font-semibold text-brand">{avance} de 2 hitos completados</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-indigo-50">
-              <div className="h-full rounded-full bg-brand" style={{ width: `${avance * 50}%` }} />
-            </div>
-            <h3 className="mt-7 text-base font-bold">{siguientePaso.titulo}</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{siguientePaso.descripcion}</p>
-            <Link href={siguientePaso.ruta} className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong">{siguientePaso.boton} →</Link>
-          </div>
-        </section>
         <section className="grid gap-5">
           <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm">
             <div className="flex items-center justify-between gap-3">

@@ -4,7 +4,6 @@ import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import AppNavigation from "../components/app-navigation";
 import PieDePagina from "../components/pie-de-pagina";
-import ThemeToggle from "../components/theme-toggle";
 
 const appSans = Plus_Jakarta_Sans({
   variable: "--font-app",
@@ -36,7 +35,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}><AppNavigation /></Suspense>
         <div id="contenido" tabIndex={-1} className="flex flex-1 flex-col">{children}</div>
         <PieDePagina />
-        <ThemeToggle />
       </body>
     </html>
   );
