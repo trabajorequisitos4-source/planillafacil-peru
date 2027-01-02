@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AvisoEjemplo from "../../components/aviso-ejemplo";
 import Link from "next/link";
 import PasosMes from "../../components/pasos-mes";
 
@@ -16,6 +17,7 @@ const tarjeta = "rounded-2xl border border-line bg-surface";
 export default function PracticaPage() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
+      <AvisoEjemplo />
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 sm:py-12">
         <header className="entra">
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">¿Qué deseas hacer hoy?</h1>

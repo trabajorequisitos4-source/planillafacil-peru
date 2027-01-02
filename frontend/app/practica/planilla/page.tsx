@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AvisoEjemplo from "../../../components/aviso-ejemplo";
 import Link from "next/link";
 import PasosMes from "../../../components/pasos-mes";
 
@@ -15,6 +16,7 @@ const tarjeta = "rounded-2xl border border-line bg-surface";
 export default function PlanillaPractica() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
+      <AvisoEjemplo />
       <div className="border-b border-line bg-surface">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-4 py-5 sm:px-6 md:grid-cols-[auto_1fr] md:gap-10">
           <p className="text-lg font-bold">Enero 2027</p>

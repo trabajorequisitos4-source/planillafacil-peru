@@ -5,6 +5,7 @@ import { connection } from "next/server";
 
 import PasosMes from "../../components/pasos-mes";
 import { createClient } from "../../lib/supabase/server";
+import CrearEjemplo from "./crear-ejemplo";
 import LogoutButton from "./logout-button";
 import StartTrialButton from "./start-trial-button";
 
@@ -91,7 +92,7 @@ async function DashboardContent() {
 
   const indice = PASOS.findIndex(([ruta]) => !listos.includes(ruta));
   const siguiente = PASOS[indice];
-  const ir = (ruta: string) => (empresa ? `/empresas/${empresa}/${ruta}` : "/empresas");
+  const ir = (ruta: string) => (empresa ? `/empresas/${empresa}/${ruta}` : "#siguiente");
   const tarjeta = "rounded-2xl border border-line bg-surface";
 
   return (
@@ -100,7 +101,7 @@ async function DashboardContent() {
         <header className="entra">
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">¿Qué deseas hacer hoy?</h1>
           <p className="mt-2 text-base text-muted sm:text-lg">
-            {empresa ? `Estás trabajando con ${nombre || "tu empresa"}.` : "Registra tu empresa para empezar."}
+            {empresa ? `Estás trabajando con ${nombre || "tu empresa"}.` : "Primero crea tu empresa. Después se abren todas las opciones."}
             {totalEmpresas > 1 && <Link href="/empresas" className="ml-2 font-semibold text-brand underline">Cambiar</Link>}
           </p>
         </header>
@@ -109,9 +110,9 @@ async function DashboardContent() {
           <div className="zona-indigo flex flex-col gap-5 bg-portada p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div>
               <p className="font-medium text-portada-suave">{siguiente ? `Siguiente paso: ${indice + 1} de 5` : "5 de 5 listos"}</p>
-              <h2 id="siguiente" className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{!empresa ? "Registra o elige tu empresa" : siguiente ? siguiente[1] : "Tu mes está completo"}</h2>
+              <h2 id="siguiente" className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{!empresa ? "Crea tu empresa para empezar" : siguiente ? siguiente[1] : "Tu mes está completo"}</h2>
             </div>
-            <Link href={ir(siguiente?.[0] ?? "panel")} className="brillo inline-flex h-13 items-center self-start rounded-xl bg-white px-7 py-3.5 font-semibold text-[#3f46b8] transition hover:scale-105 sm:self-auto">Continuar →</Link>
+            {!empresa ? <CrearEjemplo /> : <Link href={ir(siguiente?.[0] ?? "panel")} className="brillo inline-flex h-13 items-center self-start rounded-xl bg-white px-7 py-3.5 font-semibold text-[#3f46b8] transition hover:scale-105 sm:self-auto">Continuar →</Link>}
           </div>
           <div className="px-1 py-5 sm:p-7"><PasosMes empresa={empresa} actual={siguiente?.[0]} listos={listos} /></div>
         </section>

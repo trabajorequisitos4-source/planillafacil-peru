@@ -34,7 +34,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ estado?: st
       <div className="mx-auto max-w-3xl space-y-5">
         <Encabezado grupo="Trabajador" titulo="Mi portal" texto="Tus boletas, vacaciones, CTS y datos de contacto." />
         <AvisosPlanilla estado={estado} error={error} />
-        {fichas.length === 0 && <p className="rounded-2xl border border-line bg-surface p-5 text-sm">Tu empresa todavía no registró el correo <strong>{user.email}</strong> en tus datos de trabajador. Pídeselo al dueño o a RR. HH.</p>}
+        {fichas.length === 0 && <p className="rounded-2xl border border-line bg-surface p-5 text-sm">Tu empresa todavía no registró el correo <strong>{user.email}</strong> en tus datos de trabajador. Pídeselo al dueño o a RR. HH. Si el negocio es tuyo, <Link href="/dashboard" className="font-semibold text-brand underline">ve a tu panel</Link>.</p>}
         {fichas.map(f => (
           <section key={f.id_trabajador} className="space-y-4 rounded-2xl border border-line bg-surface p-5 text-sm">
             <header><h2 className="text-lg font-bold">{f.trabajador}</h2><p className="text-muted">{f.empresa}</p></header>

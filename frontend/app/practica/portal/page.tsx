@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AvisoEjemplo from "../../../components/aviso-ejemplo";
 
 export const metadata: Metadata = { title: "Portal de práctica | PlanillaFácil Perú" };
 
@@ -7,6 +8,7 @@ const tarjeta = "rounded-2xl border border-line bg-surface";
 export default function PortalPractica() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
+      <AvisoEjemplo />
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 sm:py-12">
         <header className={`entra p-5 sm:p-8 ${tarjeta}`}>
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Hola, Luis</h1>
