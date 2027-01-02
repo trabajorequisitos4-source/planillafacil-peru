@@ -298,63 +298,19 @@ async function DashboardContent() {
           </ol>
         </section>
 
-        <section className="grid gap-5 lg:grid-cols-[1.65fr_1fr]" aria-label="Tu resumen de demostración">
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Panel de trabajo</p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight">¡Hola! Este es tu resumen</h2>
-            <p className="mt-2 text-sm text-slate-500">Datos de práctica asociados exclusivamente a tu cuenta.</p>
-            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
-              {[
-                { nombre: "Trabajadores", numero: cantidadPersonal, ruta: "/demo/trabajadores", tono: "bg-indigo-50 text-brand" },
-                { nombre: "Planillas demo", numero: cantidadPlanillas, ruta: "/demo/planillas", tono: "bg-cyan-50 text-cyan-800" },
-                { nombre: "Incidencias", numero: cantidadIncidencias, ruta: "/demo/asistencias", tono: "bg-violet-50 text-violet-700" },
-              ].map((item) => (
-                <Link key={item.nombre} href={item.ruta} className={`rounded-2xl p-3 transition hover:shadow-sm sm:p-5 ${item.tono}`}>
-                  <p className="text-[11px] font-semibold sm:text-sm">{item.nombre}</p>
-                  <p className="mt-3 text-3xl font-extrabold">{item.numero}</p>
-                  <p className="mt-2 text-xs font-medium">Explorar →</p>
+        <section aria-labelledby="tambien-titulo">
+          <h2 id="tambien-titulo" className="mb-3 text-lg font-extrabold">También puedes</h2>
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+            {[["/demo/asistencias", "Anotar una falta u hora extra", "Asistencias e incidencias"], ["/demo/trabajadores", "Agregar un trabajador", "O revisar sus datos"], ["/demo/planillas", "Ver una simulación", "Planillas de práctica"], ["/demo/resumen-pensiones", "Entender ONP y AFP", "Conceptos explicados"], ["/ayuda", "Preguntas y ayuda", "Palabras sin tecnicismos"]].map(([href, titulo, detalle], i) => (
+              <li key={href} className="entra" style={{ animationDelay: `${i * 0.08}s` }}>
+                <Link href={href} className="group flex items-center justify-between gap-3 px-5 py-4 transition-[padding] hover:bg-brand-soft hover:pl-7">
+                  <span><span className="block text-sm font-bold">{titulo}</span><span className="block text-xs text-muted">{detalle}</span></span>
+                  <span aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-2">→</span>
                 </Link>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-            <h2 className="text-lg font-extrabold">Tu siguiente paso</h2>
-            <p className="mt-3 text-xs font-semibold text-brand">{avance} de 2 hitos completados</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-indigo-50">
-              <div className="h-full rounded-full bg-brand" style={{ width: `${avance * 50}%` }} />
-            </div>
-            <h3 className="mt-7 text-base font-bold">{siguientePaso.titulo}</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{siguientePaso.descripcion}</p>
-            <Link href={siguientePaso.ruta} className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong">{siguientePaso.boton} →</Link>
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
-        <section className="grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-lg font-extrabold">Personal reciente</h2>
-              <Link href="/demo/trabajadores" className="text-xs font-bold text-brand hover:underline">Ver todos →</Link>
-            </div>
-            {ultimosTrabajadores.length ? (
-              <div className="mt-4 divide-y divide-slate-100">
-                {ultimosTrabajadores.map((persona, i) => (
-                  <div key={i} className="flex items-center gap-3 py-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-brand">{persona.nombres.slice(0,1)}{persona.apellidos.slice(0,1)}</span>
-                    <div><p className="text-sm font-bold">{persona.nombres} {persona.apellidos}</p><p className="text-xs text-slate-500">{persona.cargo}</p></div>
-                  </div>
-                ))}
-              </div>
-            ) : <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Aún no registras trabajadores ficticios. Puedes comenzar desde «Mi personal».</p>}
-          </div>
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm">
-            <h2 className="text-lg font-extrabold">También puedes</h2>
-            <nav aria-label="También puedes" className="mt-4 grid gap-2">
-              <Link href="/demo/preparar-planilla" className="rounded-xl bg-indigo-50 px-4 py-3 text-sm font-semibold text-brand hover:bg-indigo-100">▤ &nbsp; Preparar planilla paso a paso →</Link>
-              <Link href="/demo/resumen-pensiones" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">◉ &nbsp; Conceptos ONP y AFP →</Link>
-              <Link href="/ayuda" className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">? &nbsp; Preguntas y ayuda →</Link>
-            </nav>
-          </div>
-        </section>
-
 
         <section id="pendientes" aria-labelledby="pendientes-titulo" className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -388,6 +344,56 @@ async function DashboardContent() {
           )}
           <p className="mt-5 text-xs text-slate-500">Avisos informativos: no aplican descuentos ni generan pagos automáticamente. Para justificar una incidencia, consulta el flujo de revisión y sustento.</p>
         </section>
+
+        <section className="grid gap-5 lg:grid-cols-[1.65fr_1fr]" aria-label="Tu resumen de demostración">
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Panel de trabajo</p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight">¡Hola! Este es tu resumen</h2>
+            <p className="mt-2 text-sm text-slate-500">Datos de práctica asociados exclusivamente a tu cuenta.</p>
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+              {[
+                { nombre: "Trabajadores", numero: cantidadPersonal, ruta: "/demo/trabajadores", tono: "bg-indigo-50 text-brand" },
+                { nombre: "Planillas demo", numero: cantidadPlanillas, ruta: "/demo/planillas", tono: "bg-cyan-50 text-cyan-800" },
+                { nombre: "Incidencias", numero: cantidadIncidencias, ruta: "/demo/asistencias", tono: "bg-violet-50 text-violet-700" },
+              ].map((item) => (
+                <Link key={item.nombre} href={item.ruta} className={`rounded-2xl p-3 transition hover:shadow-sm sm:p-5 ${item.tono}`}>
+                  <p className="text-[11px] font-semibold sm:text-sm">{item.nombre}</p>
+                  <p className="mt-3 text-3xl font-extrabold">{item.numero}</p>
+                  <p className="mt-2 text-xs font-medium">Explorar →</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+            <h2 className="text-lg font-extrabold">Tu siguiente paso</h2>
+            <p className="mt-3 text-xs font-semibold text-brand">{avance} de 2 hitos completados</p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-indigo-50">
+              <div className="h-full rounded-full bg-brand" style={{ width: `${avance * 50}%` }} />
+            </div>
+            <h3 className="mt-7 text-base font-bold">{siguientePaso.titulo}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{siguientePaso.descripcion}</p>
+            <Link href={siguientePaso.ruta} className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong">{siguientePaso.boton} →</Link>
+          </div>
+        </section>
+        <section className="grid gap-5">
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-lg font-extrabold">Personal reciente</h2>
+              <Link href="/demo/trabajadores" className="text-xs font-bold text-brand hover:underline">Ver todos →</Link>
+            </div>
+            {ultimosTrabajadores.length ? (
+              <div className="mt-4 divide-y divide-slate-100">
+                {ultimosTrabajadores.map((persona, i) => (
+                  <div key={i} className="flex items-center gap-3 py-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-brand">{persona.nombres.slice(0,1)}{persona.apellidos.slice(0,1)}</span>
+                    <div><p className="text-sm font-bold">{persona.nombres} {persona.apellidos}</p><p className="text-xs text-slate-500">{persona.cargo}</p></div>
+                  </div>
+                ))}
+              </div>
+            ) : <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Aún no registras trabajadores ficticios. Puedes comenzar desde «Mi personal».</p>}
+          </div>
+        </section>
+
 
         {!prueba ? (
           <section id="activar-demo" className="rounded-2xl border border-indigo-200 bg-surface p-6 shadow-sm">

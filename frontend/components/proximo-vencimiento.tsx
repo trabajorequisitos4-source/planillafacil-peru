@@ -1,24 +1,37 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-// Fechas límite de CTS y gratificaciones, como [mes, día].
-const HITOS: [number, number, string][] = [[5, 15, "Depósito de CTS"], [7, 15, "Gratificación de julio"], [11, 15, "Depósito de CTS"], [12, 15, "Gratificación de diciembre"]];
+// Periodo diciembre 2026. Fechas tomadas de publicaciones no oficiales: confirmar en SUNAT.
+const FECHAS: [string, number][] = [["0", 18], ["1", 19], ["2 o 3", 20], ["4 o 5", 21], ["6 o 7", 22], ["8 o 9", 25]];
 const hoyLima = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Lima" }).format(new Date());
 const sinCambios = () => () => {};
 
 export default function ProximoVencimiento() {
-  // La fecha solo se conoce en el navegador; en el servidor queda vacía.
+  const [grupo, setGrupo] = useState(0);
+  // La fecha actual solo se conoce en el navegador.
   const hoy = useSyncExternalStore(sinCambios, hoyLima, () => "");
-  if (!hoy) return <p className="mt-6 min-h-[60px]" />;
-  const t = Date.parse(hoy);
-  const anio = Number(hoy.slice(0, 4));
-  const [fecha, nombre] = [anio, anio + 1].flatMap(a => HITOS.map(([m, d, n]) => [Date.UTC(a, m - 1, d), n] as const)).find(([f]) => f >= t)!;
-  const dias = Math.round((fecha - t) / 86400000);
+  const dia = FECHAS[grupo][1];
+  const faltan = hoy ? Math.round((Date.UTC(2027, 0, dia) - Date.parse(hoy)) / 86400000) : null;
+
   return (
-    <p className="mt-6 inline-flex min-h-[60px] flex-wrap items-center gap-3 rounded-2xl bg-brand-soft px-5 py-3 font-bold">
-      <span className="text-3xl font-extrabold text-brand">{dias}</span>
-      {dias === 1 ? "día" : "días"} para: {nombre}
-    </p>
+    <div className="rounded-3xl border border-line bg-surface p-6">
+      <h2 className="text-xl font-extrabold">Próximo vencimiento</h2>
+      <p className="mt-1 text-sm text-muted">Tu declaración mensual a SUNAT.</p>
+      <fieldset className="mt-4">
+        <legend className="mb-2 text-sm font-bold">¿En qué número termina tu RUC?</legend>
+        <div className="grid grid-cols-3 gap-2">
+          {FECHAS.map(([texto], i) => (
+            <button key={texto} type="button" aria-pressed={grupo === i} onClick={() => setGrupo(i)} className={`rounded-xl border px-3 py-2 text-sm font-bold transition ${grupo === i ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{texto}</button>
+          ))}
+        </div>
+      </fieldset>
+      <div aria-live="polite" className="mt-4 min-h-[88px]">
+        <p key={dia} className="salta text-4xl font-extrabold text-brand">{dia}/01/2027</p>
+        {faltan !== null && <p className="text-sm font-bold">{faltan > 1 ? `Faltan ${faltan} días` : faltan === 1 ? "Falta 1 día" : faltan === 0 ? "Vence hoy" : "Ya venció"}</p>}
+        <p className="text-xs text-muted">Corresponde a diciembre de 2026.</p>
+      </div>
+      <p className="mt-3 text-xs text-muted">No pedimos tu RUC. Fecha referencial: <a href="https://www.sunat.gob.pe" target="_blank" rel="noreferrer" className="underline">confírmala en SUNAT</a>.</p>
+    </div>
   );
 }

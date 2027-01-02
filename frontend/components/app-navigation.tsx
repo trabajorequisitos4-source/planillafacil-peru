@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 // Navegación consistente sin filtrar datos ni permisos: cada página comprueba Auth y RLS.
 const items = [
-  { href: "/dashboard", label: "Inicio" },
+  { href: "/dashboard", label: "Panel" },
   { href: "/empresas", label: "Mi empresa" },
   { href: "/mi-portal", label: "Mi portal" },
   { href: "/demo/preparar-planilla", label: "Practicar" },

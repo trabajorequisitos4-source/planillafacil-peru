@@ -94,7 +94,7 @@
 @keyframes avance { from { transform: scaleX(0); } }
 @supports (animation-timeline: view()) {
   .aparece { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  @keyframes aparece { from { opacity: 0.15; translate: 0 2.5rem; } }
+  @keyframes aparece { from { opacity: 0.7; translate: 0 3rem; } }
 }
 .tarjeta-viva { transition: translate .25s ease-out, border-color .25s, box-shadow .25s; }
 .tarjeta-viva:hover { translate: 0 -6px; border-color: var(--color-brand); box-shadow: 0 18px 40px rgb(74 85 219 / .14); }
@@ -137,3 +137,8 @@
 @media (prefers-reduced-motion: reduce) { .entra, .sube, .salta, .burbuja, .rejilla, .brillo::after, .cinta, .pulso, .pasos > li::after { animation: none !important; } }
 [data-quieto] *, [data-quieto] *::before, [data-quieto] *::after { animation: none !important; }
 [data-quieto] .palabras > span:first-child { opacity: 1; }
+
+.boleta-sale { animation: boleta .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes boleta { from { translate: 0 -100%; opacity: 0; } }
+[data-quieta] * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .boleta-sale { animation: none; } }
