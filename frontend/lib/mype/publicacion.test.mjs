@@ -9,10 +9,10 @@ test("el piloto permanece bloqueado por defecto en todos los entornos",()=>{
   }
  }
 });
-test("production no permite el piloto ni con la bandera activada",()=>{
- for(const node of ["production","development","test",undefined]) assert.equal(pilotoDisponible("production","true",node),false);
+test("production solo abre la demostración con la bandera activada",()=>{
+ for(const node of ["production","development","test",undefined]) assert.equal(pilotoDisponible("production","true",node),true);
 });
-test("solo permite Preview o desarrollo local explícito",()=>{
+test("permite Preview o desarrollo local explícito",()=>{
  assert.equal(pilotoDisponible("preview","true","production"),true);
  assert.equal(pilotoDisponible("development","true","development"),true);
  assert.equal(pilotoDisponible(undefined,"true","development"),true);

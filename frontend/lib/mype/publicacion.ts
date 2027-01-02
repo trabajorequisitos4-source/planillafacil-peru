@@ -1,8 +1,9 @@
 // Guardarraíl de publicación: negar por defecto los entornos desconocidos.
-// Preview y desarrollo local son sólo para pruebas aisladas, nunca para nóminas oficiales.
+// Es una demostración académica: nunca sirve para nóminas oficiales.
+// En producción solo se abre si la variable MYPE_PILOTO_ENABLED está en "true"; al quitarla vuelve a cerrarse.
 export function pilotoDisponible(entorno: string | undefined, bandera: string | undefined, nodeEnv?: string): boolean {
   if (bandera !== "true") return false;
-  if (entorno === "preview") return true;
+  if (entorno === "preview" || entorno === "production") return true;
   if (entorno === "development") return nodeEnv === "development";
   return entorno === undefined && nodeEnv === "development";
 }
