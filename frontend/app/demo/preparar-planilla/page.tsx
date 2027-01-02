@@ -75,13 +75,13 @@ async function Contenido({searchParams}:Props){
  const conPension=trabajadores.filter(t=>t.sistema_pension!=="SIN_ASIGNAR").length;
  const bloqueos=controles.filter(c=>c.bloquea_emision).length;
  const hrefPaso=(n:number)=>`/demo/preparar-planilla?periodo=${periodo}&paso=${n}`;
- return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
-   <Link href="/dashboard" className="text-sm font-semibold text-blue-700 underline">
+   <Link href="/dashboard" className="text-sm font-semibold text-brand underline">
     Volver al inicio
    </Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">ASISTENTE GUIADO · DEMOSTRACIÓN</p>
+    <p className="text-sm font-bold text-brand">ASISTENTE GUIADO · DEMOSTRACIÓN</p>
     <h1 className="mt-2 text-3xl font-bold">Prepara tu planilla, paso a paso</h1>
     <p className="mt-2 text-slate-600">
      Te mostraremos solo lo necesario en cada paso. Aquí no se pagan sueldos
@@ -92,7 +92,7 @@ async function Contenido({searchParams}:Props){
     Esta aplicación sigue siendo una demostración educativa.
     Ninguna simulación constituye una planilla laboral validada.
    </div>
-   <section className="rounded-2xl bg-white p-5 shadow-sm">
+   <section className="rounded-2xl bg-surface p-5 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label htmlFor="periodo" className="flex flex-col gap-2 text-sm font-semibold">
       ¿De qué mes quieres revisar la planilla?
@@ -100,15 +100,15 @@ async function Contenido({searchParams}:Props){
        required className="rounded-xl border border-slate-300 p-3"/>
      </label>
      <input type="hidden" name="paso" value={paso}/>
-     <button className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button className="rounded-xl bg-brand px-5 py-3 font-semibold text-white">
       Cambiar mes
      </button>
     </form>
     <nav aria-label="Pasos de preparación" className="mt-5 grid gap-2 sm:grid-cols-4">
      {pasos.map(p=><Link key={p.n} href={hrefPaso(p.n)}
       aria-current={paso===p.n?"step":undefined}
-      className={`rounded-xl border p-3 text-sm transition focus-visible:outline-2 focus-visible:outline-blue-700 ${paso===p.n?
-       "border-blue-600 bg-blue-50 font-semibold text-blue-900":
+      className={`rounded-xl border p-3 text-sm transition focus-visible:outline-2 focus-visible:outline-indigo-700 ${paso===p.n?
+       "border-indigo-600 bg-indigo-50 font-semibold text-indigo-900":
        "border-slate-200 text-slate-700 hover:bg-slate-50"}`}>
       <span className="block text-xs">Paso {p.n} de 4</span>
       <span className="mt-1 block">{p.titulo}</span>
@@ -116,15 +116,15 @@ async function Contenido({searchParams}:Props){
     </nav>
     <p className="mt-4 text-sm text-slate-600">{pasos[paso-1].descripcion}</p>
    </section>
-   {!demo?<section className="rounded-2xl bg-white p-6 shadow-sm">
+   {!demo?<section className="rounded-2xl bg-surface p-6 shadow-sm">
     <h2 className="text-xl font-bold">Primero activa tu demostración</h2>
     <p className="mt-2 text-slate-600">Desde el inicio puedes activar un entorno con datos ficticios.</p>
-    <Link href="/dashboard" className="mt-4 inline-block rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white">
+    <Link href="/dashboard" className="mt-4 inline-block rounded-xl bg-brand px-5 py-3 font-semibold text-white">
      Ir al inicio
     </Link>
    </section>:null}
 
-   {demo&&paso===1&&<section className="rounded-2xl bg-white p-6 shadow-sm">
+   {demo&&paso===1&&<section className="rounded-2xl bg-surface p-6 shadow-sm">
     <h2 className="text-2xl font-bold">1. ¿Están todos tus trabajadores?</h2>
     <p className="mt-2 text-slate-600">
      Hay <strong>{trabajadores.length}</strong> personas registradas.
@@ -142,11 +142,11 @@ async function Contenido({searchParams}:Props){
      </div>)}
     </div>}
     <Link href="/demo/trabajadores"
-     className="mt-5 inline-block rounded-xl border border-blue-300 px-5 py-3 font-semibold text-blue-700">
+     className="mt-5 inline-block rounded-xl border border-indigo-300 px-5 py-3 font-semibold text-brand">
      Agregar o corregir personal
     </Link>
    </section>}
-   {demo&&paso===2&&<section className="rounded-2xl bg-white p-6 shadow-sm">
+   {demo&&paso===2&&<section className="rounded-2xl bg-surface p-6 shadow-sm">
     <h2 className="text-2xl font-bold">2. Revisa las asistencias</h2>
     <p className="mt-2 text-slate-600">
      Los permisos, descansos y tardanzas se revisan antes de calcular.
@@ -167,16 +167,16 @@ async function Contenido({searchParams}:Props){
      </div>}
     <div className="mt-5 flex flex-wrap gap-3">
      <Link href={`/demo/asistencias?periodo=${periodo}`}
-       className="rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white">
+       className="rounded-xl bg-brand px-4 py-3 font-semibold text-white">
        Registrar asistencias
      </Link>
      <Link href="/demo/revision-incidencias"
-       className="rounded-xl border px-4 py-3 font-semibold text-blue-700">
+       className="rounded-xl border px-4 py-3 font-semibold text-brand">
        Revisar incidencias
      </Link>
     </div>
    </section>}
-   {demo&&paso===3&&<section className="rounded-2xl bg-white p-6 shadow-sm">
+   {demo&&paso===3&&<section className="rounded-2xl bg-surface p-6 shadow-sm">
     <h2 className="text-2xl font-bold">3. ¿Qué falta para calcular correctamente?</h2>
     <p className="mt-2 text-slate-600">
      Cada trabajador necesita datos para diez temas laborales.
@@ -209,7 +209,7 @@ async function Contenido({searchParams}:Props){
            </summary>
            <div className="space-y-2 border-t border-slate-200 p-3 text-sm">
             <p>{item?.explicacion??"Pendiente de revisión."}</p>
-            <p className="font-semibold text-blue-900">
+            <p className="font-semibold text-indigo-900">
              Qué hacer: {item?.siguiente_paso??"Completar los datos del trabajador."}
             </p>
            </div>
@@ -224,11 +224,11 @@ async function Contenido({searchParams}:Props){
      </div>
     </>}
     <Link href="/demo/motor-laboral"
-      className="mt-5 inline-block rounded-xl border border-blue-300 px-5 py-3 font-semibold text-blue-700">
+      className="mt-5 inline-block rounded-xl border border-indigo-300 px-5 py-3 font-semibold text-brand">
      Abrir calculadoras de práctica
     </Link>
    </section>}
-   {demo&&paso===4&&<section className="rounded-2xl bg-white p-6 shadow-sm">
+   {demo&&paso===4&&<section className="rounded-2xl bg-surface p-6 shadow-sm">
     <h2 className="text-2xl font-bold">4. Consulta las simulaciones</h2>
     <p className="mt-2 text-slate-600">
      Puedes revisar cálculos ONP/AFP y escenarios de sueldos.
@@ -243,11 +243,11 @@ async function Contenido({searchParams}:Props){
      </p>
     </div>
     <div className="mt-5 flex flex-wrap gap-3">
-     <Link href={`/demo/resumen-sueldo?periodo=${periodo}`} className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white">
+     <Link href={`/demo/resumen-sueldo?periodo=${periodo}`} className="rounded-xl bg-brand px-5 py-3 font-semibold text-white">
       Ver resumen de sueldos
      </Link>
      <Link href={`/demo/control-calidad?periodo=${periodo}`}
-      className="rounded-xl border px-5 py-3 font-semibold text-blue-700">
+      className="rounded-xl border px-5 py-3 font-semibold text-brand">
       Ver el detalle del control
      </Link>
     </div>
@@ -255,14 +255,14 @@ async function Contenido({searchParams}:Props){
    {demo&&<nav aria-label="Continuar preparación"
      className="flex items-center justify-between gap-3">
     {paso>1?<Link href={hrefPaso(paso-1)}
-      className="rounded-xl border bg-white px-5 py-3 font-semibold text-blue-700">
+      className="rounded-xl border bg-surface px-5 py-3 font-semibold text-brand">
       Anterior
     </Link>:<span/>}
     {paso<4?<Link href={hrefPaso(paso+1)}
-      className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white">
+      className="rounded-xl bg-brand px-5 py-3 font-semibold text-white">
       Siguiente paso
     </Link>:<Link href="/dashboard"
-      className="rounded-xl border bg-white px-5 py-3 font-semibold text-blue-700">
+      className="rounded-xl border bg-surface px-5 py-3 font-semibold text-brand">
       Terminar y volver al inicio
     </Link>}
    </nav>}

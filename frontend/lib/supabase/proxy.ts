@@ -59,7 +59,7 @@ export async function updateSession(request: NextRequest) {
   return response;
 }
 
-const RUTAS_DE_ACCESO = ["/login", "/registro", "/recuperar", "/auth", "/ayuda"];
+const RUTAS_DE_ACCESO = ["/login", "/registro", "/recuperar", "/auth", "/ayuda", "/privacidad", "/terminos", "/cookies", "/practica"];
 
 function esRutaDeAcceso(ruta: string) {
   return ruta === "/" || RUTAS_DE_ACCESO.some((r) => ruta === r || ruta.startsWith(`${r}/`));

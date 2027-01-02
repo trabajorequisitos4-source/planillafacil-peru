@@ -103,18 +103,18 @@ export default function SeguridadCuentaPage() {
   const activo = factores.length > 0;
 
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-3xl space-y-5">
-        <nav className="flex flex-wrap gap-5 text-sm font-semibold text-[#4a55db]">
+        <nav className="flex flex-wrap gap-5 text-sm font-semibold text-brand">
           <Link href="/dashboard">← Volver al panel</Link>
         </nav>
         <header>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#4a55db]">Mi cuenta</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">Mi cuenta</p>
           <h1 className="mt-2 text-3xl font-extrabold">Seguridad de la cuenta</h1>
           <p className="mt-2 break-all text-sm text-slate-600">{email}</p>
         </header>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6">
+        <section className="rounded-2xl border border-slate-200 bg-surface p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold">Verificación en dos pasos</h2>
@@ -145,14 +145,14 @@ export default function SeguridadCuentaPage() {
 
           {!activo && !inscripcion && (
             <button type="button" onClick={iniciarActivacion} disabled={loading}
-              className="mt-5 rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white hover:bg-[#3945c5] disabled:opacity-60">
+              className="mt-5 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong disabled:opacity-60">
               {loading ? "Preparando..." : "Activar verificación en dos pasos →"}
             </button>
           )}
 
           {inscripcion && (
             <div className="mt-6 grid gap-6 md:grid-cols-[200px_1fr]">
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="rounded-xl border border-slate-200 bg-surface p-3">
                 {/* El QR es un SVG que genera Supabase Auth */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={inscripcion.qr} alt="Código QR para la app autenticadora" className="h-auto w-full" />
@@ -172,11 +172,11 @@ export default function SeguridadCuentaPage() {
                   <label htmlFor="codigo" className="text-sm font-semibold">Código de 6 dígitos</label>
                   <input id="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={codigo}
                     onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} placeholder="000000"
-                    className="mt-2 w-48 rounded-xl border border-[#d6d9e5] p-3 text-center text-xl tracking-[0.4em] outline-none focus:border-[#4a55db] focus:ring-2 focus:ring-[#4a55db]/15" />
+                    className="mt-2 w-48 rounded-xl border border-line p-3 text-center text-xl tracking-[0.4em] outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <button type="submit" disabled={loading}
-                    className="rounded-xl bg-[#4a55db] px-5 py-3 text-sm font-bold text-white hover:bg-[#3945c5] disabled:opacity-60">
+                    className="rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-strong disabled:opacity-60">
                     {loading ? "Verificando..." : "Confirmar y activar"}
                   </button>
                   <button type="button" onClick={() => setInscripcion(null)}
@@ -187,10 +187,10 @@ export default function SeguridadCuentaPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6">
+        <section className="rounded-2xl border border-slate-200 bg-surface p-6">
           <h2 className="text-lg font-bold">Contraseña</h2>
           <p className="mt-1 text-sm text-slate-600">Para cambiarla, te enviaremos un enlace a tu correo.</p>
-          <Link href="/recuperar" className="mt-4 inline-block rounded-xl border border-indigo-200 px-4 py-2 text-sm font-bold text-[#4a55db] hover:bg-indigo-50">Cambiar mi contraseña</Link>
+          <Link href="/recuperar" className="mt-4 inline-block rounded-xl border border-indigo-200 px-4 py-2 text-sm font-bold text-brand hover:bg-indigo-50">Cambiar mi contraseña</Link>
         </section>
       </div>
     </main>

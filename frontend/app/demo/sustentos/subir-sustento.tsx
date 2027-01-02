@@ -143,7 +143,7 @@ export default function SubirSustento({
         maxLength={500} rows={3} className="rounded-lg border p-3"/>
     </label>
     <button disabled={subiendo || incidencias.length===0}
-      className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50">
+      className="rounded-lg bg-brand px-5 py-3 font-semibold text-white disabled:opacity-50">
       {subiendo?"Subiendo archivo...":"Adjuntar documento"}
     </button>
     {estado&&<p role="status" className="rounded-lg bg-slate-100 p-3 text-sm">{estado}</p>}

@@ -60,9 +60,9 @@ async function Contenido({ searchParams }: Props) {
   );
 
   return (
-    <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-6xl">
-        <Link href="/demo/planillas" className="text-blue-700 underline">
+        <Link href="/demo/planillas" className="text-brand underline">
           Volver a planillas
         </Link>
         <h1 className="mt-5 text-3xl font-bold">Ingresos durante el mes</h1>
@@ -71,14 +71,14 @@ async function Contenido({ searchParams }: Props) {
           No genera planillas ni modifica registros históricos.
         </p>
 
-        <form method="get" className="mt-6 flex flex-wrap items-end gap-3 rounded-xl bg-white p-5 shadow-sm">
+        <form method="get" className="mt-6 flex flex-wrap items-end gap-3 rounded-xl bg-surface p-5 shadow-sm">
           <label className="flex flex-col gap-2 text-sm font-medium">
             Periodo
             <input type="month" name="periodo"
               defaultValue={periodoValido ? periodo : "2026-11"}
               required className="rounded-lg border border-slate-300 p-3"/>
           </label>
-          <button type="submit" className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+          <button type="submit" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
             Actualizar estimación
           </button>
         </form>
@@ -90,21 +90,21 @@ async function Contenido({ searchParams }: Props) {
         ) : (
           <>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-xl bg-white p-5 shadow-sm">
+              <div className="rounded-xl bg-surface p-5 shadow-sm">
                 <p className="text-sm text-slate-500">Trabajadores elegibles</p>
                 <p className="mt-2 text-2xl font-bold">{datos.length}</p>
               </div>
-              <div className="rounded-xl bg-white p-5 shadow-sm">
+              <div className="rounded-xl bg-surface p-5 shadow-sm">
                 <p className="text-sm text-slate-500">Suma de sueldos pactados</p>
                 <p className="mt-2 text-2xl font-bold">{soles.format(brutoMensual)}</p>
               </div>
-              <div className="rounded-xl bg-white p-5 shadow-sm">
+              <div className="rounded-xl bg-surface p-5 shadow-sm">
                 <p className="text-sm text-slate-500">Remuneración referencial</p>
                 <p className="mt-2 text-2xl font-bold">{soles.format(totalReferencial)}</p>
               </div>
             </div>
 
-            <div className="mt-6 overflow-x-auto rounded-xl bg-white shadow-sm">
+            <div className="mt-6 overflow-x-auto rounded-xl bg-surface shadow-sm">
               <table className="w-full min-w-[750px] text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>

@@ -72,9 +72,9 @@ async function Contenido({ searchParams }: Props) {
   const totalNeto = filas.reduce((s, f) => s + Number(f.neto_estimado), 0);
 
   return (
-    <main className="min-h-screen bg-slate-100 p-5 text-slate-900">
+    <main className="min-h-screen bg-canvas p-5 text-slate-900">
       <div className="mx-auto max-w-6xl">
-        <Link href="/demo/planillas" className="text-sm text-blue-700 underline">
+        <Link href="/demo/planillas" className="text-sm text-brand underline">
           Volver a planillas
         </Link>
         <h1 className="mt-5 text-3xl font-bold">Simulación consolidada ONP / AFP</h1>
@@ -82,14 +82,14 @@ async function Contenido({ searchParams }: Props) {
           Calcula el equipo actual sin guardar, modificar ni reemplazar las planillas históricas.
         </p>
 
-        <form method="get" className="mt-6 flex flex-wrap items-end gap-3 rounded-xl bg-white p-5 shadow-sm">
+        <form method="get" className="mt-6 flex flex-wrap items-end gap-3 rounded-xl bg-surface p-5 shadow-sm">
           <label className="flex flex-col gap-2 text-sm font-medium">
             Periodo
             <input type="month" name="periodo" required defaultValue={formatoCorrecto ? periodo : "2026-11"}
-              className="rounded-lg border border-slate-300 bg-white p-3" />
+              className="rounded-lg border border-slate-300 bg-surface p-3" />
           </label>
           <button type="submit"
-            className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">
+            className="rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-strong">
             Actualizar simulación
           </button>
         </form>
@@ -107,14 +107,14 @@ async function Contenido({ searchParams }: Props) {
                 ["Descuentos pensionarios", dinero.format(totalDescuentos)],
                 ["Neto estimado", dinero.format(totalNeto)],
               ] as [string, string][]).map(([titulo, valor]) => (
-                <div key={titulo} className="rounded-xl bg-white p-5 shadow-sm">
+                <div key={titulo} className="rounded-xl bg-surface p-5 shadow-sm">
                   <p className="text-sm text-slate-500">{titulo}</p>
                   <p className="mt-2 text-xl font-bold">{valor}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 overflow-x-auto rounded-xl bg-white shadow-sm">
+            <div className="mt-6 overflow-x-auto rounded-xl bg-surface shadow-sm">
               <table className="w-full min-w-[850px] text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>

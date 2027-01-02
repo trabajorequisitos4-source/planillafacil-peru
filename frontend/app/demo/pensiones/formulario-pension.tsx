@@ -24,7 +24,7 @@ function Boton() {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50"
+      className="rounded-lg bg-brand px-5 py-3 font-semibold text-white disabled:opacity-50"
     >
       {pending ? "Calculando..." : "Calcular pensión"}
     </button>
@@ -38,7 +38,7 @@ export default function FormularioPension({
 }) {
   const [estado, accion] = useActionState(simularPension, inicial);
   return (
-    <section className="mt-6 rounded-2xl bg-white p-6 shadow">
+    <section className="mt-6 rounded-2xl bg-surface p-6 shadow">
       <h2 className="text-xl font-bold">Simulación pensionaria</h2>
       <form action={accion} className="mt-4 flex flex-col gap-4">
         <label className="flex flex-col gap-2 text-sm">

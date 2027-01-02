@@ -21,7 +21,7 @@ export default function Laboratorio(){
    const caso=escenario(entrada);C(x=>[...x,caso]);
   }catch(e){E(e instanceof Error?e.message:"No se pudo calcular");}
  }
- return <section className="rounded-2xl bg-white p-5 shadow-sm space-y-4"><h2 className="text-xl font-bold">1. Nómina mensual y asiento contable</h2>
+ return <section className="rounded-2xl bg-surface p-5 shadow-sm space-y-4"><h2 className="text-xl font-bold">1. Nómina mensual y asiento contable</h2>
  <p className="text-sm text-slate-600">Ejemplo inicial: diciembre 2026, pequeña REMYPE, sueldo S/ 1,800 y ONP. Ajusta el caso y sus tasas; todos los resultados son de prueba.</p>
  <form onSubmit={calcular} className="space-y-4">
  <div className="grid gap-3 sm:grid-cols-3">
@@ -46,7 +46,7 @@ export default function Laboratorio(){
  <label className="text-sm">Topes acumulados de renta neta (S/)<input className={campo} name="topes" defaultValue="27500,110000,192500,247500" required/></label><label className="text-sm">Tasas marginales (%)<input className={campo} name="tasas" defaultValue="8,14,17,20,30" required/></label>
  </div><p className="text-xs mt-2 text-slate-600">Valores iniciales de referencia para diciembre 2026. Cambiar UIT requiere actualizar también deducción y topes. No se presume vigencia en otro periodo.</p></details>
  <label className="flex gap-2 text-sm"><input name="revisado" type="checkbox" required/> Confirmo que este es un caso anónimo de mes completo, con régimen, jornada, asistencia, derechos y parámetros revisados para simulación.</label>
- <button className="rounded-xl bg-indigo-700 px-5 py-3 text-white font-bold">Calcular y añadir caso</button>
+ <button className="rounded-xl bg-brand px-5 py-3 text-white font-bold">Calcular y añadir caso</button>
  </form>
  {error&&<p role="alert" className="bg-rose-50 p-3 text-rose-900 rounded">{error}</p>}
  {ultimo&&<div className="space-y-3 border-t pt-4"><h3 className="font-bold">Caso {casos.length} · {ultimo.entrada.periodo} (no oficial)</h3><div className="grid gap-2 sm:grid-cols-3">{[["Bruto",ultimo.resultado.bruto],["Neto",ultimo.resultado.neto],["Costo directo",ultimo.resultado.costo],["Horas extra",ultimo.resultado.horasExtra],["Tardanzas",ultimo.resultado.descuentoTardanza],["Feriados",ultimo.resultado.feriados],["Pensión",ultimo.resultado.pension.total],["Quinta",ultimo.resultado.quinta],["Salud",ultimo.resultado.salud],["Otros descuentos",ultimo.resultado.otros],["Exceso quinta por revisar",ultimo.resultado.excesoQuinta]].map(([k,n])=><div key={String(k)} className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-600">{k}</p><p className="font-bold">{dinero(Number(n))}</p></div>)}</div>

@@ -112,13 +112,13 @@ async function Contenido({ searchParams }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-6xl space-y-6">
-        <Link href="/demo/planillas" className="text-blue-700 underline">
+        <Link href="/demo/planillas" className="text-brand underline">
           Volver a planillas
         </Link>
         <header>
-          <p className="text-sm font-semibold text-blue-700">PLANILLAFÁCIL · CONTROL DE ASISTENCIA</p>
+          <p className="text-sm font-semibold text-brand">PLANILLAFÁCIL · CONTROL DE ASISTENCIA</p>
           <h1 className="mt-2 text-3xl font-bold">Jornadas y control mensual</h1>
           <p className="mt-2 text-slate-600">
             Configura horarios de referencia y revisa los registros. Ningún día pendiente
@@ -128,12 +128,12 @@ async function Contenido({ searchParams }: Props) {
 
         {estado && mensajes[estado] && (
           <div role={estado==="guardado"?"status":"alert"}
-            className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900">
+            className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-indigo-900">
             {mensajes[estado]}
           </div>
         )}
 
-        <section className="rounded-2xl bg-white p-6 shadow-sm">
+        <section className="rounded-2xl bg-surface p-6 shadow-sm">
           <h2 className="text-xl font-bold">Horarios semanales por trabajador</h2>
           <p className="mt-2 text-sm text-slate-600">
             Se muestra la jornada vigente al primer día de ${mes}. El reporte mensual
@@ -156,7 +156,7 @@ async function Contenido({ searchParams }: Props) {
                       const h=indice.get(`${t.id_trabajador}:${i+1}`);
                       return <td key={d} className="p-3 text-xs">
                         {h?.laborable && h.inicio && h.fin ? (
-                          <span className="font-medium text-blue-800">
+                          <span className="font-medium text-brand">
                             {h.inicio.slice(0,5)}–{h.fin.slice(0,5)}
                             <span className="block font-normal text-slate-500">
                               Desc. {h.descanso_minutos} min
@@ -164,7 +164,7 @@ async function Contenido({ searchParams }: Props) {
                           </span>
                         ) : h && !h.laborable ? (
                           <span className="text-slate-600">Día sin jornada</span>
-                        ) : <span className="text-slate-400">Sin horario</span>}
+                        ) : <span className="text-muted">Sin horario</span>}
                       </td>;
                     })}
                   </tr>
@@ -219,7 +219,7 @@ async function Contenido({ searchParams }: Props) {
               </label>
               <div className="flex items-end lg:col-span-2">
                 <button type="submit"
-                  className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">
+                  className="w-full rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-strong">
                   Guardar día de horario
                 </button>
               </div>
@@ -234,23 +234,23 @@ async function Contenido({ searchParams }: Props) {
           </p>
         </section>
 
-        <section className="rounded-2xl bg-white p-6 shadow-sm">
+        <section className="rounded-2xl bg-surface p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-bold">Cobertura mensual de registros</h2>
             <div className="flex flex-wrap gap-4">
-              <Link href="/demo/asistencias" className="font-semibold text-blue-700 underline">
+              <Link href="/demo/asistencias" className="font-semibold text-brand underline">
                 Registrar incidencias
               </Link>
-              <Link href="/demo/auditoria-asistencia" className="font-semibold text-blue-700 underline">
+              <Link href="/demo/auditoria-asistencia" className="font-semibold text-brand underline">
                 Ver auditoría de cambios
               </Link>
-              <Link href="/demo/calendario-asistencia" className="font-semibold text-blue-700 underline">
+              <Link href="/demo/calendario-asistencia" className="font-semibold text-brand underline">
                 Calendario diario
               </Link>
-              <Link href="/demo/revision-incidencias" className="font-semibold text-blue-700 underline">
+              <Link href="/demo/revision-incidencias" className="font-semibold text-brand underline">
                 Revisar incidencias
               </Link>
-              <Link href="/demo/periodos-asistencia" className="font-semibold text-blue-700 underline">
+              <Link href="/demo/periodos-asistencia" className="font-semibold text-brand underline">
                 Estados y cierre del mes
               </Link>
             </div>

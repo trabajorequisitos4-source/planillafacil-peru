@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tema claro y oscuro: todas las pantallas usan estos nombres de color. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-canvas: oklch(98.4% .006 273);
+  --color-surface: oklch(100% 0 0);
+  --color-ink: oklch(23% .06 275);
+  --color-muted: oklch(47% .045 273);
+  --color-line: oklch(90.5% .018 273);
+  --color-brand: oklch(52.26% .202 273.5);
+  --color-brand-strong: oklch(45% .19 273.5);
+  --color-brand-soft: oklch(94.5% .026 273);
+  --color-on-brand: oklch(100% 0 0);
+  --color-danger: oklch(52% .19 27);
+  --color-ok: oklch(0.5 0.12 160);
+  --color-tinta: oklch(47% .19 273.5);
+  --color-portada: oklch(52.26% .202 273.5);
+  --color-portada-suave: oklch(96% .02 273);
+  --color-alerta: oklch(47% .15 32);
+  --color-alerta-fondo: oklch(95.5% .025 40);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-app), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root { color-scheme: light; }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-tinta: oklch(80% .1 273);
+  --color-portada: oklch(34% .15 273.5);
+  --color-alerta: oklch(83% .09 45);
+  --color-alerta-fondo: oklch(30% .06 35);
+  --color-canvas: oklch(18.5% .04 275);
+  --color-surface: oklch(23.2% .048 275);
+  --color-ink: oklch(96% .01 273);
+  --color-muted: oklch(77.5% .035 273);
+  --color-line: oklch(34.5% .055 275);
+  --color-brand: oklch(52.26% .202 273.5);
+  --color-brand-strong: oklch(46% .19 273.5);
+  --color-brand-soft: oklch(32% .085 275);
+  --color-on-brand: oklch(100% 0 0);
+  --color-danger: oklch(0.55 0.19 27);
+  --color-ok: oklch(0.55 0.12 160);
+
+  /* Escalas de Tailwind invertidas: el tono 50 es fondo y el 900 es texto. */
+  --color-slate-50: oklch(0.25 0.025 268); --color-slate-100: oklch(0.28 0.028 268); --color-slate-200: oklch(0.33 0.032 268);
+  --color-slate-300: oklch(0.42 0.035 268); --color-slate-400: oklch(0.65 0.025 265); --color-slate-500: oklch(0.72 0.022 265);
+  --color-slate-600: oklch(0.79 0.018 265); --color-slate-700: oklch(0.85 0.014 265); --color-slate-800: oklch(0.91 0.01 265); --color-slate-900: oklch(0.96 0.008 265);
+  --color-indigo-50: oklch(0.27 0.06 272); --color-indigo-100: oklch(0.31 0.08 272); --color-indigo-200: oklch(0.39 0.09 272); --color-indigo-300: oklch(0.5 0.11 272);
+  --color-indigo-700: oklch(0.8 0.11 272); --color-indigo-900: oklch(0.9 0.05 272); --color-indigo-950: oklch(0.94 0.03 272);
+  --color-amber-50: oklch(0.27 0.05 80); --color-amber-100: oklch(0.33 0.07 80); --color-amber-200: oklch(0.42 0.08 80); --color-amber-300: oklch(0.52 0.1 80);
+  --color-amber-700: oklch(0.82 0.13 80); --color-amber-800: oklch(0.86 0.11 82); --color-amber-900: oklch(0.91 0.08 85); --color-amber-950: oklch(0.94 0.05 88);
+  --color-emerald-50: oklch(0.27 0.045 165); --color-emerald-100: oklch(0.32 0.06 165); --color-emerald-200: oklch(0.42 0.07 165);
+  --color-emerald-700: oklch(0.8 0.12 165); --color-emerald-800: oklch(0.86 0.1 165); --color-emerald-900: oklch(0.91 0.07 165); --color-emerald-950: oklch(0.94 0.04 165);
+  --color-red-50: oklch(0.27 0.06 25); --color-red-200: oklch(0.43 0.1 25); --color-red-600: oklch(0.72 0.17 25);
+  --color-red-700: oklch(0.76 0.15 25); --color-red-800: oklch(0.85 0.1 25); --color-red-900: oklch(0.9 0.07 25);
+  --color-rose-50: oklch(0.27 0.06 12); --color-rose-100: oklch(0.32 0.08 12); --color-rose-200: oklch(0.43 0.1 12);
+  --color-rose-900: oklch(0.88 0.08 12); --color-rose-950: oklch(0.93 0.05 12);
+  --color-sky-50: oklch(0.27 0.05 235); --color-sky-200: oklch(0.42 0.08 235); --color-sky-900: oklch(0.9 0.06 235); --color-sky-950: oklch(0.93 0.04 235);
+  --color-cyan-50: oklch(0.27 0.045 215); --color-cyan-800: oklch(0.86 0.08 215);
+  --color-violet-50: oklch(0.27 0.06 295); --color-violet-700: oklch(0.8 0.11 295);
+  --color-rose-600: oklch(0.78 0.14 12); --color-emerald-600: oklch(0.78 0.13 165); --color-cyan-700: oklch(0.83 0.09 215);
+  --color-green-50: oklch(0.27 0.045 150); --color-green-800: oklch(0.86 0.1 150);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brand); color: var(--color-on-brand); }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+  input, select, textarea { background-color: var(--color-surface); color: var(--color-ink); accent-color: var(--color-brand); caret-color: var(--color-brand); }
+  input, select, textarea, button { min-height: 2.75rem; }
+  input[type="checkbox"], input[type="radio"] { min-height: 0; width: 1.15rem; height: 1.15rem; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
 }
+
+/* En oscuro, el texto de color usa una tinta clara para que se lea. */
+[data-theme="dark"] :is(.text-brand, .hover\:text-brand:hover) { color: var(--color-tinta); }
+[data-theme="dark"] .bg-surface.text-brand { color: var(--color-tinta); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Portada: movimiento solo con CSS, sin librerías. */
+.palabras { display: inline-grid; }
+.palabras > span { grid-area: 1 / 1; opacity: 0; animation: palabra 9s infinite both; }
+.palabras > span:nth-child(2) { animation-delay: 3s; }
+.palabras > span:nth-child(3) { animation-delay: 6s; }
+@keyframes palabra { 0% { opacity: 0; transform: translateY(0.35em); } 5%, 31% { opacity: 1; transform: none; } 36%, 100% { opacity: 0; transform: translateY(-0.35em); } }
+.flota { animation: flota 14s ease-in-out infinite alternate; }
+@keyframes flota { to { transform: translate3d(4rem, 2.5rem, 0) scale(1.15); } }
+.avance { transform-origin: left; animation: avance 5.2s linear both; }
+@keyframes avance { from { transform: scaleX(0); } }
+@supports (animation-timeline: view()) {
+  .aparece { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @keyframes aparece { from { opacity: 0.7; translate: 0 3rem; } }
+}
+.tarjeta-viva { transition: translate .25s ease-out, border-color .25s, box-shadow .25s; }
+.tarjeta-viva:hover { translate: 0 -6px; border-color: var(--color-brand); box-shadow: 0 18px 40px rgb(74 85 219 / .14); }
+@media (prefers-reduced-motion: reduce) { .palabras > span { animation: none; } .palabras > span:first-child { opacity: 1; } .flota, .avance, .aparece { animation: none; } }
+
+/* Teclado: fuera de capas para que "outline-none" no oculte el foco. */
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+#contenido:focus { outline: none; }
+.salto { position: absolute; left: 1rem; top: -4rem; z-index: 100; border-radius: .75rem; background: var(--color-surface); color: var(--color-ink); padding: .75rem 1rem; font-weight: 700; }
+.salto:focus { top: 1rem; }
+
+/* Movimiento de la portada y el panel (solo CSS). */
+.entra { animation: entra .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes entra { from { opacity: 0; translate: 0 1.75rem; } }
+.sube { animation: sube .9s .35s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sube { from { opacity: 0; translate: 0 4rem; scale: .95; } }
+.salta { animation: salta .35s ease-out; }
+@keyframes salta { 40% { scale: 1.04; } }
+.burbuja { position: absolute; border-radius: 999px; background: #fff; padding: .7rem 1.1rem; box-shadow: 0 16px 40px rgb(20 25 90 / .3); animation: burbuja 6s ease-in-out infinite; }
+@keyframes burbuja { 50% { translate: 0 -1.4rem; rotate: 3deg; } }
+.rejilla { background-image: radial-gradient(rgb(255 255 255 / .22) 1.4px, transparent 1.4px); background-size: 22px 22px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%); animation: rejilla 12s linear infinite; }
+@keyframes rejilla { to { background-position: 44px 44px; } }
+.brillo { position: relative; overflow: hidden; }
+.brillo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(120 130 255 / .35) 50%, transparent 65%); translate: -100% 0; animation: brillo 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes brillo { 55%, 100% { translate: 100% 0; } }
+.zigzag { position: absolute; inset: auto 0 0; height: 14px; background: linear-gradient(-45deg, var(--color-surface) 50%, transparent 50%) 0 0 / 20px 100%, linear-gradient(45deg, var(--color-surface) 50%, transparent 50%) 0 0 / 20px 100%; }
+.cinta { display: flex; width: max-content; white-space: nowrap; animation: cinta 30s linear infinite; }
+@keyframes cinta { to { translate: -50% 0; } }
+.pulso { animation: pulso 2.5s ease-out infinite; }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgb(74 85 219 / .55); } 70%, 100% { box-shadow: 0 0 0 18px rgb(74 85 219 / 0); } }
+@media (min-width: 640px) {
+  .pasos > li:not(:last-child)::after { content: ""; position: absolute; top: 1.5rem; left: calc(50% + 2.25rem); width: calc(100% - 3rem); height: 3px; background: var(--color-brand); transform-origin: left; animation: avance 1.4s .5s ease-out both; }
+}
+.progreso { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progreso { display: block; position: fixed; inset: 0 0 auto; height: 4px; z-index: 60; background: linear-gradient(90deg, #4a55db, #d946ef, #38bdf8); transform-origin: left; animation: progreso linear; animation-timeline: scroll(); }
+  @keyframes progreso { from { transform: scaleX(0); } }
+}
+/* Sin movimiento: por preferencia del sistema o con el botón de pausa. */
+@media (prefers-reduced-motion: reduce) { .entra, .sube, .salta, .burbuja, .rejilla, .brillo::after, .cinta, .pulso, .pasos > li::after { animation: none !important; } }
+[data-quieto] *, [data-quieto] *::before, [data-quieto] *::after { animation: none !important; }
+[data-quieto] .palabras > span:first-child { opacity: 1; }
+
+.boleta-sale { animation: boleta .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes boleta { from { translate: 0 -100%; opacity: 0; } }
+[data-quieta] * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .boleta-sale { animation: none; } }
+
+.troquel { --diente: 10px; padding-bottom: calc(var(--diente) * 2);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--diente) * 2) var(--diente) repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - var(--diente)) no-repeat; }
+.zona-indigo :focus-visible { outline-color: #fff; }

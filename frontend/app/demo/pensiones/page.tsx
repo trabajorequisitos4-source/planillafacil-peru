@@ -43,9 +43,9 @@ async function Contenido() {
   if (trabajadoresError) throw new Error("No se pudo consultar tus trabajadores.");
 
   return (
-    <main className="min-h-screen bg-slate-100 p-6 text-slate-900">
+    <main className="min-h-screen bg-canvas p-6 text-slate-900">
       <div className="mx-auto max-w-3xl">
-        <Link href="/dashboard" className="text-blue-700 underline">
+        <Link href="/dashboard" className="text-brand underline">
           Volver al panel
         </Link>
         <h1 className="mt-6 text-3xl font-bold">Motor pensionario ONP / AFP</h1>
@@ -75,7 +75,7 @@ async function Contenido() {
           <FormularioPension trabajadores={trabajadores} />
         )}
         <Link href="/demo/trabajadores"
-          className="mt-6 inline-block text-blue-700 underline">
+          className="mt-6 inline-block text-brand underline">
           Ver trabajadores y sistemas de pensiones
         </Link>
       </div>

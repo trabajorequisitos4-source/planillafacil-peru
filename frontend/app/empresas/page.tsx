@@ -33,7 +33,7 @@ async function MisEmpresasPageContent({ searchParams }: Props) {
     ...e, rol: mapa.get(misRoles?.find(r => r.id_empresa === e.id_empresa)?.id_rol ?? "") ?? "SIN ROL",
   }));
   return (
-    <main className="min-h-screen bg-[#f5f6fb] px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-3xl space-y-5">
         <Migas items={[{ href: "/dashboard", label: "← Volver al panel" }]} />
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -45,23 +45,24 @@ async function MisEmpresasPageContent({ searchParams }: Props) {
         {ids.length > 0 && (
           <form role="search" className="flex gap-2" action="/empresas">
             <label htmlFor="q" className="sr-only">Buscar por RUC o razón social</label>
-            <input id="q" name="q" defaultValue={busqueda} placeholder="Buscar por RUC o razón social" className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" />
-            <button type="submit" className="rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold">Buscar</button>
-            {busqueda && <Link href="/empresas" className="self-center text-sm text-[#4a55db] underline">Limpiar</Link>}
+            <input id="q" name="q" defaultValue={busqueda} placeholder="Buscar por RUC o razón social" className="w-full rounded-xl border border-slate-300 bg-surface px-3 py-2.5 text-sm" />
+            <button type="submit" className="rounded-xl border border-slate-300 bg-surface px-4 text-sm font-semibold">Buscar</button>
+            {busqueda && <Link href="/empresas" className="self-center text-sm text-brand underline">Limpiar</Link>}
           </form>
         )}
         {ids.length === 0
-          ? <div className="rounded-2xl border bg-white p-5 text-sm">Aún no perteneces a ninguna empresa. Registra tu negocio con su RUC o pide una invitación a su dueño.</div>
+          ? <div className="rounded-2xl border bg-surface p-5 text-sm">Aún no perteneces a ninguna empresa. Registra tu negocio con su RUC o pide una invitación a su dueño.</div>
           : detalles.length === 0
-            ? <div className="rounded-2xl border bg-white p-5 text-sm">No hay empresas que coincidan con «{busqueda}».</div>
+            ? <div className="rounded-2xl border bg-surface p-5 text-sm">No hay empresas que coincidan con «{busqueda}».</div>
             : detalles.map(e => (
-              <article key={e.id_empresa} className="rounded-2xl border bg-white p-5 shadow-sm">
+              <article key={e.id_empresa} className="rounded-2xl border bg-surface p-5 shadow-sm">
                 <h2 className="text-lg font-bold">{e.razon_social}</h2>
                 <p className="mt-1 text-sm text-slate-600">RUC {e.ruc} · {REGIMEN_EMPRESA[e.regimen_empresa] ?? e.regimen_empresa}</p>
                 <p className="mt-1 text-sm text-slate-600">Rol: {e.rol} · Verificación: {e.estado_verificacion}</p>
                 {e.estado_verificacion !== "VERIFICADA" && <p className="mt-2 text-xs text-amber-800">El acceso a nóminas reales permanece bloqueado hasta completar la verificación empresarial.</p>}
-                <div className="mt-3 flex flex-wrap gap-4 text-sm font-bold text-[#4a55db]">
+                <div className="mt-3 flex flex-wrap gap-4 text-sm font-bold text-brand">
                   {["DUENO", "RRHH", "CONTADOR"].includes(e.rol) && <Link href={`/empresas/${e.id_empresa}/trabajadores`} className="underline">Trabajadores</Link>}
+                  {["DUENO", "RRHH", "CONTADOR"].includes(e.rol) && <Link href={`/empresas/${e.id_empresa}/planillas`} className="underline">Planillas</Link>}
                   {e.rol === "DUENO" && <Link href={`/empresas/${e.id_empresa}/editar`} className="underline">Editar empresa</Link>}
                   {e.rol === "DUENO" && <Link href="/empresa/invitaciones" className="underline">Administrar invitaciones</Link>}
                 </div>
@@ -75,7 +76,7 @@ async function MisEmpresasPageContent({ searchParams }: Props) {
 
 export default function MisEmpresasPage(props: Props) {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#f5f6fb] p-8 text-sm text-slate-600">Cargando empresas…</main>}>
+    <Suspense fallback={<main className="min-h-screen bg-canvas p-8 text-sm text-slate-600">Cargando empresas…</main>}>
       <MisEmpresasPageContent {...props} />
     </Suspense>
   );

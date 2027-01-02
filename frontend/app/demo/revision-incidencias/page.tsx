@@ -116,18 +116,18 @@ async function Contenido({ searchParams }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-6">
         <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Navegación de revisión">
-          <Link href="/dashboard" className="text-sm font-semibold text-blue-700 underline">
+          <Link href="/dashboard" className="text-sm font-semibold text-brand underline">
             Volver al panel
           </Link>
-          <Link href="/demo/sustentos" className="text-sm font-semibold text-blue-700 underline">
+          <Link href="/demo/sustentos" className="text-sm font-semibold text-brand underline">
             Consultar archivos de sustento
           </Link>
         </nav>
         <header>
-          <p className="text-sm font-bold text-blue-700">CONTROL INTERNO · DEMOSTRACIÓN</p>
+          <p className="text-sm font-bold text-brand">CONTROL INTERNO · DEMOSTRACIÓN</p>
           <h1 className="mt-2 text-3xl font-bold">Revisión de incidencias</h1>
           <p className="mt-2 text-slate-600">
             Quien registra una incidencia no puede aprobarla. El propietario
@@ -138,13 +138,13 @@ async function Contenido({ searchParams }: Props) {
 
         {estado && mensajes[estado] && (
           <p role={["revisado", "delegado", "revocado"].includes(estado) ? "status" : "alert"}
-            className="rounded-xl bg-blue-50 p-4 text-blue-900">
+            className="rounded-xl bg-indigo-50 p-4 text-indigo-900">
             {mensajes[estado]}
           </p>
         )}
 
         {(invitaciones ?? []).length > 0 && (
-          <section className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-amber-200 bg-surface p-6 shadow-sm">
             <h2 className="text-xl font-bold">Invitaciones pendientes</h2>
             <p className="mt-2 text-sm text-slate-600">
               Otra cuenta te propuso revisar incidencias de demostración.
@@ -158,7 +158,7 @@ async function Contenido({ searchParams }: Props) {
                   Entorno: {inv.id_demo}
                 </span>
                 <button type="submit" name="respuesta" value="ACEPTAR"
-                  className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">
+                  className="rounded-lg bg-brand px-4 py-2 font-semibold text-white">
                   Aceptar
                 </button>
                 <button type="submit" name="respuesta" value="RECHAZAR"
@@ -171,7 +171,7 @@ async function Contenido({ searchParams }: Props) {
         )}
 
         {esPropietario && (
-          <section className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-indigo-200 bg-surface p-6 shadow-sm">
             <h2 className="text-xl font-bold">Delegar revisión en otra cuenta</h2>
             <p className="mt-2 text-sm text-slate-600">
               Solo el propietario puede autorizar o revocar revisores.
@@ -188,7 +188,7 @@ async function Contenido({ searchParams }: Props) {
                   placeholder="revisor@ejemplo.com" />
               </label>
               <button type="submit" name="accion" value="AUTORIZAR"
-                className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+                className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
                 Autorizar revisor
               </button>
               <button type="submit" name="accion" value="REVOCAR"
@@ -211,7 +211,7 @@ async function Contenido({ searchParams }: Props) {
           </section>
         )}
 
-        <section className="rounded-2xl bg-white p-5 shadow-sm">
+        <section className="rounded-2xl bg-surface p-5 shadow-sm">
           <form method="get" className="flex flex-wrap items-end gap-3">
             <label className="flex flex-col gap-2 text-sm">
               Mes a consultar
@@ -219,7 +219,7 @@ async function Contenido({ searchParams }: Props) {
                 required className="rounded-lg border p-3" />
             </label>
             <button type="submit"
-              className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+              className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
               Consultar
             </button>
           </form>
@@ -227,7 +227,7 @@ async function Contenido({ searchParams }: Props) {
             <p>Registros del mes: <strong>{registros.length}</strong></p>
             <p>Pendientes: <strong>{pendientes}</strong></p>
             {pendientesRevisables > 0 && (
-              <p className="font-semibold text-blue-700">Puedes revisar: {pendientesRevisables}</p>
+              <p className="font-semibold text-brand">Puedes revisar: {pendientesRevisables}</p>
             )}
           </div>
         </section>
@@ -238,14 +238,14 @@ async function Contenido({ searchParams }: Props) {
             Solicita al propietario que autorice tu cuenta para este entorno.
           </p>
         ) : registros.length === 0 ? (
-          <p className="rounded-xl bg-white p-6">
+          <p className="rounded-xl bg-surface p-6">
             No hay incidencias en este periodo.
           </p>
         ) : (
           <div className="space-y-4">
             {registros.map(i => (
               <article key={i.id_incidencia}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                className="rounded-xl border border-slate-200 bg-surface p-5 shadow-sm">
                 <div className="flex flex-wrap justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-bold">{i.trabajador}</h2>
@@ -258,7 +258,7 @@ async function Contenido({ searchParams }: Props) {
                       {(archivosPorIncidencia.get(i.id_incidencia)??[]).map(doc=>(
                         <Link key={doc.id_sustento}
                           href={`/demo/sustentos/archivo/${doc.id_sustento}`}
-                          className="text-sm font-semibold text-blue-700 underline">
+                          className="text-sm font-semibold text-brand underline">
                           Documento: {doc.nombre_archivo}
                         </Link>
                       ))}
@@ -293,7 +293,7 @@ async function Contenido({ searchParams }: Props) {
                         className="rounded-lg border p-3" />
                     </label>
                     <button type="submit"
-                      className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white sm:col-span-3">
+                      className="rounded-lg bg-brand px-5 py-3 font-semibold text-white sm:col-span-3">
                       Guardar decisión auditada
                     </button>
                   </form>

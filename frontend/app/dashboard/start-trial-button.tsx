@@ -40,7 +40,7 @@ export default function StartTrialButton() {
         type="button"
         onClick={iniciarPrueba}
         disabled={loading}
-        className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+        className="rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-strong disabled:opacity-50"
       >
         {loading
           ? "Activando..."

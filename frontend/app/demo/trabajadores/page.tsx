@@ -98,7 +98,11 @@ async function TrabajadoresContent({
   const hoy=hoyLima();
   const conteos=new Map<string,number>();
   for(const t of lista){const k=claveDemo(t);conteos.set(k,(conteos.get(k)??0)+1);}
-  const hayIncidencias=lista.some(t=>!fechaIngresoValida(t.fecha_ingreso,hoy)||(conteos.get(claveDemo(t))??0)>1);
+
+  const porRevisar = (t: (typeof lista)[number]) =>
+    !fechaIngresoValida(t.fecha_ingreso, hoy) || (conteos.get(claveDemo(t)) ?? 0) > 1;
+  const correctos = lista.filter(t => !porRevisar(t));
+  const observados = lista.filter(porRevisar);
 
   // 5. Mensajes
   const mensajes: Record<string, string> = {
@@ -129,14 +133,108 @@ async function TrabajadoresContent({
       "No se pudo guardar la pensión. Comprueba tu prueba gratuita.",
   };
 
+  const tablaDe = (filas: typeof lista) => (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[900px] text-left text-sm">
+
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th className="p-4">Trabajador</th>
+                    <th className="p-4">Cargo</th>
+                    <th className="p-4">Sueldo</th>
+                    <th className="p-4">Ingreso</th>
+                    <th className="p-4">
+                      Sistema pensionario
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {filas.map((trabajador) => (
+                    <tr
+                      key={trabajador.id_trabajador}
+                      className="border-t border-slate-100 align-top"
+                    >
+                      <td className="p-4 font-medium">
+                        {trabajador.nombres}{" "}
+                        {trabajador.apellidos}
+                        {(conteos.get(claveDemo(trabajador))??0)>1&&<span className="mt-1 block text-xs font-semibold text-amber-800">Posible duplicado</span>}
+                      </td>
+
+                      <td className="p-4">
+                        {trabajador.cargo}
+                      </td>
+
+                      <td className="p-4">
+                        {dinero.format(
+                          Number(trabajador.sueldo)
+                        )}
+                      </td>
+
+                      <td className="p-4">
+                        {trabajador.fecha_ingreso
+                          .split("-")
+                          .reverse()
+                          .join("/")}
+                        {!fechaIngresoValida(trabajador.fecha_ingreso,hoy)&&<span className="mt-1 block text-xs font-semibold text-red-700">Fecha inválida</span>}
+                      </td>
+
+                      <td className="p-4">
+                        {pruebaActiva ? (
+                          <details className="rounded-xl border border-slate-200 bg-surface">
+                            <summary className="cursor-pointer p-3 font-semibold text-brand hover:bg-indigo-50">
+                              {trabajador.sistema_pension === "SIN_ASIGNAR" ?
+                                "Elegir ONP o AFP" :
+                                `Pensión: ${trabajador.sistema_pension} · Cambiar`}
+                            </summary>
+                            <div className="border-t border-slate-100 p-3">
+                              <PensionForm
+                                idTrabajador={trabajador.id_trabajador}
+                                sistemaActual={trabajador.sistema_pension}
+                                afpActual={trabajador.afp}
+                                comisionActual={trabajador.tipo_comision}
+                              />
+                            </div>
+                          </details>
+                        ) : (
+                          <div className="rounded-lg bg-slate-100 p-3">
+                            <p className="font-medium">
+                              {trabajador.sistema_pension ===
+                              "SIN_ASIGNAR"
+                                ? "Sin asignar"
+                                : trabajador.sistema_pension}
+                            </p>
+
+                            {trabajador.afp && (
+                              <p className="mt-1 text-xs text-slate-600">
+                                {trabajador.afp}
+                                {trabajador.tipo_comision
+                                  ? ` · ${trabajador.tipo_comision}`
+                                  : ""}
+                              </p>
+                            )}
+
+                            <p className="mt-2 text-xs text-amber-700">
+                              Solo lectura
+                            </p>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+  );
+
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-6xl space-y-7">
 
         {/* CABECERA */}
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-blue-700">
+            <p className="text-sm font-semibold text-brand">
               PLANILLAFÁCIL PERÚ · DEMOSTRACIÓN
             </p>
 
@@ -153,28 +251,28 @@ async function TrabajadoresContent({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/demo/planillas"
-              className="rounded-xl bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800"
+              className="rounded-xl bg-brand px-5 py-3 font-medium text-white hover:bg-brand-strong"
             >
               Ir a planillas
             </Link>
 
             <Link
               href="/dashboard"
-              className="rounded-xl border border-slate-300 bg-white px-5 py-3 font-medium hover:bg-slate-50"
+              className="rounded-xl border border-slate-300 bg-surface px-5 py-3 font-medium hover:bg-slate-50"
             >
-              Volver al dashboard
+              Volver al inicio
             </Link>
           </div>
         </header>
 
-        <Link href="/ayuda" className="inline-block text-sm font-semibold text-blue-700 underline">
+        <Link href="/ayuda" className="inline-block text-sm font-semibold text-brand underline">
           ¿Qué es ONP o AFP? Consultar ayuda
         </Link>
 
         {/* INDICADORES */}
         <div className="grid gap-4 md:grid-cols-3">
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Trabajadores registrados
             </p>
@@ -184,7 +282,7 @@ async function TrabajadoresContent({
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Afiliados a ONP
             </p>
@@ -196,7 +294,7 @@ async function TrabajadoresContent({
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 shadow-sm">
             <p className="text-sm text-slate-500">
               Estado de prueba
             </p>
@@ -217,7 +315,7 @@ async function TrabajadoresContent({
         {estado && mensajes[estado] && !pruebaActiva && (
           <div
             role="status"
-            className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900"
+            className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-indigo-900"
           >
             {mensajes[estado]}
           </div>
@@ -229,7 +327,7 @@ async function TrabajadoresContent({
             role="status"
             className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900"
           >
-            La prueba gratuita no está activa.
+            Tu demostración de 14 días no está activa (solo lectura).
             Puedes consultar tus trabajadores ficticios,
             pero no registrar nuevos ni cambiar
             su información pensionaria.
@@ -239,17 +337,17 @@ async function TrabajadoresContent({
                 href="/dashboard"
                 className="mt-3 block font-bold underline"
               >
-                Activar prueba gratuita
+                Activar demostración
               </Link>
             )}
           </div>
         )}
 
-        <section className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
-          <p className="text-sm font-semibold text-blue-950">
+        <section className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+          <p className="text-sm font-semibold text-indigo-950">
             Paso 1: registra al trabajador. Paso 2: elige ONP o AFP.
           </p>
-          <p className="mt-1 text-sm text-blue-900">
+          <p className="mt-1 text-sm text-indigo-900">
             Si no sabes cuál corresponde, consulta la afiliación antes de elegir.
             La información es ficticia y no genera pagos.
           </p>
@@ -257,7 +355,7 @@ async function TrabajadoresContent({
 
         {/* REGISTRAR TRABAJADOR */}
         {pruebaActiva && (
-          <section id="registro" className="scroll-mt-4 rounded-2xl bg-white p-6 shadow-sm">
+          <section id="registro" className="scroll-mt-4 rounded-2xl bg-surface p-6 shadow-sm">
             <h2 className="text-xl font-bold">
               Registrar trabajador ficticio
             </h2>
@@ -353,7 +451,7 @@ async function TrabajadoresContent({
         )}
 
         {/* LISTADO DE TRABAJADORES */}
-        <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl bg-surface shadow-sm">
           <div className="border-b border-slate-200 p-6">
             <h2 className="text-xl font-bold">
               Trabajadores de demostración
@@ -365,103 +463,22 @@ async function TrabajadoresContent({
             </p>
           </div>
 
-          {hayIncidencias&&<p role="status" className="mx-4 my-3 rounded-xl bg-amber-50 p-3 text-amber-900">Hay fichas antiguas con fechas inválidas o datos repetidos. Se conservan para revisión; no se borran automáticamente.</p>}
           {lista.length === 0 ? (
             <p className="p-8 text-center text-slate-500">
               Todavía no tienes trabajadores registrados.
             </p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-left text-sm">
-
-                <thead className="bg-slate-50 text-slate-600">
-                  <tr>
-                    <th className="p-4">Trabajador</th>
-                    <th className="p-4">Cargo</th>
-                    <th className="p-4">Sueldo</th>
-                    <th className="p-4">Ingreso</th>
-                    <th className="p-4">
-                      Sistema pensionario
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {lista.map((trabajador) => (
-                    <tr
-                      key={trabajador.id_trabajador}
-                      className="border-t border-slate-100 align-top"
-                    >
-                      <td className="p-4 font-medium">
-                        {trabajador.nombres}{" "}
-                        {trabajador.apellidos}
-                        {(conteos.get(claveDemo(trabajador))??0)>1&&<span className="mt-1 block text-xs font-semibold text-amber-800">Posible duplicado</span>}
-                      </td>
-
-                      <td className="p-4">
-                        {trabajador.cargo}
-                      </td>
-
-                      <td className="p-4">
-                        {dinero.format(
-                          Number(trabajador.sueldo)
-                        )}
-                      </td>
-
-                      <td className="p-4">
-                        {trabajador.fecha_ingreso
-                          .split("-")
-                          .reverse()
-                          .join("/")}
-                        {!fechaIngresoValida(trabajador.fecha_ingreso,hoy)&&<span className="mt-1 block text-xs font-semibold text-red-700">Fecha inválida</span>}
-                      </td>
-
-                      <td className="p-4">
-                        {pruebaActiva ? (
-                          <details className="rounded-xl border border-slate-200 bg-white">
-                            <summary className="cursor-pointer p-3 font-semibold text-blue-800 hover:bg-blue-50">
-                              {trabajador.sistema_pension === "SIN_ASIGNAR" ?
-                                "Elegir ONP o AFP" :
-                                `Pensión: ${trabajador.sistema_pension} · Cambiar`}
-                            </summary>
-                            <div className="border-t border-slate-100 p-3">
-                              <PensionForm
-                                idTrabajador={trabajador.id_trabajador}
-                                sistemaActual={trabajador.sistema_pension}
-                                afpActual={trabajador.afp}
-                                comisionActual={trabajador.tipo_comision}
-                              />
-                            </div>
-                          </details>
-                        ) : (
-                          <div className="rounded-lg bg-slate-100 p-3">
-                            <p className="font-medium">
-                              {trabajador.sistema_pension ===
-                              "SIN_ASIGNAR"
-                                ? "Sin asignar"
-                                : trabajador.sistema_pension}
-                            </p>
-
-                            {trabajador.afp && (
-                              <p className="mt-1 text-xs text-slate-600">
-                                {trabajador.afp}
-                                {trabajador.tipo_comision
-                                  ? ` · ${trabajador.tipo_comision}`
-                                  : ""}
-                              </p>
-                            )}
-
-                            <p className="mt-2 text-xs text-amber-700">
-                              Edición no disponible
-                            </p>
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <>
+              {tablaDe(correctos)}
+              {observados.length > 0 && (
+                <details className="m-4 rounded-xl border border-line">
+                  <summary className="cursor-pointer rounded-xl bg-amber-50 p-3 font-semibold text-amber-900">
+                    Fichas por revisar ({observados.length}): fechas inválidas o datos repetidos
+                  </summary>
+                  {tablaDe(observados)}
+                </details>
+              )}
+            </>
           )}
         </section>
       </div>
@@ -474,7 +491,7 @@ export default function DemoTrabajadoresPage(props: Props) {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen bg-slate-100 p-8">
+        <main className="min-h-screen bg-canvas p-8">
           <p className="text-slate-600">
             Cargando trabajadores de demostración...
           </p>

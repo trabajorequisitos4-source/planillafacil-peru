@@ -37,7 +37,7 @@ export default function LogoutButton() {
         type="button"
         onClick={handleLogout}
         disabled={loading}
-        className="rounded-xl border border-[#e3e5ee] bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+        className="rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
       >
         {loading ? "Saliendo..." : "Salir"}
       </button>

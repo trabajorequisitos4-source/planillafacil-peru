@@ -95,28 +95,28 @@ async function Contenido({ searchParams }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl">
-        <Link href="/demo/planillas" className="text-blue-700 underline">
+        <Link href="/demo/planillas" className="text-brand underline">
           Volver a planillas
         </Link>
         <h1 className="mt-5 text-3xl font-bold">Mis asistencias</h1>
-        <details className="mt-4 rounded-xl border bg-white">
-          <summary className="cursor-pointer p-4 font-semibold text-blue-700">
+        <details className="mt-4 rounded-xl border bg-surface">
+          <summary className="cursor-pointer p-4 font-semibold text-brand">
             Revisiones y documentos (herramientas avanzadas)
           </summary>
           <div className="flex flex-wrap gap-3 border-t p-4">
            <Link href="/demo/revision-incidencias"
-             className="rounded-xl border border-blue-200 px-4 py-3 font-semibold text-blue-700">
+             className="rounded-xl border border-indigo-200 px-4 py-3 font-semibold text-brand">
              Revisar incidencias
            </Link>
            <Link href="/demo/sustentos"
-             className="rounded-xl border border-blue-200 px-4 py-3 font-semibold text-blue-700">
+             className="rounded-xl border border-indigo-200 px-4 py-3 font-semibold text-brand">
              Adjuntar documentos
            </Link>
           </div>
         </details>
-        <Link href="/ayuda" className="mt-3 inline-block text-sm font-semibold text-blue-700 underline">
+        <Link href="/ayuda" className="mt-3 inline-block text-sm font-semibold text-brand underline">
           Ayuda: ¿qué es una incidencia?
         </Link>
         <p className="mt-2 text-slate-600">
@@ -126,12 +126,12 @@ async function Contenido({ searchParams }: Props) {
 
         {estado && mensajes[estado] && (
           <p role={estado === "guardado" ? "status" : "alert"}
-            className="mt-5 rounded-xl bg-blue-50 p-4 text-blue-900">
+            className="mt-5 rounded-xl bg-indigo-50 p-4 text-indigo-900">
             {mensajes[estado]}
           </p>
         )}
 
-        <section className="mt-6 rounded-xl bg-white p-6 shadow-sm">
+        <section className="mt-6 rounded-xl bg-surface p-6 shadow-sm">
           <h2 className="text-xl font-bold">Registrar una asistencia o evento</h2>
           {habilitado !== true ? (
             <p className="mt-4 rounded-lg bg-amber-50 p-4 text-amber-900">
@@ -151,7 +151,7 @@ async function Contenido({ searchParams }: Props) {
           </p>
         </section>
 
-        <section className="mt-6 rounded-xl bg-white p-6 shadow-sm">
+        <section className="mt-6 rounded-xl bg-surface p-6 shadow-sm">
           <h2 className="text-xl font-bold">Incidencias registradas</h2>
           <form method="get" className="mt-4 flex flex-wrap items-end gap-3">
             <label className="flex flex-col gap-2 text-sm">

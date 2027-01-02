@@ -28,20 +28,20 @@ async function Contenido(){
  const nombre=new Map((trabajadores.data??[]).map(t=>[
   t.id_trabajador,`${t.nombres} ${t.apellidos}`,
  ]));
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
-   <Link href="/demo/motor-laboral" className="text-blue-700 underline">
+   <Link href="/demo/motor-laboral" className="text-brand underline">
     Volver al motor laboral
    </Link>
    <header>
-    <p className="text-sm font-bold text-blue-700">TRAZABILIDAD DEL RÉGIMEN LABORAL</p>
+    <p className="text-sm font-bold text-brand">TRAZABILIDAD DEL RÉGIMEN LABORAL</p>
     <h1 className="mt-2 text-3xl font-bold">Historial de perfiles laborales</h1>
     <p className="mt-2 text-slate-600">
      Muestra quién declaró o modificó los regímenes usados en simulaciones.
      Ningún perfil de esta fase está validado para emitir pagos.
     </p>
    </header>
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-lg font-bold">Últimos 100 cambios</h2>
     {(resultados.data??[]).length===0?<p className="mt-3 text-sm text-slate-600">
      Todavía no hay modificaciones registradas.

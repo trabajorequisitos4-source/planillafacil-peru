@@ -45,13 +45,13 @@ async function Contenido({searchParams}:Props){
  const normativa=(!errorNormativo && controlNormativo?.[0]
   ? controlNormativo[0] : null) as Normativa|null;
 
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-4xl space-y-6">
-   <Link href="/demo/planillas" className="text-blue-700 underline">
+   <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas
    </Link>
    <header>
-    <p className="text-sm font-semibold text-blue-700">CONTROL DE CALIDAD DEL CÁLCULO</p>
+    <p className="text-sm font-semibold text-brand">CONTROL DE CALIDAD DEL CÁLCULO</p>
     <h1 className="mt-2 text-3xl font-bold">Diagnóstico previo a planillas</h1>
     <p className="mt-2 text-slate-600">
      Esta revisión comprueba la preparación técnica y normativa de un periodo.
@@ -59,14 +59,14 @@ async function Contenido({searchParams}:Props){
     </p>
    </header>
 
-   <section className="rounded-xl bg-white p-6 shadow-sm">
+   <section className="rounded-xl bg-surface p-6 shadow-sm">
     <form method="get" className="flex flex-wrap items-end gap-3">
      <label className="flex flex-col gap-2 text-sm">
       Periodo
       <input type="month" name="periodo" defaultValue={periodo}
        className="rounded-lg border p-3" required/>
      </label>
-     <button className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">
+     <button className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
       Comprobar periodo
      </button>
     </form>
@@ -78,7 +78,7 @@ async function Contenido({searchParams}:Props){
     </p>
    ):(
     <>
-     <section className="rounded-xl bg-white p-6 shadow-sm">
+     <section className="rounded-xl bg-surface p-6 shadow-sm">
       <p className="text-sm text-slate-600">Preparación del periodo</p>
       <h2 className="mt-2 text-2xl font-bold">
        {bloqueos>0?"No apto para emisión de planilla":"Controles básicos comprobados"}
@@ -90,7 +90,7 @@ async function Contenido({searchParams}:Props){
      </section>
      <section className="space-y-3">
       {resultados.map(r=>
-       <article key={r.control} className="rounded-xl bg-white p-5 shadow-sm">
+       <article key={r.control} className="rounded-xl bg-surface p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
          <h3 className="text-lg font-bold">{nombres[r.control]??r.control}</h3>
          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${colores[r.resultado]??"bg-slate-100"}`}>
@@ -104,7 +104,7 @@ async function Contenido({searchParams}:Props){
     </>
    )}
 
-   {normativa&&<section className="rounded-xl bg-white p-6 shadow-sm">
+   {normativa&&<section className="rounded-xl bg-surface p-6 shadow-sm">
     <h2 className="text-lg font-bold">Seguimiento documental de conceptos</h2>
     <p className="mt-2 text-sm text-slate-600">
      {normativa.total_conceptos} conceptos, {normativa.total_expedientes} expedientes,
@@ -115,12 +115,12 @@ async function Contenido({searchParams}:Props){
      La emisión de nómina integral permanece bloqueada.
     </p>
     <Link href="/demo/revision-normativa"
-     className="mt-3 inline-block font-semibold text-blue-700 underline">
+     className="mt-3 inline-block font-semibold text-brand underline">
      Gestionar evidencias
     </Link>
    </section>}
 
-   <div className="flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
+   <div className="flex flex-wrap gap-4 text-sm font-semibold text-brand">
     <Link href="/demo/revision-normativa" className="underline">
      Seguimiento de evidencias normativas
     </Link>

@@ -74,9 +74,9 @@ async function Contenido(){
   const h=(horarios.data??[]) as EventoHorario[];
   const i=(incidencias.data??[]) as EventoIncidencia[];
 
-  return <main className="min-h-screen bg-slate-100 p-5 text-slate-900">
+  return <main className="min-h-screen bg-canvas p-5 text-slate-900">
     <div className="mx-auto max-w-5xl space-y-6">
-      <Link href="/demo/jornadas" className="text-blue-700 underline">
+      <Link href="/demo/jornadas" className="text-brand underline">
         Volver a jornadas
       </Link>
       <header>
@@ -87,7 +87,7 @@ async function Contenido(){
         </p>
       </header>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className="rounded-xl bg-surface p-6 shadow-sm">
         <h2 className="text-xl font-bold">Horarios modificados</h2>
         <p className="mt-1 text-sm text-slate-500">{h.length} eventos mostrados</p>
         {h.length===0 ? <p className="mt-4">No hay cambios de horario.</p> :
@@ -104,7 +104,7 @@ async function Contenido(){
           </div>}
       </section>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className="rounded-xl bg-surface p-6 shadow-sm">
         <h2 className="text-xl font-bold">Incidencias registradas o corregidas</h2>
         <p className="mt-1 text-sm text-slate-500">{i.length} eventos mostrados</p>
         {i.length===0 ? <p className="mt-4">No hay incidencias auditadas.</p> :

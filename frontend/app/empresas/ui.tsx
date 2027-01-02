@@ -2,10 +2,10 @@ import Link from "next/link";
 import { textoDeMensaje } from "../../lib/mensajes-sprint2";
 
 // Piezas visuales compartidas por las pantallas del Sprint 2.
-export const campo = "mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#4a55db] focus:ring-2 focus:ring-[#4a55db]/15";
+export const campo = "mt-1.5 w-full rounded-xl border border-slate-300 bg-surface px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15";
 export const etiqueta = "block text-sm font-semibold text-slate-800";
-export const botonPrimario = "rounded-xl bg-[#4a55db] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#3944bb]";
-export const botonSecundario = "rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50";
+export const botonPrimario = "rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-strong";
+export const botonSecundario = "rounded-xl border border-slate-300 bg-surface px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50";
 
 const EXITO: Record<string, string> = {
   registrada: "Empresa registrada. Ahora eres su dueño y puedes registrar a sus trabajadores.",
@@ -32,7 +32,7 @@ export function Avisos({ estado, error }: { estado?: string; error?: string }) {
 
 export function Migas({ items }: { items: { href: string; label: string }[] }) {
   return (
-    <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-[#4a55db]">
+    <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-brand">
       {items.map(i => <Link key={i.href} href={i.href}>{i.label}</Link>)}
     </nav>
   );
@@ -41,7 +41,7 @@ export function Migas({ items }: { items: { href: string; label: string }[] }) {
 export function Encabezado({ grupo, titulo, texto }: { grupo: string; titulo: string; texto?: string }) {
   return (
     <header>
-      <p className="text-xs font-bold uppercase tracking-wider text-[#4a55db]">{grupo}</p>
+      <p className="text-xs font-bold uppercase tracking-wider text-brand">{grupo}</p>
       <h1 className="mt-2 text-3xl font-extrabold">{titulo}</h1>
       {texto && <p className="mt-2 text-sm text-slate-600">{texto}</p>}
     </header>

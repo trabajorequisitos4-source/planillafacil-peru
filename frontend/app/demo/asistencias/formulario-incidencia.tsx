@@ -20,7 +20,7 @@ export default function FormularioIncidencia({
   <label className="flex flex-col gap-2 text-sm font-semibold">
    ¿A quién corresponde?
    <select name="id_trabajador" required defaultValue=""
-    className="rounded-xl border border-slate-300 bg-white p-3">
+    className="rounded-xl border border-slate-300 bg-surface p-3">
     <option value="" disabled>Elige un trabajador</option>
     {trabajadores.map(p=><option key={p.id_trabajador} value={p.id_trabajador}>
      {p.nombres} {p.apellidos}
@@ -35,7 +35,7 @@ export default function FormularioIncidencia({
   <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
    ¿Qué ocurrió?
    <select name="tipo" value={tipo} onChange={e=>setTipo(e.target.value)}
-    className="rounded-xl border border-slate-300 bg-white p-3">
+    className="rounded-xl border border-slate-300 bg-surface p-3">
     {tipos.map(x=><option key={x.id} value={x.id}>{x.nombre}</option>)}
    </select>
    <span className="font-normal text-slate-600">{seleccionado.ayuda}</span>
@@ -55,7 +55,7 @@ export default function FormularioIncidencia({
    Guardar este registro no descuenta dinero ni aprueba una falta.
    Las incidencias requieren revisión cuando corresponda.
   </p>
-  <button type="submit" className="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800 sm:col-span-2">
+  <button type="submit" className="rounded-xl bg-brand px-5 py-3 font-bold text-white hover:bg-brand-strong sm:col-span-2">
    Guardar registro
   </button>
  </form>;
