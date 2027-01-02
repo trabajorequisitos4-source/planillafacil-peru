@@ -47,7 +47,7 @@ async function Contenido({searchParams}:Props){
  const lista=(trabajadores.data??[]) as Trabajador[];
  const listaPerfiles=(perfiles.data??[]) as Perfil[];
  const tasas=(parametros.data??[]) as Parametro[];
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
    <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas

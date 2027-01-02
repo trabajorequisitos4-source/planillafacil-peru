@@ -28,13 +28,23 @@ async function DashboardContent() {
   // Centro de notificaciones dentro de la aplicación (sin SMTP).
   // El backend solo devuelve invitaciones empresariales dirigidas al correo
   // verificado de la sesión y la política RLS filtra revisiones asignadas.
-  const [invitacionesEmpresa, invitacionesRevision] = await Promise.all([
+  // Consultas independientes en paralelo para esperar un solo viaje a la base.
+  const [invitacionesEmpresa, invitacionesRevision, administrador, asignacionesRes, pruebaRes] = await Promise.all([
     supabase.rpc("listar_mis_invitaciones_empresa"),
     supabase.from("demo_revisores_autorizados")
       .select("id_demo")
       .eq("id_revisor", user.id)
       .eq("activo", true)
       .is("aceptado_en", null),
+    supabase.rpc("es_aprobador_laboral"),
+    supabase.from("empresa_usuarios")
+      .select("id_empresa, id_rol")
+      .eq("id_usuario", user.id)
+      .order("id_empresa", { ascending: true }),
+    supabase.from("entornos_demo")
+      .select("id_demo, fecha_inicio, fecha_vencimiento")
+      .eq("id_usuario", user.id)
+      .maybeSingle(),
   ]);
   if (invitacionesEmpresa.error || invitacionesRevision.error) {
     throw new Error("No se pudieron consultar las invitaciones de tu cuenta.");
@@ -44,22 +54,14 @@ async function DashboardContent() {
   const invitacionesPendientes = numeroInvitacionesEmpresa + numeroInvitacionesRevision;
 
   // La administración laboral es global e independiente del rol empresarial.
-  const { data: esAdministrador, error: adminError } =
-    await supabase.rpc("es_aprobador_laboral");
+  const { data: esAdministrador, error: adminError } = administrador;
 
   if (adminError) {
     throw new Error("No se pudo verificar el acceso administrativo.");
   }
 
-  // 2. Consultar asignación empresarial
-  const {
-    data: asignaciones,
-    error: asignacionError,
-  } = await supabase
-    .from("empresa_usuarios")
-    .select("id_empresa, id_rol")
-    .eq("id_usuario", user.id)
-    .order("id_empresa", { ascending: true });
+  // 2. Asignación empresarial
+  const { data: asignaciones, error: asignacionError } = asignacionesRes;
 
   // La demo sigue siendo personal. No existe una empresa activa global:
   // mostrar la primera como referencia, con vínculo explícito a todas.
@@ -112,15 +114,8 @@ async function DashboardContent() {
       "VERIFICADA";
   }
 
-  // 4. Consultar prueba gratuita
-  const {
-    data: prueba,
-    error: pruebaError,
-  } = await supabase
-    .from("entornos_demo")
-    .select("fecha_inicio, fecha_vencimiento")
-    .eq("id_usuario", user.id)
-    .maybeSingle();
+  // 4. Prueba de demostración
+  const { data: prueba, error: pruebaError } = pruebaRes;
 
   if (pruebaError) {
     throw new Error(
@@ -152,9 +147,7 @@ async function DashboardContent() {
 
 
   // Consultas acotadas al entorno del usuario; RLS aplica en cada tabla.
-  const { data: entorno, error: entornoError } = await supabase.from("entornos_demo")
-    .select("id_demo").eq("id_usuario", user.id).maybeSingle();
-  if (entornoError) throw new Error("No se pudo cargar tu demostración.");
+  const entorno = prueba;
 
   let cantidadPersonal = 0;
   let cantidadPlanillas = 0;
@@ -253,7 +246,7 @@ async function DashboardContent() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -484,7 +477,7 @@ export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen bg-slate-100 p-8">
+        <main className="min-h-screen bg-canvas p-8">
           <p className="text-slate-600">
             Cargando PlanillaFácil Perú...
           </p>

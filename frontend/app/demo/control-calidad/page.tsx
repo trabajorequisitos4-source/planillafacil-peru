@@ -57,7 +57,7 @@ async function Contenido({searchParams}:Props){
  const correctos=controles.filter(c=>c.estado==="CORRECTO").length;
  const pendientes=controles.filter(c=>c.estado==="REQUIERE_REVISION").length;
 
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
    <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas

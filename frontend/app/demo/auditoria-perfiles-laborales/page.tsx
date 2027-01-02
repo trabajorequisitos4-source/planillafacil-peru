@@ -28,7 +28,7 @@ async function Contenido(){
  const nombre=new Map((trabajadores.data??[]).map(t=>[
   t.id_trabajador,`${t.nombres} ${t.apellidos}`,
  ]));
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
    <Link href="/demo/motor-laboral" className="text-brand underline">
     Volver al motor laboral

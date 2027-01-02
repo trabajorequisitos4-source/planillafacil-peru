@@ -75,7 +75,7 @@ async function Contenido({searchParams}:Props){
  const conPension=trabajadores.filter(t=>t.sistema_pension!=="SIN_ASIGNAR").length;
  const bloqueos=controles.filter(c=>c.bloquea_emision).length;
  const hrefPaso=(n:number)=>`/demo/preparar-planilla?periodo=${periodo}&paso=${n}`;
- return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
    <Link href="/dashboard" className="text-sm font-semibold text-brand underline">
     Volver al inicio

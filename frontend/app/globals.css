@@ -15,6 +15,8 @@
   --color-on-brand: oklch(1 0 0);
   --color-danger: oklch(0.51 0.19 27);
   --color-ok: oklch(0.5 0.12 160);
+  --color-rose-600: #be123c;
+  --color-emerald-600: #047857;
 }
 
 @theme inline {
@@ -55,6 +57,7 @@
   --color-sky-50: oklch(0.27 0.05 235); --color-sky-200: oklch(0.42 0.08 235); --color-sky-900: oklch(0.9 0.06 235); --color-sky-950: oklch(0.93 0.04 235);
   --color-cyan-50: oklch(0.27 0.045 215); --color-cyan-800: oklch(0.86 0.08 215);
   --color-violet-50: oklch(0.27 0.06 295); --color-violet-700: oklch(0.8 0.11 295);
+  --color-rose-600: oklch(0.78 0.14 12); --color-emerald-600: oklch(0.78 0.13 165); --color-cyan-700: oklch(0.83 0.09 215);
   --color-green-50: oklch(0.27 0.045 150); --color-green-800: oklch(0.86 0.1 150);
 }
 
@@ -96,3 +99,9 @@
 .tarjeta-viva { transition: translate .25s ease-out, border-color .25s, box-shadow .25s; }
 .tarjeta-viva:hover { translate: 0 -6px; border-color: var(--color-brand); box-shadow: 0 18px 40px rgb(74 85 219 / .14); }
 @media (prefers-reduced-motion: reduce) { .palabras > span { animation: none; } .palabras > span:first-child { opacity: 1; } .flota, .avance, .aparece { animation: none; } }
+
+/* Teclado: fuera de capas para que "outline-none" no oculte el foco. */
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+#contenido:focus { outline: none; }
+.salto { position: absolute; left: 1rem; top: -4rem; z-index: 100; border-radius: .75rem; background: var(--color-surface); color: var(--color-ink); padding: .75rem 1rem; font-weight: 700; }
+.salto:focus { top: 1rem; }

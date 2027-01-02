@@ -112,7 +112,7 @@ async function Contenido({ searchParams }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-6xl space-y-6">
         <Link href="/demo/planillas" className="text-brand underline">
           Volver a planillas
@@ -164,7 +164,7 @@ async function Contenido({ searchParams }: Props) {
                           </span>
                         ) : h && !h.laborable ? (
                           <span className="text-slate-600">Día sin jornada</span>
-                        ) : <span className="text-slate-400">Sin horario</span>}
+                        ) : <span className="text-muted">Sin horario</span>}
                       </td>;
                     })}
                   </tr>

@@ -46,7 +46,7 @@ async function Contenido() {
     .map(d=>[d.id_sustento,d.nombre_archivo]));
   const eventos=(accesos.data??[]) as Evento[];
 
-  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+  return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
     <div className="mx-auto max-w-5xl space-y-6">
       <Link href="/demo/sustentos" className="text-brand underline">
         Volver a los documentos

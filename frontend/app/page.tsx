@@ -66,7 +66,6 @@ export default function Home() {
           </div>
         </section>
         <section id="preguntas" className="border-t border-line px-6 py-16 sm:px-12 lg:px-20"><div className="mx-auto max-w-[1150px]"><h2 className="text-3xl font-extrabold tracking-tight">Preguntas frecuentes</h2><div className="mt-8 grid gap-5 md:grid-cols-2"><div className="rounded-xl bg-canvas p-6"><h3 className="font-bold">¿Puedo pagar sueldos reales desde aquí?</h3><p className="mt-3 text-sm leading-6 text-muted">Todavía no. Esta versión sirve para demostraciones y aprendizaje; sus resultados no autorizan pagos ni declaraciones.</p></div><div className="rounded-xl bg-canvas p-6"><h3 className="font-bold">¿Necesito conocimientos contables?</h3><p className="mt-3 text-sm leading-6 text-muted">No. La experiencia está diseñada para acompañarte paso a paso con términos fáciles de entender.</p></div></div></div></section>
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-8 text-xs text-muted sm:px-12 lg:px-20"><strong className="text-sm text-ink">PlanillaFácil Perú</strong><span>Versión educativa en desarrollo · No apta para pagos laborales reales</span></footer>
       </div>
     </main>
   );

@@ -47,7 +47,7 @@ async function Contenido({searchParams}:Props){
  const pendientes=registros.filter(i=>i.pendientes>0).length;
  const habilitadas=registros.filter(i=>i.habilitado_para_calculo).length;
 
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
    <Link href="/demo/conceptos-laborales" className="text-brand underline">
     Volver a conceptos laborales

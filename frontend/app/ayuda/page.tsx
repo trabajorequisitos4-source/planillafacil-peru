@@ -13,7 +13,7 @@ const terminos=[
  {titulo:"Simulación",explicacion:"Un resultado calculado para practicar. No autoriza pagar una nómina real ni presentar declaraciones a SUNAT."},
 ];
 export default function AyudaPage(){
- return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
   <div className="mx-auto max-w-4xl space-y-7">
    <Link href="/dashboard" className="text-sm font-semibold text-brand underline">
     Volver al inicio

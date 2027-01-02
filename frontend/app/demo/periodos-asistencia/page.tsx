@@ -73,7 +73,7 @@ async function Contenido({searchParams}:Props) {
    error:"No se pudo cambiar el estado. Para cerrar un mes deben terminar sus fechas y quedar todas las jornadas e incidencias revisadas.",
  };
 
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-4xl space-y-6">
    <Link href="/demo/jornadas" className="text-brand underline">Volver a jornadas</Link>
    <header>

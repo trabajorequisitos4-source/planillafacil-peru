@@ -65,7 +65,7 @@ async function Contenido({searchParams}:Props){
  const ids=new Set(filas.map(a=>a.id_ajuste));
  const historia=((eventos.data??[]) as Evento[]).filter(e=>ids.has(e.id_ajuste));
 
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
    <Link href={`/demo/escenarios-planilla?periodo=${periodo}`}
     className="text-brand underline">Volver al simulador</Link>

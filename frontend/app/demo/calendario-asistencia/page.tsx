@@ -26,7 +26,7 @@ const estilos = {
   DESCANSO_MEDICO: "bg-violet-100 text-violet-950",
   VACACIONES: "bg-indigo-100 text-indigo-950",
   PENDIENTE: "bg-orange-50 text-orange-700",
-  SIN_JORNADA: "bg-slate-100 text-slate-400",
+  SIN_JORNADA: "bg-slate-100 text-muted",
 } as const;
 
 const abreviaturas: Record<string,string> = {
@@ -76,7 +76,7 @@ async function Contenido({ searchParams }: Props) {
     return a;
   },{registrados:0,pendientes:0});
 
-  return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+  return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
     <div className="mx-auto max-w-7xl space-y-6">
       <Link href="/demo/jornadas" className="text-brand underline">
         Volver a jornadas

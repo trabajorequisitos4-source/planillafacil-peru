@@ -5,7 +5,7 @@ import Liquidacion from "../empresas/[id]/planillas/liquidacion";
 
 export const metadata={title:"Laboratorio contable | PlanillaFácil Perú",robots:{index:false,follow:false}};
 export default function Page(){
- return <main className="min-h-screen bg-slate-100 text-slate-900 px-4 py-8"><div className="mx-auto max-w-6xl space-y-5">
+ return <main className="min-h-screen bg-canvas text-slate-900 px-4 py-8"><div className="mx-auto max-w-6xl space-y-5">
  <Link href="/" className="text-brand font-semibold">← PlanillaFácil Perú</Link>
  <header className="rounded-2xl bg-surface p-6 shadow-sm"><p className="text-xs uppercase tracking-widest text-brand font-bold">Mesa de revisión profesional</p><h1 className="mt-2 text-3xl font-bold">Laboratorio contable</h1><p className="mt-2 text-slate-600">Prueba escenarios anónimos de nómina mensual, beneficios y liquidación. Contrasta importes, descarga resultados y registra observaciones fuera del sistema.</p></header>
  <p role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"><strong>Solo revisión:</strong> no introduzcas DNI, RUC, nombres ni otros identificadores reales. Los cálculos se ejecutan en el navegador, no se guardan en la base de datos y se pierden al recargar. Las tasas son referencias editables, no aprobaciones legales. No se efectúan pagos ni se generan documentos oficiales.</p>

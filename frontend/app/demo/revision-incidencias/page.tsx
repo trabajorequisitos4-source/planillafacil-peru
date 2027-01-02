@@ -116,7 +116,7 @@ async function Contenido({ searchParams }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-6">
         <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Navegación de revisión">
           <Link href="/dashboard" className="text-sm font-semibold text-brand underline">

@@ -44,7 +44,7 @@ async function Contenido({ searchParams }: Props) {
 
   if (esAdmin !== true) {
     return (
-      <main className="min-h-screen bg-slate-100 p-8 text-slate-900">
+      <main className="min-h-screen bg-canvas p-8 text-slate-900">
         <div className="mx-auto max-w-3xl rounded-xl bg-surface p-8 shadow">
           <h1 className="text-2xl font-bold">Administración laboral</h1>
           <p className="mt-4 text-slate-700">
@@ -64,7 +64,7 @@ async function Contenido({ searchParams }: Props) {
   const pendientes = (data ?? []) as Pendiente[];
 
   return (
-    <main className="min-h-screen bg-slate-100 p-6 text-slate-900">
+    <main className="min-h-screen bg-canvas p-6 text-slate-900">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard" className="text-brand underline">Volver al panel</Link>
         <Link href="/admin/parametros-legales" className="ml-5 text-brand underline">Parámetros legales (RMV, UIT)</Link>

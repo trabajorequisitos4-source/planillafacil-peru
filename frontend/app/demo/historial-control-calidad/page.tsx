@@ -38,7 +38,7 @@ async function Contenido({searchParams}:Props){
  const seleccionado=seleccion&&UUID.test(seleccion)
   ? capturas.find(c=>c.id_captura===seleccion):undefined;
 
- return <main className="min-h-screen bg-slate-100 px-5 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-5 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
    <Link href={`/demo/control-calidad?periodo=${periodo}`}
     className="text-brand underline">

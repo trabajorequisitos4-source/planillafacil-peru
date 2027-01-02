@@ -43,7 +43,7 @@ async function Contenido() {
   if (trabajadoresError) throw new Error("No se pudo consultar tus trabajadores.");
 
   return (
-    <main className="min-h-screen bg-slate-100 p-6 text-slate-900">
+    <main className="min-h-screen bg-canvas p-6 text-slate-900">
       <div className="mx-auto max-w-3xl">
         <Link href="/dashboard" className="text-brand underline">
           Volver al panel

@@ -37,7 +37,7 @@ async function Contenido({searchParams}:Props){
  const despues=filas.reduce((n,f)=>n+Number(f.neto_pension_sin_ajustes),0);
  const hayHipoteticos=filas.some(f=>f.cantidad_ajustes>0);
 
- return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+ return <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
   <div className="mx-auto max-w-5xl space-y-6">
    <Link href="/dashboard" className="text-sm font-semibold text-brand underline">
     Volver al inicio

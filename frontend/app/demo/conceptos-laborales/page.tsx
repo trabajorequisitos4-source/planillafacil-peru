@@ -39,7 +39,7 @@ async function Contenido({searchParams}:Props){
  const reglas=(data??[]) as Regla[];
  const validados=reglas.filter(r=>r.habilitado_para_calculo).length;
 
- return <main className="min-h-screen bg-slate-100 p-5 text-slate-900">
+ return <main className="min-h-screen bg-canvas p-5 text-slate-900">
   <div className="mx-auto max-w-6xl space-y-6">
    <Link href="/demo/planillas" className="text-brand underline">
     Volver a planillas

@@ -224,7 +224,7 @@ async function PlanillasContent({ searchParams }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-8 text-slate-900">
+    <main className="min-h-screen bg-canvas px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-6xl space-y-7">
 
         {/* CABECERA */}
@@ -707,7 +707,7 @@ export default function DemoPlanillasPage(props: Props) {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen bg-slate-100 p-8">
+        <main className="min-h-screen bg-canvas p-8">
           Cargando simulador de PlanillaFácil Perú...
         </main>
       }

@@ -72,7 +72,7 @@ async function Contenido({ searchParams }: Props) {
   const totalNeto = filas.reduce((s, f) => s + Number(f.neto_estimado), 0);
 
   return (
-    <main className="min-h-screen bg-slate-100 p-5 text-slate-900">
+    <main className="min-h-screen bg-canvas p-5 text-slate-900">
       <div className="mx-auto max-w-6xl">
         <Link href="/demo/planillas" className="text-sm text-brand underline">
           Volver a planillas

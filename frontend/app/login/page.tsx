@@ -26,9 +26,10 @@ export default function LoginPage() {
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data, error: sessionError }) => {
+    // Lectura local, solo para mostrar; el servidor valida cada página.
+    supabase.auth.getSession().then(({ data, error: sessionError }) => {
       if (!active) return;
-      setSignedInAs(!sessionError ? data.user?.email ?? null : null);
+      setSignedInAs(!sessionError ? data.session?.user.email ?? null : null);
       setChecking(false);
     }).catch(() => { if (active) setChecking(false); });
     return () => { active = false; };
@@ -73,8 +74,7 @@ export default function LoginPage() {
       const destino = nivel?.nextLevel === "aal2" && nivel.currentLevel !== "aal2"
         ? `/login/verificar?continuar=${encodeURIComponent(continuar)}`
         : continuar;
-      router.replace(destino);
-      router.refresh();
+      window.location.assign(destino);
     } catch {
       setError("No se pudo conectar. Revisa tu internet e inténtalo nuevamente.");
     } finally {
@@ -137,7 +137,7 @@ export default function LoginPage() {
                   <div>
                     <div className="flex justify-between gap-2">
                       <label htmlFor="clave" className="text-sm font-semibold">Contraseña</label>
-                      <span className="text-xs text-slate-400">Acceso seguro</span>
+                      <span className="text-xs text-muted">Acceso seguro</span>
                     </div>
                     <div className="relative mt-2">
                       <input id="clave" name="password" type={visible?"text":"password"} required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Tu contraseña" className="w-full rounded-xl border border-line bg-surface p-3.5 pr-20 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"/>
@@ -154,7 +154,7 @@ export default function LoginPage() {
                 </form>
               )}
               {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-              <p className="mt-8 border-t border-line pt-5 text-xs leading-5 text-muted">Esta versión utiliza datos ficticios. No emite boletas oficiales ni autoriza pagos laborales.</p>
+              <p className="mt-8 border-t border-line pt-5 text-xs leading-5 text-muted">Al ingresar aceptas los <Link href="/terminos" className="underline">términos</Link> y declaras haber leído la <Link href="/privacidad" className="underline">política de privacidad</Link>. Esta versión utiliza datos ficticios. No emite boletas oficiales ni autoriza pagos laborales.</p>
             </div>
           </section>
         </div>
